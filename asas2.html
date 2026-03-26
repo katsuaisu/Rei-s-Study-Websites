@@ -1,0 +1,2015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rei's Math Notebook ✦ Sequences & Series</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{
+  --bg:#7dbb3a;--bg2:#6aa52e;
+  --white:#fff;
+  --card:#fff;
+  --teal:#3ecfc2;--teal-d:#2aada0;--teal-l:#d2f5f1;
+  --green:#4ec402;--green-d:#3a9400;--green-l:#dff8b0;
+  --blue:#1cb0f6;--blue-d:#0e92d4;--blue-l:#d5effe;
+  --orange:#ff9600;--orange-d:#c47000;--orange-l:#fff0cc;
+  --red:#ff4b4b;--red-d:#c43333;--red-l:#ffe2e2;
+  --yellow:#ffd900;--yellow-d:#b89c00;--yellow-l:#fff8cc;
+  --purple:#bb5ff5;--purple-d:#8330cc;--purple-l:#f0e0ff;
+  --pink:#ff70b3;--pink-d:#d04488;--pink-l:#ffe0f2;
+  --navy:#1a2d5a;
+  --txt:#3a3a3a;--txt-m:#6e6e6e;--txt-l:#aaa;
+  --bdr:#e2e2e2;
+  --r:16px;--rl:22px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);min-height:100vh;color:var(--txt);overflow-x:hidden;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.4);border-radius:3px;}
+
+/* ── PARALLAX BG ── */
+.parallax-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.pb-orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.3;animation:floatOrb 8s ease-in-out infinite;}
+.pb-orb:nth-child(1){width:500px;height:500px;background:#a0e04a;top:-120px;left:-120px;animation-delay:0s;}
+.pb-orb:nth-child(2){width:380px;height:380px;background:#4de8d8;bottom:-80px;right:-100px;animation-delay:-4s;}
+.pb-orb:nth-child(3){width:220px;height:220px;background:#ffd060;top:38%;left:60%;animation-delay:-2s;}
+.pb-orb:nth-child(4){width:170px;height:170px;background:#ff80c8;top:18%;right:8%;animation-delay:-5.5s;}
+.pb-orb:nth-child(5){width:130px;height:130px;background:#90d4ff;top:65%;left:15%;animation-delay:-1.2s;}
+@keyframes floatOrb{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(20px,-24px) scale(1.07);}}
+
+/* ── FLOATING DECO ── */
+.deco{position:fixed;pointer-events:none;z-index:0;font-size:1.9rem;opacity:.5;animation:floatDeco 5s ease-in-out infinite;}
+.deco:nth-child(1){top:12%;left:4%;animation-delay:0s;}
+.deco:nth-child(2){top:55%;left:2%;animation-delay:-1.5s;}
+.deco:nth-child(3){top:28%;right:3%;animation-delay:-3s;}
+.deco:nth-child(4){top:70%;right:5%;animation-delay:-0.8s;}
+.deco:nth-child(5){top:82%;left:8%;animation-delay:-2.2s;}
+.deco:nth-child(6){top:8%;right:12%;animation-delay:-4s;}
+@keyframes floatDeco{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-14px) rotate(8deg);}}
+
+/* ── HEADER ── */
+.hdr{background:var(--white);border-bottom:3.5px solid var(--bdr);padding:0 22px;display:flex;align-items:center;gap:14px;height:64px;position:sticky;top:0;z-index:300;box-shadow:0 2px 12px rgba(0,0,0,.07);}
+.logo{font-family:'Fredoka One',cursive;font-size:1.15rem;color:var(--green-d);letter-spacing:.5px;line-height:1.2;}
+.logo span{display:block;font-size:.7rem;color:var(--txt-m);font-family:'Nunito',sans-serif;font-weight:700;letter-spacing:.3px;}
+.hdr-pill{display:flex;align-items:center;gap:5px;border-radius:50px;padding:6px 13px;font-weight:900;font-size:.82rem;border:2.5px solid;transition:transform .15s;}
+.hdr-pill:hover{transform:scale(1.06);}
+.hp-fire{background:var(--orange-l);border-color:var(--orange);color:var(--orange-d);margin-left:auto;}
+.hp-heart{background:var(--red-l);border-color:var(--red);color:var(--red-d);}
+.hp-star{background:var(--yellow-l);border-color:var(--yellow);color:var(--yellow-d);}
+/* stats bar */
+.stat-xp-bar{height:6px;background:#e8e8e8;border-radius:3px;overflow:hidden;margin-top:3px;width:80px;}
+.stat-xp-fill{height:100%;background:linear-gradient(90deg,var(--yellow),#ffb700);border-radius:3px;transition:width .4s cubic-bezier(.34,1.4,.64,1);}
+.stat-lives{display:flex;gap:2px;}
+.heart-icon{font-size:.9rem;transition:transform .2s;}
+.heart-icon.lost{opacity:.25;transform:scale(.8);}
+@keyframes heartPop{0%{transform:scale(1);}50%{transform:scale(1.4);}100%{transform:scale(1);}}
+.heart-icon.pop{animation:heartPop .3s ease;}
+@keyframes bouncePill{0%,100%{transform:scale(1);}50%{transform:scale(1.12);}}
+.stat-streak-num{font-family:'Fredoka One',cursive;font-size:1.1rem;color:var(--orange-d);}
+
+
+/* ── NAV TABS ── */
+.nav{background:var(--white);border-bottom:3.5px solid var(--bdr);display:flex;overflow-x:auto;scrollbar-width:none;padding:0 12px;position:sticky;top:64px;z-index:299;gap:2px;}
+.nav::-webkit-scrollbar{display:none;}
+.ntab{flex-shrink:0;padding:13px 15px 9px;border:none;background:transparent;font-family:'Nunito',sans-serif;font-weight:800;font-size:.78rem;color:var(--txt-m);cursor:pointer;border-bottom:3px solid transparent;transition:all .18s;white-space:nowrap;}
+.ntab:hover{color:var(--teal-d);background:var(--teal-l);}
+.ntab.active{color:var(--green);border-bottom-color:var(--green);}
+
+/* ── WRAP ── */
+.wrap{max-width:960px;margin:0 auto;padding:22px 14px 100px;position:relative;z-index:1;}
+
+/* ── PANELS ── */
+.panel{display:none;animation:fadeUp .32s ease;}
+.panel.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── BASE CARDS ── */
+.card{background:var(--white);border-radius:var(--rl);border:2.5px solid var(--bdr);padding:22px;margin-bottom:14px;transition:border-color .2s,box-shadow .2s;}
+.card:hover{box-shadow:0 4px 18px rgba(0,0,0,.08);}
+.card.ct{background:var(--teal-l);border-color:var(--teal);}
+.card.co{background:var(--orange-l);border-color:var(--orange);}
+.card.cy{background:var(--yellow-l);border-color:var(--yellow);}
+.card.cp{background:var(--purple-l);border-color:var(--purple);}
+.card.cg{background:var(--green-l);border-color:var(--green);}
+.card.cb{background:var(--blue-l);border-color:var(--blue);}
+.card.cr{background:var(--red-l);border-color:var(--red);}
+.card.cpk{background:var(--pink-l);border-color:var(--pink);}
+
+/* ── FORMULA CARD ── */
+.fc{background:var(--teal-l);border:2.5px solid var(--teal);border-radius:var(--rl);padding:22px;margin-bottom:14px;text-align:center;transition:transform .2s,box-shadow .2s;}
+.fc:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(62,207,194,.22);}
+.fc-lbl{font-size:.68rem;font-weight:900;text-transform:uppercase;letter-spacing:1.1px;color:var(--teal-d);background:var(--white);border:2px solid var(--teal);border-radius:50px;padding:3px 12px;display:inline-block;margin-bottom:10px;}
+.fc-name{font-family:'Fredoka One',cursive;font-size:1.05rem;color:var(--navy);margin-bottom:12px;}
+.fd{font-size:1.7rem;font-weight:900;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px;margin-bottom:6px;line-height:1.5;}
+.fc-hint{font-size:.77rem;color:var(--txt-m);font-weight:600;}
+
+/* ── VAR TOKENS ── */
+.vt{display:inline-block;padding:3px 10px;border-radius:10px;font-weight:900;cursor:pointer;transition:transform .15s,box-shadow .15s;font-size:1.6rem;border:2.5px solid;}
+.vt:hover{transform:scale(1.14) translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.15);}
+.vt:active{transform:scale(.94);}
+.vt.a1{background:var(--green-l);border-color:var(--green);color:var(--green-d);}
+.vt.an{background:var(--purple-l);border-color:var(--purple);color:var(--purple-d);}
+.vt.d{background:var(--orange-l);border-color:var(--orange);color:var(--orange-d);}
+.vt.n{background:var(--yellow-l);border-color:var(--yellow);color:var(--yellow-d);}
+.vt.sn{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d);}
+.vt.op{color:#999;font-size:1.6rem;font-weight:900;border:none;background:none;padding:3px 3px;cursor:default;}
+/* idle wiggle on tokens */
+@keyframes wiggle{0%,90%,100%{transform:rotate(0);}92%{transform:rotate(-4deg);}96%{transform:rotate(4deg);}}
+.vt:not(.op){animation:wiggle 6s ease-in-out infinite;}
+.vt:not(.op):nth-child(2){animation-delay:-1s;}
+.vt:not(.op):nth-child(3){animation-delay:-2s;}
+.vt:not(.op):nth-child(4){animation-delay:-3s;}
+
+/* ── MODAL ── */
+.modal{display:none;position:fixed;inset:0;z-index:1000;background:rgba(40,40,40,.5);align-items:flex-end;justify-content:center;}
+.modal.show{display:flex;animation:fadeModal .2s ease;}
+@keyframes fadeModal{from{opacity:0;}to{opacity:1;}}
+.msheet{background:var(--white);border-radius:26px 26px 0 0;border-top:3px solid var(--bdr);width:100%;max-width:560px;padding:0 0 30px;animation:slideUp .28s cubic-bezier(.34,1.3,.64,1);}
+@keyframes slideUp{from{transform:translateY(100%);}to{transform:translateY(0);}}
+.mhandle{width:38px;height:5px;border-radius:3px;background:#ddd;margin:10px auto 18px;}
+.mi{padding:0 22px;}
+.mtitle{font-family:'Fredoka One',cursive;font-size:1.3rem;margin-bottom:14px;display:flex;align-items:center;gap:10px;color:var(--navy);}
+.mrow{background:#f7f7f7;border-radius:var(--r);padding:12px 14px;margin-bottom:9px;border-left:4px solid;}
+.mrow-lbl{font-size:.68rem;font-weight:900;text-transform:uppercase;letter-spacing:.9px;margin-bottom:3px;}
+.mrow-txt{font-size:.88rem;font-weight:600;color:var(--txt);line-height:1.55;}
+
+/* ── STEPS ── */
+.steps{list-style:none;}
+.steps li{display:flex;gap:11px;align-items:flex-start;padding:9px 0;border-bottom:2px solid #f0f0f0;}
+.steps li:last-child{border-bottom:none;}
+.sdot{width:28px;height:28px;border-radius:50%;background:var(--green);box-shadow:0 4px 0 var(--green-d);color:#fff;font-weight:900;font-size:.8rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.sdot.t{background:var(--teal);box-shadow:0 4px 0 var(--teal-d);}
+.sdot.o{background:var(--orange);box-shadow:0 4px 0 var(--orange-d);}
+.sdot.p{background:var(--purple);box-shadow:0 4px 0 var(--purple-d);}
+.sdot.b{background:var(--blue);box-shadow:0 4px 0 var(--blue-d);}
+.sdot.pk{background:var(--pink);box-shadow:0 4px 0 var(--pink-d);}
+.steps li>div{font-size:.89rem;line-height:1.62;font-weight:600;padding-top:3px;}
+
+/* ── SHORTCUT CARD ── */
+.tip-card{background:linear-gradient(135deg,var(--green-l),var(--teal-l));border:2.5px solid var(--teal);border-radius:var(--rl);padding:18px;margin-bottom:14px;position:relative;overflow:hidden;}
+.tip-card::before{content:'⚡';position:absolute;right:14px;top:10px;font-size:2rem;opacity:.2;}
+.tip-label{font-size:.68rem;font-weight:900;text-transform:uppercase;letter-spacing:1px;color:var(--teal-d);background:var(--white);border:2px solid var(--teal);border-radius:50px;padding:2px 10px;display:inline-block;margin-bottom:8px;}
+.tip-title{font-family:'Fredoka One',cursive;font-size:1rem;color:var(--navy);margin-bottom:7px;}
+.tip-body{font-size:.87rem;font-weight:600;line-height:1.65;color:var(--txt);}
+
+/* ── TRICK BOX ── */
+.trick{background:linear-gradient(135deg,var(--purple-l),var(--pink-l));border:2.5px solid var(--purple);border-radius:var(--rl);padding:18px;margin-bottom:14px;position:relative;overflow:hidden;}
+.trick::before{content:'🧠';position:absolute;right:14px;top:10px;font-size:2rem;opacity:.25;}
+
+/* ── WARNING BOX ── */
+.warn{background:var(--red-l);border:2.5px solid var(--red);border-radius:var(--r);padding:14px 16px;margin-bottom:12px;display:flex;gap:10px;align-items:flex-start;}
+.warn-icon{font-size:1.3rem;flex-shrink:0;}
+
+/* ── TABLE ── */
+.kt{width:100%;border-collapse:collapse;font-size:.85rem;}
+.kt th{background:var(--teal-l);color:var(--teal-d);padding:10px 12px;text-align:left;font-weight:900;border-bottom:2px solid var(--teal);}
+.kt td{padding:9px 12px;border-bottom:2px solid #f0f0f0;font-weight:600;vertical-align:middle;}
+.kt tr:hover td{background:#fafafa;}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 24px;border-radius:13px;border:none;font-family:'Nunito',sans-serif;font-weight:900;font-size:.88rem;cursor:pointer;transition:transform .12s,box-shadow .12s;text-transform:uppercase;letter-spacing:.4px;}
+.btn:hover{filter:brightness(1.06);}
+.btn:active{transform:translateY(4px)!important;}
+.btn.bg{background:var(--green);color:#fff;box-shadow:0 4px 0 var(--green-d);}
+.btn.bg:active{box-shadow:none;}
+.btn.bt{background:var(--teal);color:#fff;box-shadow:0 4px 0 var(--teal-d);}
+.btn.bt:active{box-shadow:none;}
+.btn.bo{background:var(--orange);color:#fff;box-shadow:0 4px 0 var(--orange-d);}
+.btn.bo:active{box-shadow:none;}
+.btn.bp{background:var(--purple);color:#fff;box-shadow:0 4px 0 var(--purple-d);}
+.btn.bp:active{box-shadow:none;}
+.btn.bpk{background:var(--pink);color:#fff;box-shadow:0 4px 0 var(--pink-d);}
+.btn.bpk:active{box-shadow:none;}
+.btn.gh{background:#fff;color:var(--txt);border:2.5px solid var(--bdr);box-shadow:0 4px 0 var(--bdr);}
+.btn.gh:active{box-shadow:none;}
+
+/* ── PILL ── */
+.pill{display:inline-block;padding:3px 11px;border-radius:50px;font-size:.68rem;font-weight:900;text-transform:uppercase;letter-spacing:.5px;border:2px solid;}
+.pill.easy{background:var(--green-l);border-color:var(--green);color:var(--green-d);}
+.pill.med{background:var(--yellow-l);border-color:var(--yellow);color:var(--yellow-d);}
+.pill.hard{background:var(--red-l);border-color:var(--red);color:var(--red-d);}
+.pill.teal{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d);}
+.pill.orange{background:var(--orange-l);border-color:var(--orange);color:var(--orange-d);}
+.pill.purple{background:var(--purple-l);border-color:var(--purple);color:var(--purple-d);}
+.pill.blue{background:var(--blue-l);border-color:var(--blue);color:var(--blue-d);}
+.pill.green{background:var(--green-l);border-color:var(--green);color:var(--green-d);}
+.pill.red{background:var(--red-l);border-color:var(--red);color:var(--red-d);}
+.pill.pink{background:var(--pink-l);border-color:var(--pink);color:var(--pink-d);}
+.pill.navy{background:#eef0fa;border-color:var(--navy);color:var(--navy);}
+
+/* ── PROGRESS ── */
+.pb{background:#e4e4e4;border-radius:50px;height:13px;overflow:hidden;border:2px solid #d4d4d4;}
+.pbf{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--green),#80e800);transition:width .5s cubic-bezier(.34,1.2,.64,1);}
+
+/* ── QUESTION CARDS ── */
+.qcard{background:#fff;border:2.5px solid var(--bdr);border-radius:var(--rl);padding:18px;margin-bottom:12px;transition:border-color .18s,box-shadow .18s;}
+.qcard:hover{border-color:var(--teal);box-shadow:0 3px 14px rgba(62,207,194,.15);}
+.qhdr{display:flex;gap:9px;align-items:center;margin-bottom:9px;flex-wrap:wrap;}
+.qnum{background:var(--teal);color:#fff;font-weight:900;font-size:.76rem;padding:3px 11px;border-radius:50px;box-shadow:0 3px 0 var(--teal-d);}
+.qtxt{font-weight:700;line-height:1.65;font-size:.92rem;color:var(--txt);}
+.rbtn{margin-top:11px;width:100%;padding:11px;background:#fff;border:2.5px solid var(--bdr);border-radius:var(--r);font-family:'Nunito',sans-serif;font-weight:800;font-size:.83rem;color:var(--txt-m);cursor:pointer;transition:all .15s;box-shadow:0 3px 0 var(--bdr);}
+.rbtn:hover{border-color:var(--teal);color:var(--teal-d);}
+.rbtn:active{transform:translateY(3px);box-shadow:none;}
+.abox{display:none;margin-top:10px;background:var(--green-l);border:2px solid var(--green);border-radius:var(--r);padding:12px;font-size:.85rem;font-weight:600;line-height:1.72;animation:fadeUp .25s ease;}
+.abox.show{display:block;}
+.abox strong{color:var(--green-d);}
+.abox .step-ans{color:var(--teal-d);}
+
+/* ── 3D CANVAS ── */
+.ccanvas{background:linear-gradient(160deg,#c8f5f0,#dff7d6);border:2.5px solid var(--teal);border-radius:var(--rl);overflow:hidden;height:320px;margin-bottom:14px;position:relative;}
+#three-c{width:100%;height:100%;display:block;}
+
+/* ── SLIDERS ── */
+.srow{background:#fff;border:2.5px solid var(--bdr);border-radius:var(--rl);padding:18px;margin-bottom:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px;}
+.sg label{display:block;font-size:.74rem;font-weight:900;text-transform:uppercase;letter-spacing:.6px;color:var(--txt-m);margin-bottom:7px;}
+.sv{font-family:'Fredoka One',cursive;font-size:1.3rem;color:var(--teal-d);}
+input[type=range]{-webkit-appearance:none;width:100%;height:7px;border-radius:4px;background:#e0e0e0;outline:none;cursor:pointer;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;border:3px solid #fff;background:var(--teal);box-shadow:0 3px 0 var(--teal-d);cursor:pointer;transition:transform .15s;}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.18);}
+
+/* ── SPRINT ── */
+.sc{background:#fff;border:2.5px solid var(--bdr);border-radius:var(--rl);padding:24px;text-align:center;}
+.tring{font-family:'Fredoka One',cursive;font-size:2.4rem;color:var(--orange-d);display:inline-block;width:80px;height:80px;line-height:80px;border-radius:50%;background:var(--orange-l);border:4px solid var(--orange);box-shadow:0 4px 0 var(--orange-d);margin-bottom:13px;}
+@keyframes timePulse{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
+.tring.urgent{animation:timePulse .5s ease-in-out infinite;border-color:var(--red);color:var(--red-d);background:var(--red-l);}
+.sq{font-family:'Fredoka One',cursive;font-size:1.1rem;color:var(--navy);background:#f8f8f8;border:2.5px solid var(--bdr);border-radius:var(--rl);padding:16px;margin:13px 0;min-height:68px;display:flex;align-items:center;justify-content:center;}
+.sinp{width:148px;padding:10px 14px;background:#fff;border:3px solid var(--teal);border-radius:var(--r);color:var(--txt);font-family:'Fredoka One',cursive;font-size:1.3rem;text-align:center;outline:none;box-shadow:0 3px 0 var(--teal-d);}
+.sinp:focus{border-color:var(--green);box-shadow:0 3px 0 var(--green-d);}
+.sbig{font-family:'Fredoka One',cursive;font-size:2.5rem;color:var(--green);}
+.fbm{display:inline-block;padding:6px 16px;border-radius:50px;font-weight:900;font-size:.85rem;margin:6px 0;border:2.5px solid;}
+.fb-ok{background:var(--green-l);border-color:var(--green);color:var(--green-d);}
+.fb-no{background:var(--red-l);border-color:var(--red);color:var(--red-d);}
+
+/* ── DRAG DROP ── */
+.dbank,.dzone{display:flex;flex-wrap:wrap;gap:7px;min-height:54px;padding:10px 12px;border-radius:var(--r);align-items:center;}
+.dbank{background:#f8f8f8;border:2.5px dashed #ddd;}
+.dzone{background:var(--green-l);border:2.5px dashed var(--green);}
+.dzone.over{background:#cff5a0;border-style:solid;}
+.dtok{padding:7px 13px;border-radius:10px;background:#fff;border:2.5px solid var(--teal);color:var(--teal-d);font-family:'Fredoka One',cursive;font-size:.93rem;cursor:grab;user-select:none;box-shadow:0 3px 0 var(--teal-d);transition:transform .12s,box-shadow .12s;}
+.dtok:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--teal-d);}
+.dtok:active{cursor:grabbing;transform:translateY(3px);box-shadow:none;}
+
+/* ── BOSS ── */
+.bbanner{background:linear-gradient(135deg,#ff5733,#d43480);border-radius:var(--rl);padding:28px;text-align:center;margin-bottom:22px;border:3px solid #b02460;box-shadow:0 5px 0 #b02460;position:relative;overflow:hidden;}
+.bbanner::after{content:'💀';position:absolute;font-size:7rem;opacity:.07;right:-10px;bottom:-20px;}
+.btitle{font-family:'Fredoka One',cursive;font-size:1.95rem;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.2);}
+.bsub{color:rgba(255,255,255,.88);font-weight:700;margin-top:5px;font-size:.9rem;}
+
+/* ── MASCOT BANNER ── */
+.mbanner{background:linear-gradient(135deg,var(--teal-l),var(--green-l));border:2.5px solid var(--teal);border-radius:var(--rl);padding:18px 22px;margin-bottom:18px;display:flex;align-items:center;gap:14px;transition:transform .2s;}
+.mbanner:hover{transform:translateY(-2px);}
+.memoji{font-size:2.8rem;flex-shrink:0;animation:idleRock 3s ease-in-out infinite;}
+@keyframes idleRock{0%,100%{transform:rotate(-3deg);}50%{transform:rotate(3deg);}}
+.mtext h2{font-family:'Fredoka One',cursive;font-size:1.18rem;color:var(--navy);}
+.mtext p{font-size:.84rem;color:var(--txt-m);font-weight:600;margin-top:2px;}
+
+/* ── GRID ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+@media(max-width:660px){.g2,.g3{grid-template-columns:1fr;}.fd{font-size:1.25rem;}}
+
+/* ── STAT ── */
+.scard{background:#fff;border:2.5px solid var(--bdr);border-radius:var(--r);padding:14px;text-align:center;transition:transform .2s;}
+.scard:hover{transform:scale(1.04);}
+.snum{font-family:'Fredoka One',cursive;font-size:1.85rem;}
+.slbl{font-size:.72rem;font-weight:800;color:var(--txt-m);text-transform:uppercase;letter-spacing:.5px;}
+
+/* ── SUB NAV ── */
+.snav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px;}
+.snb{padding:9px 15px;border-radius:11px;border:2.5px solid var(--bdr);background:#fff;color:var(--txt-m);font-family:'Nunito',sans-serif;font-weight:800;font-size:.78rem;cursor:pointer;transition:all .15s;box-shadow:0 3px 0 var(--bdr);}
+.snb:active{transform:translateY(3px);box-shadow:none;}
+.snb.active{background:var(--teal);color:#fff;border-color:var(--teal-d);box-shadow:0 3px 0 var(--teal-d);}
+.pset{display:none;}
+.pset.active{display:block;animation:fadeUp .25s ease;}
+
+/* ── HIGHLIGHTS ── */
+.hg{color:var(--green-d);font-weight:900;}
+.ht{color:var(--teal-d);font-weight:900;}
+.ho{color:var(--orange-d);font-weight:900;}
+.hp{color:var(--purple-d);font-weight:900;}
+.hb{color:var(--blue-d);font-weight:900;}
+.hpk{color:var(--pink-d);font-weight:900;}
+.hn{color:var(--navy);font-weight:900;}
+.hr{color:var(--red-d);font-weight:900;}
+
+/* ── DECISION BOX ── */
+.dbox{background:#fff;border:2.5px solid var(--bdr);border-radius:var(--r);padding:13px 17px;display:flex;align-items:center;gap:10px;}
+.dbox.left{border-color:var(--orange);}
+.dbox.right{border-color:var(--green);}
+
+/* ── SECTION HEADER ── */
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.sh-icon{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.35rem;flex-shrink:0;animation:idleRock 4s ease-in-out infinite;}
+.sh h2{font-family:'Fredoka One',cursive;font-size:1.35rem;color:var(--navy);}
+
+/* ── NONCONV TABLE ── */
+.nc-table{width:100%;border-collapse:separate;border-spacing:0;}
+.nc-table th{background:var(--purple-l);color:var(--purple-d);padding:10px 12px;font-weight:900;text-align:left;border-bottom:2px solid var(--purple);}
+.nc-table td{padding:10px 12px;border-bottom:2px solid #f0f0f0;font-weight:600;font-size:.87rem;vertical-align:top;}
+.nc-table tr:hover td{background:#fafafa;}
+
+/* ── HARMONIC SPECIAL ── */
+.harm-hero{background:linear-gradient(135deg,var(--pink-l),var(--purple-l));border:2.5px solid var(--pink);border-radius:var(--rl);padding:24px;margin-bottom:14px;text-align:center;position:relative;overflow:hidden;}
+.harm-hero::after{content:'∿';position:absolute;font-size:8rem;font-family:'Fredoka One',cursive;color:var(--pink);opacity:.08;right:-10px;bottom:-20px;}
+.harm-hero .fc-lbl{background:var(--white);border-color:var(--pink);color:var(--pink-d);}
+.harm-hero .fc-name{color:var(--navy);}
+.harm-hero .fd .vt.a1{background:var(--pink-l);border-color:var(--pink);color:var(--pink-d);}
+
+/* ── XP BURST ANIM ── */
+@keyframes xpBurst{0%{transform:scale(0);opacity:1;}80%{transform:scale(1.4);opacity:.8;}100%{transform:scale(0);opacity:0;}}
+.xp-burst{position:fixed;pointer-events:none;font-size:1.5rem;animation:xpBurst .7s ease forwards;z-index:2000;}
+
+/* ── IDLE FLOAT CARDS ── */
+@keyframes idleFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+.fc:nth-child(odd){animation:idleFloat 4s ease-in-out infinite;}
+.fc:nth-child(even){animation:idleFloat 4s ease-in-out infinite;animation-delay:-2s;}
+
+/* ── STREAK COUNTER ANIM ── */
+@keyframes countUp{from{transform:scale(1.4);color:var(--orange);}to{transform:scale(1);}}
+</style>
+</head>
+<body>
+
+<!-- PARALLAX BG -->
+<div class="parallax-bg">
+  <div class="pb-orb"></div><div class="pb-orb"></div>
+  <div class="pb-orb"></div><div class="pb-orb"></div><div class="pb-orb"></div>
+</div>
+<div class="deco">✨</div><div class="deco">📐</div><div class="deco">🌿</div>
+<div class="deco">⭐</div><div class="deco">🎯</div><div class="deco">📚</div>
+
+<!-- TOOLTIP MODAL -->
+<div class="modal" id="modal" onclick="closeModal(event)">
+  <div class="msheet">
+    <div class="mhandle"></div>
+    <div class="mi">
+      <div class="mtitle" id="mtitle"></div>
+      <div id="mbody"></div>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="logo">Rei's Math Notebook<span>Sequences &amp; Series</span></div>
+  <div style="display:flex;align-items:center;gap:10px;margin-left:auto;flex-wrap:wrap;">
+    <div style="display:flex;align-items:center;gap:6px;background:var(--orange-l);border:2.5px solid var(--orange);border-radius:50px;padding:5px 13px;cursor:default;animation:bouncePill 2.5s infinite;" title="Daily streak">
+      <span style="font-size:1rem;">🔥</span><span class="stat-streak-num" id="hdr-streak">0</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;background:var(--red-l);border:2.5px solid var(--red);border-radius:50px;padding:5px 13px;" title="Lives remaining">
+      <div class="stat-lives" id="hdr-lives"></div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-start;background:var(--yellow-l);border:2.5px solid var(--yellow);border-radius:12px;padding:5px 13px;min-width:96px;cursor:default;" title="XP progress">
+      <div style="display:flex;align-items:center;gap:4px;"><span style="font-size:.82rem;">⭐</span><span style="font-family:'Fredoka One',cursive;font-size:.88rem;color:var(--yellow-d);" id="hdr-xp">0</span><span style="font-size:.62rem;color:var(--txt-m);font-weight:800;">/ <span id="hdr-xp-max">100</span></span></div>
+      <div class="stat-xp-bar"><div class="stat-xp-fill" id="hdr-xp-fill" style="width:0%"></div></div>
+    </div>
+    <div style="background:linear-gradient(135deg,var(--teal),var(--green));border-radius:50px;padding:5px 13px;color:#fff;font-family:'Fredoka One',cursive;font-size:.82rem;box-shadow:0 3px 0 var(--teal-d);" id="hdr-level">Lv 1</div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="ntab active" onclick="st('cheat',this)">📋 Cheat Sheet</button>
+  <button class="ntab" onclick="st('seq',this)">🔢 Arithmetic Seq.</button>
+  <button class="ntab" onclick="st('rec',this)">🔄 Recursive &amp; Explicit</button>
+  <button class="ntab" onclick="st('ser',this)">∑ Arithmetic Series</button>
+  <button class="ntab" onclick="st('sig',this)">Σ Sigma Notation</button>
+  <button class="ntab" onclick="st('harm',this)">🌊 Harmonic Sequence</button>
+  <button class="ntab" onclick="st('short',this)">⚡ Shortcuts &amp; Tricks</button>
+  <button class="ntab" onclick="st('nonconv',this)">🔀 Non-Conventional</button>
+  <button class="ntab" onclick="st('viz',this)">🌀 Visualizer</button>
+  <button class="ntab" onclick="st('game',this)">🎮 Sprint</button>
+  <button class="ntab" onclick="st('minigames',this)">🎯 Minigames</button>
+  <button class="ntab" onclick="st('prac',this)">📝 Practice</button>
+  <button class="ntab" onclick="st('boss',this)">💀 Final Boss</button>
+</nav>
+
+<div class="wrap">
+
+<!-- ══════════════ CHEAT SHEET ══════════════ -->
+<div class="panel active" id="panel-cheat">
+  <div class="mbanner">
+    <div class="memoji">🐒</div>
+    <div class="mtext"><h2>Tap any colored variable for a full breakdown!</h2><p>All core formulas for Arithmetic Sequences &amp; Series + Harmonic.</p></div>
+  </div>
+  <div class="g2">
+    <div class="fc">
+      <div class="fc-lbl">Formula 1</div><div class="fc-name">nth Term Engine</div>
+      <div class="fd"><span class="vt an" onclick="sm('an')">aₙ</span><span class="vt op">=</span><span class="vt a1" onclick="sm('a1')">a₁</span><span class="vt op">+(</span><span class="vt n" onclick="sm('n')">n</span><span class="vt op">−1)</span><span class="vt d" onclick="sm('d')">d</span></div>
+      <div class="fc-hint">Find ANY term in arithmetic sequence</div>
+    </div>
+    <div class="fc">
+      <div class="fc-lbl">Formula 2</div><div class="fc-name">Sum — Last Term Known</div>
+      <div class="fd"><span class="vt sn" onclick="sm('sn')">Sₙ</span><span class="vt op">=</span><span class="vt n" onclick="sm('n')">n</span><span class="vt op">/2·(</span><span class="vt a1" onclick="sm('a1')">a₁</span><span class="vt op">+</span><span class="vt an" onclick="sm('an')">aₙ</span><span class="vt op">)</span></div>
+      <div class="fc-hint">Use when you know a₁ AND aₙ</div>
+    </div>
+    <div class="fc">
+      <div class="fc-lbl">Formula 3</div><div class="fc-name">Sum — With Common Difference</div>
+      <div class="fd" style="font-size:1.25rem;"><span class="vt sn" onclick="sm('sn')">Sₙ</span><span class="vt op">=</span><span class="vt n" onclick="sm('n')">n</span><span class="vt op">/2[2</span><span class="vt a1" onclick="sm('a1')">a₁</span><span class="vt op">+(</span><span class="vt n" onclick="sm('n')">n</span><span class="vt op">−1)</span><span class="vt d" onclick="sm('d')">d</span><span class="vt op">]</span></div>
+      <div class="fc-hint">Use when last term is unknown</div>
+    </div>
+    <div class="fc" style="background:var(--pink-l);border-color:var(--pink);">
+      <div class="fc-lbl" style="color:var(--pink-d);border-color:var(--pink);">Harmonic</div><div class="fc-name">Harmonic nth Term</div>
+      <div class="fd" style="font-size:1.3rem;"><span style="color:var(--pink-d);font-weight:900;">Hₙ = 1 / aₙ</span></div>
+      <div class="fd" style="font-size:1.1rem;margin-top:4px;opacity:.75;"><span class="vt op">where aₙ = a₁ + (n−1)d</span></div>
+      <div class="fc-hint">Take reciprocals of an arithmetic sequence</div>
+    </div>
+  </div>
+  <div class="card ct">
+    <div style="font-family:'Fredoka One',cursive;font-size:1.1rem;margin-bottom:13px;color:var(--navy);">📊 Variable Quick Reference</div>
+    <div style="overflow-x:auto;">
+      <table class="kt">
+        <thead><tr><th>Variable</th><th>Meaning</th><th>If Missing → Solve</th></tr></thead>
+        <tbody>
+          <tr><td><span class="vt a1" style="font-size:.92rem;padding:2px 8px;" onclick="sm('a1')">a₁</span></td><td>First term</td><td class="hg">a₁ = aₙ − (n−1)d</td></tr>
+          <tr><td><span class="vt an" style="font-size:.92rem;padding:2px 8px;" onclick="sm('an')">aₙ</span></td><td>The nth (any specific) term</td><td class="hp">aₙ = a₁ + (n−1)d</td></tr>
+          <tr><td><span class="vt d" style="font-size:.92rem;padding:2px 8px;" onclick="sm('d')">d</span></td><td>Common difference (constant gap)</td><td class="ho">d = a₂ − a₁</td></tr>
+          <tr><td><span class="vt n" style="font-size:.92rem;padding:2px 8px;" onclick="sm('n')">n</span></td><td>Position / number of terms</td><td style="color:var(--yellow-d);font-weight:900;">n = (aₙ − a₁)/d + 1</td></tr>
+          <tr><td><span class="vt sn" style="font-size:.92rem;padding:2px 8px;" onclick="sm('sn')">Sₙ</span></td><td>Partial sum — first n terms</td><td class="ht">Use Formula 2 or 3</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="card cy">
+    <div style="display:flex;gap:12px;align-items:flex-start;">
+      <span style="font-size:2rem;flex-shrink:0;">💡</span>
+      <div><div style="font-family:'Fredoka One',cursive;font-size:1.02rem;margin-bottom:5px;color:var(--navy);">The Gauss Origin Story</div>
+      <p style="font-size:.87rem;font-weight:600;line-height:1.65;">Gauss found <span class="ho">50 pairs</span> each summing to 101: (1+100),(2+99)… Answer: <span class="hg">101 × 50 = 5,050</span>. That's Formula 2: S₁₀₀ = 100/2 · (1+100).</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ ARITHMETIC SEQUENCE ══════════════ -->
+<div class="panel" id="panel-seq">
+  <div class="mbanner"><div class="memoji">📈</div><div class="mtext"><h2>Arithmetic Sequence — The Growth Pattern</h2><p>Adds a constant d to each term. Positive d = grows. Negative d = shrinks.</p></div></div>
+  <div class="g2">
+    <div class="card ct">
+      <div style="font-family:'Fredoka One',cursive;font-size:1.05rem;margin-bottom:11px;color:var(--navy);">What is it?</div>
+      <p style="font-size:.87rem;font-weight:600;line-height:1.65;">Each term = previous term + <span class="ht">constant d</span>.<br><span class="hg">d &gt; 0</span> → grows | <span class="hr">d &lt; 0</span> → shrinks | <span class="ho">d = 0</span> → constant</p>
+      <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;">
+        <div style="flex:1;text-align:center;background:#fff;border-radius:11px;padding:10px;border:2px solid var(--green);"><div style="font-family:'Fredoka One',cursive;color:var(--green-d);">2, 5, 8, 11</div><div style="font-size:.7rem;font-weight:800;color:var(--txt-m);margin-top:3px;">d = +3 📈</div></div>
+        <div style="flex:1;text-align:center;background:#fff;border-radius:11px;padding:10px;border:2px solid var(--red);"><div style="font-family:'Fredoka One',cursive;color:var(--red-d);">10, 7, 4, 1</div><div style="font-size:.7rem;font-weight:800;color:var(--txt-m);margin-top:3px;">d = −3 📉</div></div>
+      </div>
+    </div>
+    <div class="card cg">
+      <div style="font-family:'Fredoka One',cursive;font-size:1.05rem;margin-bottom:11px;color:var(--navy);">4 Steps to Find aₙ</div>
+      <ol class="steps">
+        <li><div class="sdot">1</div><div>Find <b>a₁</b> — the very first term</div></li>
+        <li><div class="sdot">2</div><div>Find <b>d</b> = a₂ − a₁</div></li>
+        <li><div class="sdot">3</div><div>Know <b>n</b> — which position?</div></li>
+        <li><div class="sdot">✓</div><div>Plug into: <span class="hg">aₙ = a₁ + (n−1)d</span></div></li>
+      </ol>
+    </div>
+  </div>
+  <div class="card co">
+    <div style="font-family:'Fredoka One',cursive;font-size:1.05rem;margin-bottom:12px;color:var(--navy);">📻 Worked Example: Radio Contest</div>
+    <p style="font-size:.84rem;font-weight:600;color:var(--txt-m);margin-bottom:11px;">Prize starts ₱150, increases ₱150/day. Prize on Day 16?</p>
+    <ol class="steps"><li><div class="sdot o">1</div><div>a₁=<span class="ho">150</span></div></li><li><div class="sdot o">2</div><div>d=300−150=<span class="ho">150</span></div></li><li><div class="sdot o">3</div><div>n=<span class="ho">16</span></div></li><li><div class="sdot">✓</div><div>a₁₆=150+(15)(150)=<span class="ho">₱2,400</span></div></li></ol>
+  </div>
+  <div class="card">
+    <div style="font-family:'Fredoka One',cursive;font-size:1.05rem;margin-bottom:12px;color:var(--navy);">🔍 Finding Missing Terms: 8,__,__,__,__,__,−10</div>
+    <ol class="steps"><li><div class="sdot t">1</div><div>7 terms → a₁=8, a₇=−10</div></li><li><div class="sdot t">2</div><div>d=(8−(−10))/(1−7)=18/−6=<span class="ht">−3</span></div></li><li><div class="sdot">✓</div><div>Seq: 8,<span class="hg">5,2,−1,−4,−7</span>,−10 ✓</div></li></ol>
+  </div>
+  <div class="card cy">
+    <div style="font-family:'Fredoka One',cursive;font-size:1.05rem;margin-bottom:9px;color:var(--navy);">📐 Arithmetic Mean = (a₁+a₂+…+aₙ) / n</div>
+    <p style="font-size:.87rem;font-weight:600;">Mean of 1–10 = 55/10 = <span class="ho">5.5</span> &nbsp;|&nbsp; Mean always = (first+last)/2 for a finite arithmetic sequence!</p>
+  </div>
+</div>
+
+<!-- ══════════════ RECURSIVE & EXPLICIT ══════════════ -->
+<div class="panel" id="panel-rec">
+  <div class="mbanner"><div class="memoji">🔄</div><div class="mtext"><h2>Recursive vs Explicit Formulas</h2><p>Two ways to describe the same sequence — very different vibes!</p></div></div>
+
+  <div class="g2">
+    <div class="card ct">
+      <div class="pill teal" style="margin-bottom:10px;">Recursive Formula</div>
+      <div style="font-family:'Fredoka One',cursive;font-size:1.05rem;margin-bottom:10px;color:var(--navy);">Each term defined FROM the previous</div>
+      <div class="fc" style="margin-bottom:12px;padding:16px;">
+        <div class="fd" style="font-size:1.2rem;flex-direction:column;gap:6px;">
+          <div><span style="color:var(--teal-d);font-weight:900;">a₁ = [first value]</span></div>
+          <div><span style="color:var(--teal-d);font-weight:900;">aₙ = aₙ₋₁ + d, for n ≥ 2</span></div>
+        </div>
+      </div>
+      <div style="font-size:.85rem;font-weight:600;line-height:1.65;color:var(--txt);">
+        <b>Example:</b> Sequence 3,7,11,15…<br>
+        Recursive: <span class="ht">a₁=3</span>, <span class="ht">aₙ=aₙ₋₁+4</span><br>
+        <span class="hr">⚠ Must know the previous term to find the next!</span>
+      </div>
+    </div>
+    <div class="card cg">
+      <div class="pill green" style="margin-bottom:10px;">Explicit Formula</div>
+      <div style="font-family:'Fredoka One',cursive;font-size:1.05rem;margin-bottom:10px;color:var(--navy);">Any term from the term number directly</div>
+      <div class="fc" style="margin-bottom:12px;padding:16px;background:var(--green-l);border-color:var(--green);">
+        <div class="fd" style="font-size:1.3rem;"><span style="color:var(--green-d);font-weight:900;">aₙ = a₁ + (n − 1)d</span></div>
+      </div>
+      <div style="font-size:.85rem;font-weight:600;line-height:1.65;color:var(--txt);">
+        <b>Example:</b> Sequence 3,7,11,15…<br>
+        Explicit: <span class="hg">aₙ = 3 + (n−1)(4) = 4n − 1</span><br>
+        <span class="hg">✓ Find a₅₀ directly — no chain needed!</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card cp">
+    <div style="font-family:'Fredoka One',cursive;font-size:1.1rem;margin-bottom:14px;color:var(--navy);">⚖️ Side-by-Side Comparison</div>
+    <div style="overflow-x:auto;">
+      <table class="kt">
+        <thead><tr><th>Feature</th><th>Recursive</th><th>Explicit</th></tr></thead>
+        <tbody>
+          <tr><td><b>Form</b></td><td>aₙ = aₙ₋₁ + d</td><td>aₙ = a₁ + (n−1)d</td></tr>
+          <tr><td><b>Speed</b></td><td class="hr">Slow for large n (must chain)</td><td class="hg">Fast — jump to any n instantly</td></tr>
+          <tr><td><b>Requires</b></td><td>Previous term + d</td><td>Just a₁, d, and n</td></tr>
+          <tr><td><b>Best for</b></td><td>Programming loops, small sequences</td><td>Math problems, large n</td></tr>
+          <tr><td><b>Example a₅₀</b></td><td class="hr">Need a₁ through a₄₉ first</td><td class="hg">Plug n=50 directly → done</td></tr>
+          <tr><td><b>Fibonacci</b></td><td>✓ Natural fit (F(n)=F(n−1)+F(n−2))</td><td>More complex (Binet's formula)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card co">
+      <div class="pill orange" style="margin-bottom:9px;">Converting Recursive → Explicit</div>
+      <div style="font-family:'Fredoka One',cursive;margin-bottom:9px;color:var(--navy);">Given: a₁=5, aₙ=aₙ₋₁+3</div>
+      <ol class="steps">
+        <li><div class="sdot o">1</div><div>Identify a₁=<span class="ho">5</span>, d=<span class="ho">3</span></div></li>
+        <li><div class="sdot o">2</div><div>aₙ = 5 + (n−1)(3)</div></li>
+        <li><div class="sdot">✓</div><div><span class="ho">aₙ = 3n + 2</span></div></li>
+      </ol>
+    </div>
+    <div class="card cb">
+      <div class="pill blue" style="margin-bottom:9px;">Converting Explicit → Recursive</div>
+      <div style="font-family:'Fredoka One',cursive;margin-bottom:9px;color:var(--navy);">Given: aₙ = 4n − 1</div>
+      <ol class="steps">
+        <li><div class="sdot b">1</div><div>Find a₁: 4(1)−1 = <span class="hb">3</span></div></li>
+        <li><div class="sdot b">2</div><div>Find d: a₂−a₁ = 7−3 = <span class="hb">4</span></div></li>
+        <li><div class="sdot">✓</div><div><span class="hb">a₁=3, aₙ=aₙ₋₁+4</span></div></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-label">Pro Shortcut</div>
+    <div class="tip-title">Linear Explicit Formula → Always of the form aₙ = dn + c</div>
+    <div class="tip-body">For any arithmetic sequence with first term a₁ and common diff d: the explicit formula is aₙ = <span class="ht">dn + (a₁ − d)</span>. Just multiply n by d, then add (a₁−d). The explicit form is always <b>LINEAR</b> in n — if it's not linear, it's not arithmetic!</div>
+  </div>
+
+  <div class="warn">
+    <div class="warn-icon">⚠️</div>
+    <div style="font-size:.87rem;font-weight:600;line-height:1.6;">Recursive formulas are <b>incomplete without a₁</b> as an anchor. "aₙ = aₙ₋₁ + 3" with no starting value is undefined — you can't know which sequence you're describing!</div>
+  </div>
+
+  <div class="card">
+    <div style="font-family:'Fredoka One',cursive;font-size:1.05rem;margin-bottom:12px;color:var(--navy);">🔢 Non-Arithmetic Recurrences (FYI)</div>
+    <div style="overflow-x:auto;">
+      <table class="kt">
+        <thead><tr><th>Recurrence</th><th>Sequence Type</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>aₙ = aₙ₋₁ + d (constant)</td><td class="hg">Arithmetic</td><td>3,7,11,15…</td></tr>
+          <tr><td>aₙ = r · aₙ₋₁ (multiply)</td><td class="hp">Geometric</td><td>2,6,18,54…</td></tr>
+          <tr><td>aₙ = aₙ₋₁ + aₙ₋₂</td><td class="ho">Fibonacci-type</td><td>1,1,2,3,5,8…</td></tr>
+          <tr><td>aₙ = 1/aₙ₋₁</td><td class="hpk">Harmonic-adjacent</td><td>2,½,2,½…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ ARITHMETIC SERIES ══════════════ -->
+<div class="panel" id="panel-ser">
+  <div class="mbanner"><div class="memoji">🧮</div><div class="mtext"><h2>Arithmetic Series — The Sum Machine</h2><p>Adding up the terms. Two formulas — pick the right tool!</p></div></div>
+  <div class="card ct">
+    <div style="font-family:'Fredoka One',cursive;font-size:1.05rem;margin-bottom:13px;color:var(--navy);">🌿 Formula Decision Tree</div>
+    <div style="display:flex;flex-direction:column;gap:9px;">
+      <div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap;">
+        <div class="dbox left" style="flex:2;"><span style="font-size:1.1rem;">🗂️</span><div><div style="font-weight:900;font-size:.82rem;color:var(--txt);">Know: n, a₁, aₙ</div></div></div>
+        <div style="font-size:1.3rem;color:var(--txt-l);">→</div>
+        <div class="dbox right" style="flex:2;"><span>✅</span><div><div style="font-weight:900;color:var(--green-d);font-size:.82rem;">Sₙ = n/2 · (a₁ + aₙ)</div></div></div>
+      </div>
+      <div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap;">
+        <div class="dbox left" style="flex:2;"><span style="font-size:1.1rem;">🔢</span><div><div style="font-weight:900;font-size:.82rem;color:var(--txt);">Know: n, a₁, d (no aₙ)</div></div></div>
+        <div style="font-size:1.3rem;color:var(--txt-l);">→</div>
+        <div class="dbox right" style="flex:2;"><span>✅</span><div><div style="font-weight:900;color:var(--green-d);font-size:.82rem;">Sₙ = n/2 · [2a₁+(n−1)d]</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card"><div class="pill purple" style="margin-bottom:9px;">Example A</div><div style="font-family:'Fredoka One',cursive;margin-bottom:9px;color:var(--navy);">First 10 positive integers</div><ol class="steps"><li><div class="sdot t">✓</div><div>a₁=1,a₁₀=10,n=10→F2</div></li><li><div class="sdot t">→</div><div>10/2·(1+10)=5·11</div></li><li><div class="sdot">✓</div><div><span class="hg">S₁₀=55</span></div></li></ol></div>
+    <div class="card"><div class="pill orange" style="margin-bottom:9px;">Example B</div><div style="font-family:'Fredoka One',cursive;margin-bottom:9px;color:var(--navy);">First 20 terms: 3,5,7,9,…</div><ol class="steps"><li><div class="sdot o">✓</div><div>a₁=3,d=2,n=20→F3</div></li><li><div class="sdot o">→</div><div>10·[6+19(2)]=10·44</div></li><li><div class="sdot">✓</div><div><span class="ho">S₂₀=440</span></div></li></ol></div>
+  </div>
+  <div class="card cy">
+    <div style="font-family:'Fredoka One',cursive;font-size:1.05rem;margin-bottom:12px;color:var(--navy);">🎭 Real World: Auditorium — 25 seats row 1, +2/row, 20 rows</div>
+    <div class="g2">
+      <div><div style="font-weight:900;margin-bottom:7px;font-size:.88rem;">Last Row Seats:</div><ol class="steps"><li><div class="sdot">1</div><div>a₁=25,d=2,n=20</div></li><li><div class="sdot">2</div><div>a₂₀=25+19(2)=63</div></li><li><div class="sdot">✓</div><div><span class="ho">63 seats</span></div></li></ol></div>
+      <div><div style="font-weight:900;margin-bottom:7px;font-size:.88rem;">Total Capacity:</div><ol class="steps"><li><div class="sdot">1</div><div>n=20,a₁=25,a₂₀=63</div></li><li><div class="sdot">2</div><div>20/2·(25+63)=10·88</div></li><li><div class="sdot">✓</div><div><span class="hg">880 seats</span></div></li></ol></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ SIGMA NOTATION ══════════════ -->
+<div class="panel" id="panel-sig">
+  <div class="mbanner"><div class="memoji" style="font-family:'Fredoka One',cursive;font-size:2rem;color:var(--teal-d);animation:idleRock 3s infinite;">Σ</div><div class="mtext"><h2>Sigma Notation</h2><p>Compress any sum into one clean expression.</p></div></div>
+  <div class="card ct">
+    <div style="font-family:'Fredoka One',cursive;font-size:1.05rem;margin-bottom:13px;color:var(--navy);">Anatomy of Σ</div>
+    <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;">
+      <div style="font-size:4.2rem;font-family:'Fredoka One',cursive;color:var(--teal-d);border:3px solid var(--teal);border-radius:14px;padding:7px 14px;background:#fff;animation:idleRock 3s infinite;">Σ</div>
+      <div style="flex:1;min-width:180px;font-size:.85rem;font-weight:600;display:flex;flex-direction:column;gap:6px;">
+        <div style="display:flex;gap:8px;align-items:center;"><div style="width:11px;height:11px;background:var(--green);border-radius:3px;flex-shrink:0;"></div><span><b>Above</b> — stopping point (upper limit)</span></div>
+        <div style="display:flex;gap:8px;align-items:center;"><div style="width:11px;height:11px;background:var(--orange);border-radius:3px;flex-shrink:0;"></div><span><b>Below</b> — index = starting value</span></div>
+        <div style="display:flex;gap:8px;align-items:center;"><div style="width:11px;height:11px;background:var(--purple);border-radius:3px;flex-shrink:0;"></div><span><b>Right</b> — the general term formula</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card cg"><div class="pill green" style="margin-bottom:9px;">Writing Σ</div><div style="font-family:'Fredoka One',cursive;margin-bottom:9px;color:var(--navy);">2+4+6+8+10</div><ol class="steps"><li><div class="sdot">1</div><div>Each term = 2n, n=1→5</div></li><li><div class="sdot">✓</div><div><span class="hg">Σ(2n) n=1 to 5</span></div></li></ol></div>
+    <div class="card co"><div class="pill orange" style="margin-bottom:9px;">Expanding Σ</div><div style="font-family:'Fredoka One',cursive;margin-bottom:9px;color:var(--navy);">Σ(2n+1) n=1 to 7</div><ol class="steps"><li><div class="sdot o">1</div><div>n=1:3, n=2:5, …n=7:15</div></li><li><div class="sdot">✓</div><div>Sum=<span class="ho">63</span></div></li></ol></div>
+  </div>
+  <div class="card cy"><div style="font-family:'Fredoka One',cursive;font-size:1.05rem;margin-bottom:12px;color:var(--navy);">🔄 Pipeline: Σ(9n−17) n=1 to 20</div><ol class="steps"><li><div class="sdot">1</div><div>a₁=9(1)−17=<span class="ho">−8</span></div></li><li><div class="sdot">2</div><div>d=9 (coeff of n)</div></li><li><div class="sdot">3</div><div>S₂₀=10·[−16+171]</div></li><li><div class="sdot">✓</div><div><span class="hg">S₂₀=1,550</span></div></li></ol></div>
+</div>
+
+<!-- ══════════════ HARMONIC SEQUENCE ══════════════ -->
+<div class="panel" id="panel-harm">
+  <div class="mbanner" style="background:linear-gradient(135deg,var(--pink-l),var(--purple-l));border-color:var(--pink);">
+    <div class="memoji">🌊</div>
+    <div class="mtext"><h2>Harmonic Sequence — The Reciprocal World</h2><p>Take an arithmetic sequence. Flip every single term. You get harmonic!</p></div>
+  </div>
+
+  <!-- Core Definition -->
+  <div class="harm-hero">
+    <div class="fc-lbl">Core Definition</div>
+    <div class="fc-name" style="font-size:1.15rem;">A Harmonic Sequence is the sequence of RECIPROCALS of an arithmetic sequence</div>
+    <div class="fd" style="font-size:1.5rem;margin:14px 0;color:var(--navy);">
+      If &nbsp;<span style="color:var(--teal-d);font-weight:900;">a₁, a₁+d, a₁+2d, …</span>&nbsp; is arithmetic,
+    </div>
+    <div class="fd" style="font-size:1.5rem;color:var(--pink-d);">
+      then &nbsp;<span style="font-weight:900;">1/a₁,&nbsp; 1/(a₁+d),&nbsp; 1/(a₁+2d), …</span>&nbsp; is <b>harmonic</b>
+    </div>
+    <div class="fc-hint" style="margin-top:8px;font-size:.82rem;">The harmonic nth term: <b>Hₙ = 1 / [a₁ + (n−1)d]</b></div>
+  </div>
+
+  <div class="g2">
+    <div class="card cpk">
+      <div class="pill pink" style="margin-bottom:9px;">Quick Example</div>
+      <div style="font-family:'Fredoka One',cursive;margin-bottom:10px;color:var(--navy);">Arithmetic: 2, 4, 6, 8, 10, …</div>
+      <div style="font-size:.88rem;font-weight:600;line-height:1.7;">
+        Harmonic: <span class="hpk">1/2, 1/4, 1/6, 1/8, 1/10, …</span><br>
+        Note: differences <b>between harmonic terms are NOT constant</b> —<br>
+        1/2−1/4=1/4, but 1/4−1/6=1/12. Not the same!
+      </div>
+    </div>
+    <div class="card cp">
+      <div class="pill purple" style="margin-bottom:9px;">Why It's Called "Harmonic"</div>
+      <div style="font-size:.88rem;font-weight:600;line-height:1.7;">
+        In music, the harmonic series of a string vibrating at lengths 1, 1/2, 1/3, 1/4, … produces overtones. The sequence <span class="hp">1, 1/2, 1/3, 1/4, …</span> is the most famous harmonic sequence (a₁=1, d=1).<br><br>
+        <span class="ho">Fun: this series diverges — its sum goes to infinity, but extremely slowly!</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Formulas -->
+  <div class="card">
+    <div class="sh"><div class="sh-icon" style="background:var(--pink-l);">🧮</div><h2>All Harmonic Formulas</h2></div>
+    <div class="g2">
+      <div class="harm-hero" style="margin-bottom:0;padding:18px;">
+        <div class="fc-lbl">nth Term</div>
+        <div class="fd" style="font-size:1.35rem;"><span style="color:var(--pink-d);font-weight:900;">Hₙ = 1 / [a₁ + (n−1)d]</span></div>
+        <div class="fc-hint">a₁, d from the underlying arithmetic sequence</div>
+      </div>
+      <div class="harm-hero" style="margin-bottom:0;padding:18px;">
+        <div class="fc-lbl">Finding n</div>
+        <div class="fd" style="font-size:1.1rem;"><span style="color:var(--purple-d);font-weight:900;">n = [ (1/Hₙ) − a₁ ] / d + 1</span></div>
+        <div class="fc-hint">Flip Hₙ to get aₙ, then solve for n normally</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Key Properties -->
+  <div class="card ct">
+    <div class="sh"><div class="sh-icon" style="background:var(--teal-l);">📊</div><h2>Properties &amp; Key Facts</h2></div>
+    <div style="overflow-x:auto;">
+      <table class="kt">
+        <thead><tr><th>Property</th><th>Arithmetic Sequence</th><th>Harmonic Sequence</th></tr></thead>
+        <tbody>
+          <tr><td><b>Common Pattern</b></td><td class="hg">Constant difference d</td><td class="hpk">Reciprocals of constant diff</td></tr>
+          <tr><td><b>General Term</b></td><td class="ht">aₙ = a₁ + (n−1)d</td><td class="hp">Hₙ = 1/[a₁+(n−1)d]</td></tr>
+          <tr><td><b>Sum Formula</b></td><td class="hg">Sₙ = n/2(a₁+aₙ)</td><td class="hr">No simple closed-form ❌</td></tr>
+          <tr><td><b>Mean</b></td><td>AM = (a+b)/2</td><td class="hpk">HM = 2ab/(a+b)</td></tr>
+          <tr><td><b>Can equal 0?</b></td><td>Yes (if a₁+(n−1)d=0)</td><td class="hr">Never — 1/0 is undefined!</td></tr>
+          <tr><td><b>Is series convergent?</b></td><td>No (unless d=0)</td><td class="hr">Harmonic series 1+1/2+1/3+… diverges!</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Harmonic Mean -->
+  <div class="card cp">
+    <div class="sh"><div class="sh-icon" style="background:var(--purple-l);">⚖️</div><h2>The Harmonic Mean (HM)</h2></div>
+    <div class="g2">
+      <div>
+        <div class="harm-hero" style="padding:16px;margin-bottom:12px;">
+          <div class="fc-lbl">Formula</div>
+          <div class="fd" style="font-size:1.2rem;"><span style="color:var(--purple-d);font-weight:900;">HM = n / (1/a₁ + 1/a₂ + … + 1/aₙ)</span></div>
+          <div class="fc-hint">For two values: HM = 2ab / (a+b)</div>
+        </div>
+        <div style="font-size:.86rem;font-weight:600;line-height:1.65;">
+          <b>Example:</b> HM of 3 and 6:<br>
+          HM = 2(3)(6)/(3+6) = 36/9 = <span class="hp">4</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'Fredoka One',cursive;font-size:.95rem;margin-bottom:9px;color:var(--navy);">AM-GM-HM Inequality</div>
+        <div class="fc" style="padding:16px;background:var(--purple-l);border-color:var(--purple);margin-bottom:10px;">
+          <div class="fd" style="font-size:1.2rem;"><span style="color:var(--navy);font-weight:900;">AM ≥ GM ≥ HM</span></div>
+          <div class="fc-hint">Always true for positive numbers!</div>
+        </div>
+        <p style="font-size:.84rem;font-weight:600;line-height:1.65;">For a=3, b=6:<br>AM=4.5, GM=√18≈4.24, HM=4<br><span class="hg">4.5 ≥ 4.24 ≥ 4 ✓</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Worked Examples -->
+  <div class="card co">
+    <div class="sh"><div class="sh-icon" style="background:var(--orange-l);">📝</div><h2>Worked Examples</h2></div>
+    <div style="margin-bottom:20px;">
+      <div class="pill orange" style="margin-bottom:10px;">Example 1 — Find the 5th term</div>
+      <p style="font-size:.84rem;font-weight:600;color:var(--txt-m);margin-bottom:10px;">Harmonic sequence: 1/2, 1/5, 1/8, … Find H₅.</p>
+      <ol class="steps">
+        <li><div class="sdot o">1</div><div>Find underlying arithmetic: a₁=2, a₂=5, a₃=8</div></li>
+        <li><div class="sdot o">2</div><div>d = 5−2 = <span class="ho">3</span></div></li>
+        <li><div class="sdot o">3</div><div>a₅ = 2 + (5−1)(3) = 2+12 = 14</div></li>
+        <li><div class="sdot">✓</div><div>H₅ = <span class="ho">1/14</span></div></li>
+      </ol>
+    </div>
+    <div style="margin-bottom:20px;">
+      <div class="pill orange" style="margin-bottom:10px;">Example 2 — Find which term equals 1/26</div>
+      <p style="font-size:.84rem;font-weight:600;color:var(--txt-m);margin-bottom:10px;">Harmonic sequence: 1/2, 1/5, 1/8, … Which term is 1/26?</p>
+      <ol class="steps">
+        <li><div class="sdot o">1</div><div>Flip: Hₙ = 1/26 → aₙ = <span class="ho">26</span></div></li>
+        <li><div class="sdot o">2</div><div>26 = 2 + (n−1)(3)</div></li>
+        <li><div class="sdot o">3</div><div>24 = 3(n−1) → n−1=8</div></li>
+        <li><div class="sdot">✓</div><div>n = <span class="ho">9</span> → H₉ = 1/26</div></li>
+      </ol>
+    </div>
+    <div>
+      <div class="pill orange" style="margin-bottom:10px;">Example 3 — Insert Harmonic Means</div>
+      <p style="font-size:.84rem;font-weight:600;color:var(--txt-m);margin-bottom:10px;">Insert 3 harmonic means between 1/3 and 1/15.</p>
+      <ol class="steps">
+        <li><div class="sdot o">1</div><div>Arithmetic sequence: a₁=3 (flip of 1/3), a₅=15 (flip of 1/15)</div></li>
+        <li><div class="sdot o">2</div><div>5 terms. d = (3−15)/(1−5) = −12/−4 = <span class="ho">3</span></div></li>
+        <li><div class="sdot o">3</div><div>Arithmetic sequence: 3, 6, 9, 12, 15</div></li>
+        <li><div class="sdot">✓</div><div>Harmonic means: <span class="ho">1/6, 1/9, 1/12</span></div></li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- Real-World Applications -->
+  <div class="card cg">
+    <div class="sh"><div class="sh-icon" style="background:var(--green-l);">🌍</div><h2>Real-World Applications</h2></div>
+    <div style="overflow-x:auto;">
+      <table class="kt">
+        <thead><tr><th>Field</th><th>How Harmonic Appears</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td><b>🎵 Music</b></td><td>String harmonics, overtones</td><td>Frequencies: f, 2f, 3f, … → wavelengths 1/f, 1/2f…</td></tr>
+          <tr><td><b>🚗 Speed</b></td><td>Average speed for equal distances</td><td>60 km/h then 40 km/h → avg = HM = 2(60)(40)/(60+40) = <span class="hg">48 km/h</span></td></tr>
+          <tr><td><b>⚡ Physics</b></td><td>Resistors in parallel</td><td>1/R_total = 1/R₁ + 1/R₂ + …</td></tr>
+          <tr><td><b>💰 Finance</b></td><td>Average P/E ratios, rates</td><td>Harmonic mean avoids size bias</td></tr>
+          <tr><td><b>📸 Photography</b></td><td>f-stop numbers</td><td>f/1.4, f/2, f/2.8 follow harmonic-like spacing</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Harmonic Practice Questions -->
+  <div class="card">
+    <div class="sh"><div class="sh-icon" style="background:var(--pink-l);">🏋️</div><h2>Practice: Harmonic Sequence (10 Questions)</h2></div>
+    <div id="harm-qs"></div>
+  </div>
+</div>
+
+<!-- ══════════════ SHORTCUTS & TRICKS ══════════════ -->
+<div class="panel" id="panel-short">
+  <div class="mbanner"><div class="memoji">⚡</div><div class="mtext"><h2>Shortcuts, Tricks &amp; Power Moves</h2><p>These techniques will save you 5 minutes on every exam.</p></div></div>
+
+  <div class="g2">
+    <div class="tip-card">
+      <div class="tip-label">Shortcut 1</div>
+      <div class="tip-title">Middle Term = Average</div>
+      <div class="tip-body">For any arithmetic sequence with an <b>odd</b> number of terms, the middle term equals the arithmetic mean (average) of all terms, AND equals (a₁+aₙ)/2.<br><br>
+      <span class="ht">Sum = n × (middle term)</span><br>
+      Example: 3,7,11,15,19 → middle=11, Sum=5×11=<span class="hg">55</span> ✓</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-label">Shortcut 2</div>
+      <div class="tip-title">Sigma of n² trick is NOT arithmetic</div>
+      <div class="tip-body">Common trap: Σ(n²) is quadratic, NOT arithmetic. But Σ(an+b) is always arithmetic.<br><br>
+      <span class="ht">Test:</span> second differences are 0 → arithmetic.<br>
+      If 1st differences are constant → arithmetic ✓<br>
+      If 2nd differences are constant → quadratic, use different formula!</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-label">Shortcut 3</div>
+      <div class="tip-title">Sum of Evenly-Spaced Numbers</div>
+      <div class="tip-body">Sum of all multiples of k from k to k·m:<br>
+      <span class="ht">S = k · m(m+1)/2</span><br><br>
+      Example: Sum of all multiples of 5 from 5 to 100:<br>
+      k=5, m=20 → S = 5 · (20·21/2) = 5·210 = <span class="hg">1,050</span></div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-label">Shortcut 4</div>
+      <div class="tip-title">Symmetric Pairing (Gauss Method)</div>
+      <div class="tip-body">For any arithmetic series a₁+a₂+…+aₙ:<br>
+      Each pair (aₖ + aₙ₋ₖ₊₁) = a₁ + aₙ = constant!<br><br>
+      <span class="ht">Sₙ = (n/2) × (a₁ + aₙ)</span> — this IS Formula 2, derived from Gauss's insight. Works because every pair sums to the same value.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-label">Shortcut 5</div>
+      <div class="tip-title">Finding n from Sum (Quadratic)</div>
+      <div class="tip-body">When given Sₙ and d, and need n: the formula becomes quadratic in n.<br>
+      <span class="ht">Sₙ = n/2·[2a₁+(n−1)d] = dn²/2 + (a₁−d/2)n</span><br><br>
+      Rearrange to: dn²+(2a₁−d)n−2Sₙ=0<br>
+      Use quadratic formula: <span class="hg">n = [−(2a₁−d) + √((2a₁−d)²+8dSₙ)] / 2d</span><br>
+      Take the positive root and round to nearest integer if needed.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-label">Shortcut 6</div>
+      <div class="tip-title">Sum of First n Odd Integers = n²</div>
+      <div class="tip-body">This is a beautiful identity:<br>
+      1+3+5+…+(2n−1) = <span class="ht">n²</span><br><br>
+      Proof: a₁=1, d=2, Sₙ = n/2·[2+(n−1)(2)] = n/2·2n = n²<br>
+      Useful for: checking answers, speed computation!<br>
+      Sum of first 20 odd integers = <span class="hg">20² = 400</span></div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-label">Shortcut 7</div>
+      <div class="tip-title">Sum of First n Even Integers = n(n+1)</div>
+      <div class="tip-body">2+4+6+…+2n = <span class="ht">n(n+1)</span><br><br>
+      Proof: a₁=2, d=2, Sₙ = n/2·[4+(n−1)(2)] = n/2·(2n+2) = n(n+1)<br>
+      Sum of first 10 even integers = 10·11 = <span class="hg">110</span></div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-label">Shortcut 8</div>
+      <div class="tip-title">Average Speed ≠ Arithmetic Mean!</div>
+      <div class="tip-body">If you travel equal <b>distances</b> at speeds v₁ and v₂:<br>
+      <span class="ht">Average speed = HM = 2v₁v₂/(v₁+v₂)</span><br><br>
+      NOT (v₁+v₂)/2! This is a classic exam trick.<br>
+      60 km/h then 40 km/h → avg = 2(60)(40)/100 = <span class="hg">48 km/h</span>, not 50!</div>
+    </div>
+  </div>
+
+  <!-- Non-standard formula tricks -->
+  <div class="trick">
+    <div class="tip-label" style="background:var(--white);border-color:var(--purple);color:var(--purple-d);">Brain Trick</div>
+    <div class="tip-title" style="color:var(--navy);">The 3-Term Shortcut: Sum = 3 × Middle</div>
+    <div class="tip-body">Choosing 3 consecutive arithmetic terms? Let them be (a−d), a, (a+d).<br>
+    Their sum = <span class="hp">3a</span> and their product = <span class="hp">a(a²−d²)</span>.<br><br>
+    This trick appears in: "3 consecutive terms of AS have sum 33 and product 1155"<br>
+    → 3a=33 → a=11 → 11(121−d²)=1155 → d²=16 → d=4 → terms: <span class="hg">7,11,15</span></div>
+  </div>
+
+  <div class="trick">
+    <div class="tip-label" style="background:var(--white);border-color:var(--purple);color:var(--purple-d);">Brain Trick</div>
+    <div class="tip-title" style="color:var(--navy);">The 4-Term Shortcut</div>
+    <div class="tip-body">For 4 consecutive arithmetic terms, use: (a−3d), (a−d), (a+d), (a+3d)<br>
+    Sum = <span class="hp">4a</span> (d cancels completely!)<br>
+    Sum of squares = 4a² + 20d² (elegant for product problems)</div>
+  </div>
+</div>
+
+<!-- ══════════════ NON-CONVENTIONAL PROBLEMS ══════════════ -->
+<div class="panel" id="panel-nonconv">
+  <div class="mbanner"><div class="memoji">🔀</div><div class="mtext"><h2>Non-Conventional Problems</h2><p>What if you know d but not a₁? What if you know Sₙ but not n? Let's go!</p></div></div>
+
+  <div style="overflow-x:auto;margin-bottom:16px;">
+    <table class="nc-table">
+      <thead><tr><th>Situation</th><th>What You Know</th><th>Approach</th><th>Formula</th></tr></thead>
+      <tbody>
+        <tr><td><b>Missing a₁</b></td><td>aₙ, d, n</td><td>Rearrange nth term</td><td class="hg">a₁ = aₙ − (n−1)d</td></tr>
+        <tr><td><b>Missing d</b></td><td>a₁, aₙ, n</td><td>Rearrange nth term</td><td class="ho">d = (aₙ − a₁)/(n−1)</td></tr>
+        <tr><td><b>Missing n</b></td><td>a₁, d, aₙ</td><td>Rearrange nth term</td><td class="ht">n = (aₙ−a₁)/d + 1</td></tr>
+        <tr><td><b>Missing n (from sum)</b></td><td>Sₙ, a₁, d</td><td>Quadratic in n</td><td class="hp">dn²+(2a₁−d)n−2Sₙ=0</td></tr>
+        <tr><td><b>Both a₁ and d unknown</b></td><td>Two terms (aₚ and aₙ)</td><td>System of 2 equations</td><td>aₚ=a₁+(p−1)d, aₙ=a₁+(n−1)d</td></tr>
+        <tr><td><b>Sum given, find n</b></td><td>Sₙ, first &amp; last term</td><td>Rearrange Formula 2</td><td class="hb">n = 2Sₙ/(a₁+aₙ)</td></tr>
+        <tr><td><b>Only Sₙ and n known</b></td><td>Sₙ, n</td><td>Find average term</td><td class="hg">avg = Sₙ/n = (a₁+aₙ)/2</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Worked non-conventional examples -->
+  <div class="card co">
+    <div class="pill orange" style="margin-bottom:10px;">🔀 Type 1: Only know d and aₙ — find a₁</div>
+    <p style="font-size:.84rem;font-weight:600;color:var(--txt-m);margin-bottom:11px;">The 7th term of an arithmetic sequence is 35. The common difference is 4. Find a₁.</p>
+    <ol class="steps"><li><div class="sdot o">1</div><div>a₇=35, d=4, n=7</div></li><li><div class="sdot o">2</div><div>a₁=a₇−(7−1)(4)=35−24</div></li><li><div class="sdot">✓</div><div><span class="ho">a₁=11</span></div></li></ol>
+  </div>
+
+  <div class="card cp">
+    <div class="pill purple" style="margin-bottom:10px;">🔀 Type 2: Two non-consecutive terms — find a₁ and d</div>
+    <p style="font-size:.84rem;font-weight:600;color:var(--txt-m);margin-bottom:11px;">a₃=11 and a₈=31. Find a₁, d, and a₂₀.</p>
+    <ol class="steps"><li><div class="sdot p">1</div><div>Set up: a₁+2d=11 (i), a₁+7d=31 (ii)</div></li><li><div class="sdot p">2</div><div>(ii)−(i): 5d=20 → <span class="hp">d=4</span></div></li><li><div class="sdot p">3</div><div>a₁=11−2(4)=<span class="hp">3</span></div></li><li><div class="sdot">✓</div><div>a₂₀=3+19(4)=<span class="hp">79</span></div></li></ol>
+  </div>
+
+  <div class="card ct">
+    <div class="pill teal" style="margin-bottom:10px;">🔀 Type 3: Know Sₙ and n — find a₁ and aₙ</div>
+    <p style="font-size:.84rem;font-weight:600;color:var(--txt-m);margin-bottom:11px;">S₁₂=210 and d=3. Find a₁ and a₁₂.</p>
+    <ol class="steps"><li><div class="sdot t">1</div><div>210=12/2·[2a₁+11(3)] → 35=2a₁+33</div></li><li><div class="sdot t">2</div><div>2a₁=2 → <span class="ht">a₁=1</span></div></li><li><div class="sdot">✓</div><div>a₁₂=1+11(3)=<span class="ht">34</span>. Check: S=6·(1+34)=6·35=210 ✓</div></li></ol>
+  </div>
+
+  <div class="card cg">
+    <div class="pill green" style="margin-bottom:10px;">🔀 Type 4: Know Sₙ and d — find n (quadratic)</div>
+    <p style="font-size:.84rem;font-weight:600;color:var(--txt-m);margin-bottom:11px;">a₁=3, d=2. Find n such that Sₙ=120.</p>
+    <ol class="steps"><li><div class="sdot">1</div><div>120=n/2·[6+(n−1)(2)]=n/2·(2n+4)=n(n+2)=n²+2n</div></li><li><div class="sdot">2</div><div>n²+2n−120=0 → (n+12)(n−10)=0</div></li><li><div class="sdot">✓</div><div><span class="hg">n=10</span> (reject n=−12). Check: S₁₀=10/2·(6+22)=5·28=140... hmm let me verify: a₁=3,d=2,n=10 → S₁₀=10/2[6+18]=10·12=120 ✓</div></li></ol>
+  </div>
+
+  <div class="card cb">
+    <div class="pill blue" style="margin-bottom:10px;">🔀 Type 5: Sum of specific range (not starting from a₁)</div>
+    <p style="font-size:.84rem;font-weight:600;color:var(--txt-m);margin-bottom:11px;">Sequence: 1,4,7,10,… Find the sum of the 5th through 15th terms.</p>
+    <ol class="steps"><li><div class="sdot b">1</div><div>Sum a₅ to a₁₅ = S₁₅ − S₄</div></li><li><div class="sdot b">2</div><div>S₁₅=15/2·[2+14·3]=15/2·44=330</div></li><li><div class="sdot b">3</div><div>S₄=4/2·[2+3·3]=2·11=22</div></li><li><div class="sdot">✓</div><div>Sum=330−22=<span class="hb">308</span></div></li></ol>
+  </div>
+
+  <div class="trick">
+    <div class="tip-label" style="background:var(--white);border-color:var(--purple);color:var(--purple-d);">Non-Conventional</div>
+    <div class="tip-title" style="color:var(--navy);">What if d is not an integer — or is a fraction?</div>
+    <div class="tip-body">Works exactly the same! Example: sequence 1, 1.5, 2, 2.5, … has d=0.5.<br>
+    a₁₀=1+(9)(0.5)=1+4.5=<span class="ht">5.5</span><br>
+    S₁₀=10/2·(1+5.5)=5·6.5=<span class="hg">32.5</span><br><br>
+    Fractional d is common in problems involving halves, thirds, rates.</div>
+  </div>
+
+  <div class="trick">
+    <div class="tip-label" style="background:var(--white);border-color:var(--purple);color:var(--purple-d);">Non-Conventional</div>
+    <div class="tip-title" style="color:var(--navy);">What if you're given the SUM of two terms, not the terms themselves?</div>
+    <div class="tip-body">If a₃+a₇=40, what can you deduce?<br>
+    <span class="hp">a₃+a₇ = (a₁+2d)+(a₁+6d) = 2a₁+8d = 2(a₁+4d) = 2a₅</span><br>
+    So a₅=20! In general: <span class="ht">aₚ + aₙ = a₍ₚ₊ₙ₎/₂ × 2</span> — symmetric terms average to the middle term.</div>
+  </div>
+
+  <div class="warn">
+    <div class="warn-icon">⚠️</div>
+    <div style="font-size:.86rem;font-weight:600;line-height:1.65;"><b>Common Exam Trap:</b> "The sum of the first n terms is 3n²+2n. Find d."<br>
+    Approach: S₁=3+2=5=a₁. S₂=12+4=16 → a₂=16−5=11. d=11−5=<span class="hg">6</span>. Alternatively: Sₙ−Sₙ₋₁=aₙ → d = coefficient of n² in Sₙ formula × 2 = 3×2=<span class="hg">6</span>.</div>
+  </div>
+</div>
+
+<!-- ══════════════ VISUALIZER ══════════════ -->
+<div class="panel" id="panel-viz">
+  <div class="mbanner"><div class="memoji">🌀</div><div class="mtext"><h2>3D Growth Visualizer</h2><p>Slide a₁, d, n — bars grow live in 3D!</p></div></div>
+  <div class="ccanvas"><canvas id="three-c"></canvas></div>
+  <div class="srow">
+    <div class="sg"><label>First Term (a₁) <span class="sv" id="v-a1">1</span></label><input type="range" id="sl-a1" min="1" max="20" value="1" oninput="updateViz()"></div>
+    <div class="sg"><label>Common Diff (d) <span class="sv" id="v-d">2</span></label><input type="range" id="sl-d" min="1" max="10" value="2" oninput="updateViz()"></div>
+    <div class="sg"><label>Num Terms (n) <span class="sv" id="v-n">8</span></label><input type="range" id="sl-n" min="2" max="15" value="8" oninput="updateViz()"></div>
+    <div class="sg"><label>Partial Sum Sₙ</label><div style="font-family:'Fredoka One',cursive;font-size:1.75rem;color:var(--green-d);" id="v-sn">—</div></div>
+  </div>
+  <div class="g3">
+    <div class="scard"><div class="snum" style="color:var(--green-d);" id="viz-a1">—</div><div class="slbl">a₁ first term</div></div>
+    <div class="scard"><div class="snum" style="color:var(--teal-d);" id="viz-an">—</div><div class="slbl">aₙ last term</div></div>
+    <div class="scard"><div class="snum" style="color:var(--orange-d);" id="viz-d">—</div><div class="slbl">d common diff</div></div>
+  </div>
+</div>
+
+<!-- ══════════════ SPRINT GAME ══════════════ -->
+<div class="panel" id="panel-game">
+  <div class="mbanner"><div class="memoji">⚡</div><div class="mtext"><h2>Calculation Sprint</h2><p>60 seconds. How many can you nail?</p></div></div>
+  <div class="g2">
+    <div class="sc">
+      <div class="tring" id="sp-timer">60</div>
+      <div class="pb" style="margin:0 0 13px;"><div class="pbf" id="sp-prog" style="width:100%"></div></div>
+      <div class="sq" id="sp-q">Press START to begin! 🚀</div>
+      <div style="margin:11px 0;"><input type="number" class="sinp" id="sp-inp" placeholder="?" disabled></div>
+      <div id="sp-fb" style="min-height:32px;"></div>
+      <div style="display:flex;gap:9px;justify-content:center;margin-top:10px;flex-wrap:wrap;">
+        <button class="btn bg" id="btn-start" onclick="startSprint()">🚀 Start</button>
+        <button class="btn bt" id="btn-check" style="display:none" onclick="checkSprint()">Check ✓</button>
+      </div>
+      <div style="margin-top:13px;display:flex;gap:10px;justify-content:center;align-items:baseline;">
+        <span class="sbig" id="sp-score">0</span>
+        <span style="font-size:.92rem;color:var(--txt-m);font-weight:800;">/ <span id="sp-total">0</span></span>
+      </div>
+    </div>
+    <div class="sc" style="text-align:left;">
+      <div class="pill teal" style="margin-bottom:9px;">Equation Assembler</div>
+      <div style="font-family:'Fredoka One',cursive;font-size:.98rem;margin-bottom:3px;color:var(--navy);">Build this formula:</div>
+      <div style="font-size:.86rem;font-weight:800;color:var(--teal-d);margin-bottom:12px;" id="eq-target">aₙ = a₁ + (n − 1)d</div>
+      <div style="font-size:.72rem;font-weight:900;text-transform:uppercase;color:var(--txt-m);margin-bottom:5px;">Token Bank</div>
+      <div class="dbank" id="dbank"></div>
+      <div style="font-size:.72rem;font-weight:900;text-transform:uppercase;color:var(--txt-m);margin:9px 0 5px;">Your Answer</div>
+      <div class="dzone" id="dzone"></div>
+      <div id="eq-fb" style="min-height:28px;margin-top:9px;text-align:center;"></div>
+      <div style="display:flex;gap:7px;margin-top:11px;flex-wrap:wrap;">
+        <button class="btn bg" onclick="checkEq()">✓ Check</button>
+        <button class="btn gh" onclick="resetEq()">↺ Reset</button>
+        <button class="btn bt" onclick="nextEq()">→ Next</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ PRACTICE ══════════════ -->
+<div class="panel" id="panel-prac">
+  <div class="mbanner"><div class="memoji">📝</div><div class="mtext"><h2>Practice Arena</h2><p>20 questions per topic. Attempt first, then reveal!</p></div></div>
+  <div class="snav">
+    <button class="snb active" onclick="switchP('pseq',this)">🔢 Sequences</button>
+    <button class="snb" onclick="switchP('pser',this)">∑ Series</button>
+    <button class="snb" onclick="switchP('psig',this)">Σ Sigma</button>
+    <button class="snb" onclick="switchP('pharm',this)">🌊 Harmonic</button>
+    <button class="snb" onclick="switchP('prec',this)">🔄 Recursive/Explicit</button>
+  </div>
+  <div class="pset active" id="pseq"></div>
+  <div class="pset" id="pser"></div>
+  <div class="pset" id="psig"></div>
+  <div class="pset" id="pharm"></div>
+  <div class="pset" id="prec"></div>
+</div>
+
+<!-- ══════════════ FINAL BOSS ══════════════ -->
+<div class="panel" id="panel-boss">
+  <div class="bbanner">
+    <div style="font-size:2.8rem;margin-bottom:6px;">💀</div>
+    <div class="btitle">FINAL BOSS GAUNTLET</div>
+    <p class="bsub">30 Mixed Questions · All Topics · Identify Variables First · No Mercy</p>
+  </div>
+  <div id="boss-qs"></div>
+</div>
+
+</div><!-- wrap -->
+
+<!-- MINIGAMES STYLES -->
+<style>
+/* ── MINIGAME HUB ── */
+.mg-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+@media(max-width:640px){.mg-grid{grid-template-columns:1fr;}}
+.mg-card{background:#fff;border:2.5px solid var(--bdr);border-radius:var(--rl);padding:0;overflow:hidden;transition:transform .2s,box-shadow .2s;cursor:pointer;}
+.mg-card:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,0,0,.12);}
+.mg-card-header{padding:20px;display:flex;align-items:center;gap:12px;}
+.mg-card-icon{font-size:2.2rem;width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.mg-card-body{padding:0 20px 20px;}
+.mg-screen{display:none;animation:fadeUp .3s ease;}
+.mg-screen.active{display:block;}
+/* sequence sorter */
+.sort-track{display:flex;gap:8px;flex-wrap:wrap;min-height:60px;padding:12px;background:#f5f5f5;border:2.5px dashed #ddd;border-radius:var(--r);align-items:center;justify-content:center;}
+.sort-chip{padding:8px 16px;border-radius:10px;background:#fff;border:2.5px solid var(--teal);color:var(--teal-d);font-family:'Fredoka One',cursive;font-size:1.05rem;cursor:grab;user-select:none;box-shadow:0 3px 0 var(--teal-d);transition:transform .12s,box-shadow .12s;}
+.sort-chip:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--teal-d);}
+.sort-chip.correct{background:var(--green-l);border-color:var(--green);color:var(--green-d);box-shadow:0 3px 0 var(--green-d);}
+.sort-chip.wrong{background:var(--red-l);border-color:var(--red);color:var(--red-d);box-shadow:0 3px 0 var(--red-d);}
+/* match game */
+.match-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.match-card{aspect-ratio:1;background:linear-gradient(135deg,var(--teal),var(--green));border-radius:14px;border:2.5px solid transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:'Fredoka One',cursive;font-size:.85rem;color:#fff;text-align:center;padding:6px;transition:transform .15s,box-shadow .15s;box-shadow:0 4px 0 var(--teal-d);}
+.match-card:hover{transform:translateY(-2px);}
+.match-card.flipped{background:#fff;color:var(--navy);border-color:var(--teal);box-shadow:0 3px 0 var(--bdr);}
+.match-card.matched{background:var(--green-l);border-color:var(--green);color:var(--green-d);box-shadow:0 3px 0 var(--green-d);pointer-events:none;}
+.match-card.wrong-flash{background:var(--red-l)!important;border-color:var(--red)!important;color:var(--red-d)!important;}
+/* whack-a-mole */
+.wam-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:380px;margin:0 auto;}
+.wam-hole{aspect-ratio:1;background:#d4a462;border-radius:50%;border:4px solid #b07830;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;overflow:hidden;transition:background .15s;}
+.wam-hole:hover{background:#c49452;}
+.wam-mole{position:absolute;bottom:-100%;left:50%;transform:translateX(-50%);font-size:2.2rem;transition:bottom .25s cubic-bezier(.34,1.5,.64,1);pointer-events:none;}
+.wam-mole.up{bottom:10%;}
+.wam-question{font-family:'Fredoka One',cursive;font-size:.72rem;color:var(--navy);text-align:center;position:absolute;top:8px;left:0;right:0;}
+/* timed input */
+.timed-bubble{background:linear-gradient(135deg,var(--teal-l),var(--green-l));border:2.5px solid var(--teal);border-radius:var(--rl);padding:20px;text-align:center;margin-bottom:12px;}
+/* countdown ring */
+.countdown-ring{width:70px;height:70px;position:relative;display:inline-block;margin-bottom:12px;}
+.countdown-ring svg{transform:rotate(-90deg);}
+.countdown-ring circle{fill:none;stroke:#e0e0e0;stroke-width:7;}
+.countdown-ring circle.progress{stroke:var(--orange);stroke-dasharray:188;stroke-dashoffset:0;transition:stroke-dashoffset .1s linear,stroke .3s;}
+.countdown-ring .count-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Fredoka One',cursive;font-size:1.4rem;color:var(--orange-d);}
+/* toast */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--navy);color:#fff;padding:10px 22px;border-radius:50px;font-weight:800;font-size:.88rem;z-index:2000;transition:transform .3s cubic-bezier(.34,1.4,.64,1),opacity .3s;opacity:0;pointer-events:none;}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+.toast.ok{background:var(--green-d);}
+.toast.err{background:var(--red-d);}
+.toast.warn{background:var(--orange-d);}
+</style>
+
+<!-- MINIGAMES PANEL -->
+<div class="panel" id="panel-minigames">
+  <div class="mbanner"><div class="memoji" style="animation:idleRock 2s infinite;">🎯</div><div class="mtext"><h2>Minigame Arcade</h2><p>3 games, real XP, real lives. How good are you?</p></div></div>
+
+  <!-- HUB -->
+  <div id="mg-hub">
+    <div class="mg-grid">
+      <div class="mg-card" onclick="openMG('sorter')">
+        <div class="mg-card-header">
+          <div class="mg-card-icon" style="background:var(--teal-l);">🔢</div>
+          <div><div style="font-family:'Fredoka One',cursive;font-size:1.1rem;color:var(--navy);">Sequence Sorter</div><div style="font-size:.8rem;color:var(--txt-m);font-weight:600;margin-top:2px;">Drag terms into the correct order</div></div>
+        </div>
+        <div class="mg-card-body"><span class="pill teal">DRAG &amp; DROP</span> <span class="pill easy">+10 XP per round</span></div>
+      </div>
+      <div class="mg-card" onclick="openMG('match')">
+        <div class="mg-card-header">
+          <div class="mg-card-icon" style="background:var(--purple-l);">🃏</div>
+          <div><div style="font-family:'Fredoka One',cursive;font-size:1.1rem;color:var(--navy);">Formula Match</div><div style="font-size:.8rem;color:var(--txt-m);font-weight:600;margin-top:2px;">Flip cards to match formula to definition</div></div>
+        </div>
+        <div class="mg-card-body"><span class="pill purple">MEMORY</span> <span class="pill easy">+15 XP per match</span></div>
+      </div>
+      <div class="mg-card" onclick="openMG('wam')">
+        <div class="mg-card-header">
+          <div class="mg-card-icon" style="background:var(--orange-l);">🔨</div>
+          <div><div style="font-family:'Fredoka One',cursive;font-size:1.1rem;color:var(--navy);">Whack-a-Sequence</div><div style="font-size:.8rem;color:var(--txt-m);font-weight:600;margin-top:2px;">Hit the correct next term before it hides!</div></div>
+        </div>
+        <div class="mg-card-body"><span class="pill orange">REACTION</span> <span class="pill easy">+5 XP per hit</span></div>
+      </div>
+      <div class="mg-card" style="border-color:var(--yellow);background:var(--yellow-l);" onclick="openMG('blitz')">
+        <div class="mg-card-header">
+          <div class="mg-card-icon" style="background:#fff9cc;">⚡</div>
+          <div><div style="font-family:'Fredoka One',cursive;font-size:1.1rem;color:var(--navy);">Formula Blitz</div><div style="font-size:.8rem;color:var(--txt-m);font-weight:600;margin-top:2px;">10 questions, 5 seconds each. No mercy.</div></div>
+        </div>
+        <div class="mg-card-body"><span class="pill med">TIMED</span> <span class="pill easy">+20 XP per correct</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SORTER GAME -->
+  <div class="mg-screen" id="mg-sorter">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+      <button class="btn gh" onclick="closeMG()" style="padding:8px 16px;font-size:.8rem;">← Back</button>
+      <div style="font-family:'Fredoka One',cursive;font-size:1.2rem;color:var(--navy);">🔢 Sequence Sorter</div>
+    </div>
+    <div class="card ct" style="text-align:center;">
+      <div style="font-size:.82rem;font-weight:700;color:var(--txt-m);margin-bottom:6px;">Drag these terms into the correct ascending order:</div>
+      <div class="sort-track" id="sort-bank" style="margin-bottom:12px;"></div>
+      <div style="font-size:.78rem;font-weight:700;color:var(--txt-m);margin-bottom:6px;">Drop here in order (left = first term):</div>
+      <div class="sort-track" id="sort-drop" style="justify-content:flex-start;"></div>
+      <div style="margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn bg" onclick="checkSorter()">✓ Check Order</button>
+        <button class="btn bt" onclick="newSorterRound()">↺ New Round</button>
+      </div>
+      <div id="sort-fb" style="margin-top:10px;min-height:32px;"></div>
+    </div>
+    <div class="g2">
+      <div class="scard"><div class="snum" style="color:var(--green-d);" id="sort-score">0</div><div class="slbl">XP earned</div></div>
+      <div class="scard"><div class="snum" style="color:var(--teal-d);" id="sort-rounds">0</div><div class="slbl">rounds done</div></div>
+    </div>
+  </div>
+
+  <!-- MATCH GAME -->
+  <div class="mg-screen" id="mg-match">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+      <button class="btn gh" onclick="closeMG()" style="padding:8px 16px;font-size:.8rem;">← Back</button>
+      <div style="font-family:'Fredoka One',cursive;font-size:1.2rem;color:var(--navy);">🃏 Formula Match</div>
+      <div style="margin-left:auto;font-weight:800;color:var(--txt-m);">Pairs: <span id="match-pairs" style="color:var(--green-d);">0</span>/4</div>
+    </div>
+    <div class="card" style="padding:16px;">
+      <div class="match-grid" id="match-grid"></div>
+    </div>
+    <div class="g2" style="margin-top:12px;">
+      <div class="scard"><div class="snum" style="color:var(--purple-d);" id="match-xp">0</div><div class="slbl">XP earned</div></div>
+      <div class="scard"><div class="snum" style="color:var(--teal-d);" id="match-flips">0</div><div class="slbl">flips used</div></div>
+    </div>
+    <div style="text-align:center;margin-top:10px;"><button class="btn bp" onclick="initMatch()">🔀 New Game</button></div>
+  </div>
+
+  <!-- WHACK-A-SEQUENCE -->
+  <div class="mg-screen" id="mg-wam">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+      <button class="btn gh" onclick="closeMG()" style="padding:8px 16px;font-size:.8rem;">← Back</button>
+      <div style="font-family:'Fredoka One',cursive;font-size:1.2rem;color:var(--navy);">🔨 Whack-a-Sequence</div>
+    </div>
+    <div class="card co" style="text-align:center;padding:16px;margin-bottom:12px;">
+      <div style="font-size:.85rem;font-weight:700;color:var(--txt-m);">What is the <b>NEXT TERM</b> of the sequence?</div>
+      <div style="font-family:'Fredoka One',cursive;font-size:1.4rem;color:var(--navy);margin:8px 0;" id="wam-seq">—</div>
+      <div style="font-size:.78rem;font-weight:700;color:var(--txt-m);">Hit the mole showing the correct answer!</div>
+    </div>
+    <div class="wam-grid" id="wam-grid"></div>
+    <div style="text-align:center;margin-top:14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn bo" id="wam-start-btn" onclick="startWAM()">🔨 Start</button>
+    </div>
+    <div class="g2" style="margin-top:12px;">
+      <div class="scard"><div class="snum" style="color:var(--orange-d);" id="wam-score">0</div><div class="slbl">hits</div></div>
+      <div class="scard"><div class="snum" style="color:var(--red-d);" id="wam-miss">0</div><div class="slbl">misses</div></div>
+    </div>
+  </div>
+
+  <!-- FORMULA BLITZ -->
+  <div class="mg-screen" id="mg-blitz">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+      <button class="btn gh" onclick="closeMG()" style="padding:8px 16px;font-size:.8rem;">← Back</button>
+      <div style="font-family:'Fredoka One',cursive;font-size:1.2rem;color:var(--navy);">⚡ Formula Blitz</div>
+      <div style="margin-left:auto;"><span class="pill med" id="blitz-qnum">Q 1/10</span></div>
+    </div>
+    <div class="timed-bubble">
+      <div class="countdown-ring">
+        <svg width="70" height="70"><circle cx="35" cy="35" r="30"/><circle cx="35" cy="35" r="30" class="progress" id="blitz-ring"/></svg>
+        <div class="count-num" id="blitz-count">5</div>
+      </div>
+      <div style="font-family:'Fredoka One',cursive;font-size:1.15rem;color:var(--navy);margin-bottom:14px;" id="blitz-q">Press Start!</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:420px;margin:0 auto;" id="blitz-choices"></div>
+    </div>
+    <div class="g2">
+      <div class="scard"><div class="snum" style="color:var(--green-d);" id="blitz-score">0</div><div class="slbl">correct</div></div>
+      <div class="scard"><div class="snum" style="color:var(--yellow-d);" id="blitz-xp">0</div><div class="slbl">XP earned</div></div>
+    </div>
+    <div style="text-align:center;margin-top:10px;">
+      <button class="btn bg" id="blitz-start" onclick="startBlitz()">⚡ Start Blitz</button>
+    </div>
+  </div>
+</div>
+
+<div style="display:none" id="toast-el" class="toast"></div>
+
+<script>
+// ═══════════════════════════════ STATS SYSTEM ═══════════════════════════════
+const STATS = { xp:0, lives:5, streak:0, level:1 };
+const XP_PER_LEVEL = [0,100,250,450,700,1000,1400,1900,2500,9999];
+function getMaxXP(lv){ return XP_PER_LEVEL[Math.min(lv,XP_PER_LEVEL.length-1)]; }
+
+function renderStats(){
+  document.getElementById('hdr-streak').textContent = STATS.streak;
+  // lives
+  const lv = document.getElementById('hdr-lives');
+  lv.innerHTML = '';
+  for(let i=0;i<5;i++){
+    const h = document.createElement('span');
+    h.className = 'heart-icon' + (i >= STATS.lives ? ' lost' : '');
+    h.textContent = '❤️';
+    lv.appendChild(h);
+  }
+  // xp bar
+  const maxXP = getMaxXP(STATS.level);
+  const pct = Math.min(100, Math.round(STATS.xp / maxXP * 100));
+  document.getElementById('hdr-xp').textContent = STATS.xp;
+  document.getElementById('hdr-xp-max').textContent = maxXP;
+  document.getElementById('hdr-xp-fill').style.width = pct + '%';
+  document.getElementById('hdr-level').textContent = 'Lv ' + STATS.level;
+}
+
+function gainXP(amount){
+  STATS.xp += amount;
+  const maxXP = getMaxXP(STATS.level);
+  if(STATS.xp >= maxXP && STATS.level < 9){
+    STATS.xp -= maxXP;
+    STATS.level++;
+    showToast('🎉 Level Up! You\'re now Lv ' + STATS.level, 'ok');
+  }
+  renderStats();
+}
+function loseLife(){
+  if(STATS.lives > 0) STATS.lives--;
+  // animate the lost heart
+  const hearts = document.querySelectorAll('.heart-icon');
+  if(hearts[STATS.lives]){ hearts[STATS.lives].classList.add('lost'); }
+  renderStats();
+  if(STATS.lives === 0) showToast('💔 Out of lives! Keep going anyway!', 'err');
+}
+function gainStreak(){ STATS.streak++; renderStats(); }
+function resetStreak(){ STATS.streak=0; renderStats(); }
+
+function showToast(msg, type=''){
+  const t = document.getElementById('toast-el');
+  t.textContent = msg;
+  t.className = 'toast show ' + type;
+  clearTimeout(t._timer);
+  t._timer = setTimeout(()=>{ t.classList.remove('show'); }, 2400);
+}
+
+// ═══════════════════════════════ PARALLAX MOUSE ═══════════════════════════════
+(function(){
+  let tX=0,tY=0,cX=0,cY=0;
+  document.addEventListener('mousemove',e=>{
+    tX=(e.clientX/window.innerWidth-0.5);
+    tY=(e.clientY/window.innerHeight-0.5);
+  });
+  function animParallax(){
+    cX+=(tX-cX)*0.06;
+    cY+=(tY-cY)*0.06;
+    document.querySelectorAll('.pb-orb').forEach((o,i)=>{
+      const s=(i+1)*18;
+      o.style.transform=`translate(${cX*s}px,${cY*s}px) scale(1)`;
+    });
+    document.querySelectorAll('.deco').forEach((d,i)=>{
+      const s=(i+1)*7;
+      d.style.transform=`translateY(${cY*s}px) translateX(${cX*s}px) rotate(${cX*15}deg)`;
+    });
+    requestAnimationFrame(animParallax);
+  }
+  animParallax();
+})();
+
+// ═══════════════════════════════ TAB SWITCH ═══════════════════════════════
+function st(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.ntab').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'viz' && !vizReady) initThree();
+  if (id === 'game') initEqBuilder();
+  if (id === 'prac') renderPractice();
+  if (id === 'boss') renderBoss();
+  if (id === 'harm') renderHarmPractice();
+  if (id === 'minigames') { document.getElementById('mg-hub').style.display='grid'; document.querySelectorAll('.mg-screen').forEach(s=>s.classList.remove('active')); }
+}
+function switchP(id, btn) {
+  document.querySelectorAll('.pset').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.snb').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ═══════════════════════════════ MODAL ═══════════════════════════════
+const VD = {
+  a1:{icon:'🟢',label:'a₁ — First Term',def:'The very first number in the arithmetic sequence.',unit:'Same units as sequence values (₱, seats, m…)',logic:'a₁ = aₙ − (n − 1)d',color:'var(--green-d)',bg:'var(--green-l)'},
+  an:{icon:'🟣',label:'aₙ — The nth Term',def:'The value at position n. Called the general term.',unit:'Same units as sequence values',logic:'aₙ = a₁ + (n − 1)d',color:'var(--purple-d)',bg:'var(--purple-l)'},
+  d:{icon:'🟠',label:'d — Common Difference',def:'Constant added to each term to get the next. Can be negative or fractional!',unit:'Same units as sequence values',logic:'Consecutive: d=a₂−a₁ | Non-consec: d=(aₚ−aₙ)/(p−q)',color:'var(--orange-d)',bg:'var(--orange-l)'},
+  n:{icon:'🟡',label:'n — Number of Terms',def:'Total count of terms, or index position of a specific term. Always a positive integer.',unit:'Dimensionless — always ≥ 1',logic:'n = (aₙ − a₁) / d + 1',color:'var(--yellow-d)',bg:'var(--yellow-l)'},
+  sn:{icon:'🔵',label:'Sₙ — Partial Sum',def:'The sum of the first n terms of the arithmetic sequence.',unit:'Same units as sequence values',logic:'Know aₙ? → n/2(a₁+aₙ). No aₙ? → n/2[2a₁+(n−1)d]',color:'var(--teal-d)',bg:'var(--teal-l)'}
+};
+function sm(key) {
+  const d = VD[key];
+  document.getElementById('mtitle').innerHTML = `<span style="font-size:1.5rem">${d.icon}</span> <span style="color:${d.color}">${d.label}</span>`;
+  document.getElementById('mbody').innerHTML = `
+    <div class="mrow" style="border-color:${d.color};background:${d.bg};">
+      <div class="mrow-lbl" style="color:${d.color};">📖 Definition</div>
+      <div class="mrow-txt">${d.def}</div>
+    </div>
+    <div class="mrow" style="border-color:var(--yellow-d);background:var(--yellow-l);">
+      <div class="mrow-lbl" style="color:var(--yellow-d);">📏 Unit</div>
+      <div class="mrow-txt">${d.unit}</div>
+    </div>
+    <div class="mrow" style="border-color:var(--teal-d);background:var(--teal-l);">
+      <div class="mrow-lbl" style="color:var(--teal-d);">⚡ If Missing → Solve</div>
+      <div class="mrow-txt" style="font-family:'Fredoka One',cursive;font-size:.96rem;">${d.logic}</div>
+    </div>
+  `;
+  document.getElementById('modal').classList.add('show');
+}
+function closeModal(e) { if (e.target === document.getElementById('modal')) document.getElementById('modal').classList.remove('show'); }
+
+// ═══════════════════════════════ THREE.JS ═══════════════════════════════
+let vizReady=false, renderer, scene, camera, bars3d=[];
+function initThree(){
+  vizReady=true;
+  const canvas=document.getElementById('three-c');
+  renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+  renderer.setClearColor(0,0);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  renderer.setSize(canvas.clientWidth,canvas.clientHeight);
+  scene=new THREE.Scene();
+  camera=new THREE.PerspectiveCamera(50,canvas.clientWidth/canvas.clientHeight,0.1,200);
+  camera.position.set(0,10,22);
+  scene.add(new THREE.AmbientLight(0xffffff,0.75));
+  const dl=new THREE.DirectionalLight(0x3ecfc2,1.6);dl.position.set(5,12,8);scene.add(dl);
+  const dl2=new THREE.DirectionalLight(0x58cc02,0.9);dl2.position.set(-8,6,-4);scene.add(dl2);
+  const gm=new THREE.PlaneGeometry(32,32,16,16);
+  const gr=new THREE.Mesh(gm,new THREE.MeshBasicMaterial({color:0x3ecfc2,wireframe:true,transparent:true,opacity:0.16}));
+  gr.rotation.x=-Math.PI/2;scene.add(gr);
+  updateViz();animV();
+  window.addEventListener('resize',()=>{
+    renderer.setSize(canvas.clientWidth,canvas.clientHeight);
+    camera.aspect=canvas.clientWidth/canvas.clientHeight;
+    camera.updateProjectionMatrix();
+  });
+}
+function updateViz(){
+  const a1=+document.getElementById('sl-a1').value;
+  const d=+document.getElementById('sl-d').value;
+  const n=+document.getElementById('sl-n').value;
+  document.getElementById('v-a1').textContent=a1;
+  document.getElementById('v-d').textContent=d;
+  document.getElementById('v-n').textContent=n;
+  const sn=n/2*(2*a1+(n-1)*d);
+  document.getElementById('v-sn').textContent=sn;
+  if(document.getElementById('viz-a1')){
+    document.getElementById('viz-a1').textContent=a1;
+    document.getElementById('viz-an').textContent=a1+(n-1)*d;
+    document.getElementById('viz-d').textContent=d;
+  }
+  if(!vizReady)return;
+  bars3d.forEach(b=>scene.remove(b));bars3d=[];
+  const total=n*1.8,startX=-total/2+0.9;
+  for(let i=0;i<n;i++){
+    const val=a1+i*d,h=Math.max(0.2,val*0.22);
+    const t=i/Math.max(n-1,1);
+    const r=(0x4E/255)*(1-t)+(0x1C/255)*t;
+    const g=(0xC4/255)*(1-t)+(0xB0/255)*t;
+    const b=(0x02/255)*(1-t)+(0xF6/255)*t;
+    const geo=new THREE.BoxGeometry(1.3,h,1.3);
+    const mat=new THREE.MeshStandardMaterial({color:new THREE.Color(r,g,b),roughness:0.22,metalness:0.35});
+    const mesh=new THREE.Mesh(geo,mat);
+    mesh.position.set(startX+i*1.8,h/2,0);
+    scene.add(mesh);bars3d.push(mesh);
+  }
+}
+function animV(){
+  requestAnimationFrame(animV);
+  const t=Date.now()*0.00024;
+  camera.position.x=Math.sin(t)*16;
+  camera.position.z=Math.cos(t)*16;
+  camera.position.y=11+Math.sin(t*1.3)*0.8;
+  camera.lookAt(0,3,0);
+  bars3d.forEach((b,i)=>{ b.scale.y=Math.sin(Date.now()*0.002+i*0.4)*0.04+1; });
+  renderer.render(scene,camera);
+}
+
+// ═══════════════════════════════ SPRINT ═══════════════════════════════
+let spTimer,spTime=60,spScore=0,spTotal=0,spCur=null,spRunning=false;
+function makeQ(){
+  const types=['an','d','a1','sn'],t=types[Math.floor(Math.random()*4)];
+  const a1=Math.floor(Math.random()*12)+1,d=Math.floor(Math.random()*7)+1,n=Math.floor(Math.random()*10)+3;
+  const an=a1+(n-1)*d;
+  switch(t){
+    case'an':return{q:`a₁=${a1}, d=${d}, n=${n} → find aₙ`,ans:an};
+    case'd':return{q:`a₁=${a1}, aₙ=${an}, n=${n} → find d`,ans:d};
+    case'a1':return{q:`aₙ=${an}, d=${d}, n=${n} → find a₁`,ans:a1};
+    case'sn':return{q:`a₁=${a1}, d=${d}, n=${n} → find Sₙ`,ans:Math.round(n/2*(2*a1+(n-1)*d))};
+  }
+}
+function startSprint(){
+  spScore=0;spTotal=0;spTime=60;spRunning=true;
+  document.getElementById('btn-start').style.display='none';
+  document.getElementById('btn-check').style.display='inline-flex';
+  document.getElementById('sp-inp').disabled=false;
+  document.getElementById('sp-inp').focus();
+  ['sp-score','sp-total'].forEach(id=>document.getElementById(id).textContent=0);
+  document.getElementById('sp-fb').innerHTML='';
+  document.getElementById('sp-timer').classList.remove('urgent');
+  spCur=makeQ();document.getElementById('sp-q').textContent=spCur.q;
+  spTimer=setInterval(()=>{
+    spTime--;
+    document.getElementById('sp-prog').style.width=(spTime/60*100)+'%';
+    document.getElementById('sp-timer').textContent=spTime;
+    if(spTime<=10)document.getElementById('sp-timer').classList.add('urgent');
+    if(spTime<=0)endSprint();
+  },1000);
+  document.getElementById('sp-inp').onkeydown=e=>{if(e.key==='Enter')checkSprint();};
+}
+function checkSprint(){
+  if(!spRunning)return;
+  const ans=parseInt(document.getElementById('sp-inp').value);spTotal++;
+  const ok=ans===spCur.ans;
+  if(ok){ spScore++; gainXP(8); gainStreak(); }
+  else { loseLife(); resetStreak(); }
+  document.getElementById('sp-fb').innerHTML=ok?'<span class="fbm fb-ok">✓ Correct!</span>':'<span class="fbm fb-no">✗ Answer: '+spCur.ans+'</span>';
+  document.getElementById('sp-score').textContent=spScore;
+  document.getElementById('sp-total').textContent=spTotal;
+  document.getElementById('sp-inp').value='';
+  spCur=makeQ();document.getElementById('sp-q').textContent=spCur.q;
+  document.getElementById('sp-inp').focus();
+}
+function endSprint(){
+  clearInterval(spTimer);spRunning=false;
+  document.getElementById('btn-check').style.display='none';
+  document.getElementById('btn-start').style.display='inline-flex';
+  document.getElementById('btn-start').textContent='🔄 Play Again';
+  document.getElementById('sp-inp').disabled=true;
+  const p=spTotal?Math.round(spScore/spTotal*100):0;
+  document.getElementById('sp-q').textContent=`Time's up! ${spScore}/${spTotal} (${p}%)`;
+  document.getElementById('sp-fb').innerHTML=`<span class="fbm ${p>=70?'fb-ok':'fb-no'}">${p>=80?'🌟 Amazing!':p>=60?'👍 Good job!':'💪 Keep going!'}</span>`;
+}
+
+// ═══════════════════════════════ EQ BUILDER ═══════════════════════════════
+const eqs=[
+  {label:'aₙ = a₁ + (n − 1)d',tokens:['aₙ','=','a₁','+','(n','−','1)','d']},
+  {label:'Sₙ = n/2 · (a₁ + aₙ)',tokens:['Sₙ','=','n/2','·','(a₁','+','aₙ)']},
+  {label:'d = (aₚ − aₙ) / (p − q)',tokens:['d','=','(aₚ','−','aₙ)','/','(p','−','q)']},
+  {label:'Hₙ = 1 / [a₁ + (n−1)d]',tokens:['Hₙ','=','1','/','[a₁','+','(n−1)d]']}
+];
+let eqIdx=0,bankArr=[],dropArr=[],dFrom=null,dI=null;
+function initEqBuilder(){eqIdx=0;loadEq();}
+function loadEq(){
+  const eq=eqs[eqIdx%eqs.length];
+  document.getElementById('eq-target').textContent=eq.label;
+  bankArr=[...eq.tokens].sort(()=>Math.random()-.5);
+  dropArr=[];renderEq();document.getElementById('eq-fb').innerHTML='';
+}
+function renderEq(){
+  const bank=document.getElementById('dbank'),drop=document.getElementById('dzone');
+  bank.innerHTML='';drop.innerHTML='';
+  bankArr.forEach((t,i)=>bank.appendChild(mkTok(t,i,'bank')));
+  dropArr.forEach((t,i)=>drop.appendChild(mkTok(t,i,'drop')));
+  [[bank,'bank'],[drop,'drop']].forEach(([z,nm])=>{
+    z.ondragover=e=>{e.preventDefault();z.classList.add('over');};
+    z.ondragleave=()=>z.classList.remove('over');
+    z.ondrop=e=>{
+      e.preventDefault();z.classList.remove('over');
+      if(dFrom===nm)return;
+      let tok;
+      if(dFrom==='bank'){tok=bankArr.splice(dI,1)[0];dropArr.push(tok);}
+      else{tok=dropArr.splice(dI,1)[0];bankArr.push(tok);}
+      renderEq();
+    };
+  });
+}
+function mkTok(text,idx,src){
+  const el=document.createElement('div');
+  el.className='dtok';el.textContent=text;el.draggable=true;
+  el.ondragstart=()=>{dFrom=src;dI=idx;};return el;
+}
+function checkEq(){
+  const ok=eqs[eqIdx%eqs.length].tokens.join('')===dropArr.join('');
+  document.getElementById('eq-fb').innerHTML=ok?'<span class="fbm fb-ok">✓ Perfect! 🎉</span>':'<span class="fbm fb-no">✗ Check the order</span>';
+  if(ok){ gainXP(12); gainStreak(); showToast('✓ Formula correct! +12 XP','ok'); }
+  else { loseLife(); }
+}
+function resetEq(){loadEq();}
+function nextEq(){eqIdx++;loadEq();}
+
+// ═══════════════════════════════ MINIGAME HUB ═══════════════════════════════
+function openMG(id){
+  document.getElementById('mg-hub').style.display='none';
+  document.querySelectorAll('.mg-screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('mg-'+id).classList.add('active');
+  if(id==='sorter') newSorterRound();
+  if(id==='match') initMatch();
+  if(id==='wam') initWAM();
+  if(id==='blitz') resetBlitz();
+}
+function closeMG(){
+  document.getElementById('mg-hub').style.display='grid';
+  document.querySelectorAll('.mg-screen').forEach(s=>s.classList.remove('active'));
+  if(wamInterval){ clearInterval(wamInterval); wamInterval=null; }
+  if(blitzTimer){ clearTimeout(blitzTimer); blitzTimer=null; }
+}
+
+// ─── SEQUENCE SORTER ───
+const SORTER_SEQS=[
+  {seq:[3,7,11,15,19],label:'3,7,11,15,19'},
+  {seq:[2,5,8,11,14],label:'2,5,8,11,14'},
+  {seq:[10,20,30,40,50],label:'10,20,30,40,50'},
+  {seq:[1,4,9,16,25],label:'1,4,9,16,25'},
+  {seq:[5,10,15,20,25],label:'5,10,15,20,25'},
+  {seq:[-3,0,3,6,9],label:'−3,0,3,6,9'},
+  {seq:[100,90,80,70,60],label:'100,90,80,70,60'},
+];
+let sortBank=[],sortDrop=[],sortDragFrom=null,sortDragI=null,sortRounds=0,sortXP=0;
+
+function newSorterRound(){
+  const pick=SORTER_SEQS[Math.floor(Math.random()*SORTER_SEQS.length)];
+  sortDrop=[];
+  sortBank=[...pick.seq].sort(()=>Math.random()-.5);
+  document.getElementById('sort-fb').innerHTML='';
+  renderSorter();
+}
+function renderSorter(){
+  const bank=document.getElementById('sort-bank'),drop=document.getElementById('sort-drop');
+  bank.innerHTML='';drop.innerHTML='';
+  sortBank.forEach((v,i)=>{
+    const c=document.createElement('div');
+    c.className='sort-chip';c.textContent=v;c.draggable=true;
+    c.ondragstart=()=>{sortDragFrom='bank';sortDragI=i;};
+    bank.appendChild(c);
+  });
+  sortDrop.forEach((v,i)=>{
+    const c=document.createElement('div');
+    c.className='sort-chip';c.textContent=v;c.draggable=true;
+    c.ondragstart=()=>{sortDragFrom='drop';sortDragI=i;};
+    drop.appendChild(c);
+  });
+  [['sort-bank','bank'],['sort-drop','drop']].forEach(([elId,nm])=>{
+    const z=document.getElementById(elId);
+    z.ondragover=e=>{e.preventDefault();z.classList.add('over');};
+    z.ondragleave=()=>z.classList.remove('over');
+    z.ondrop=e=>{
+      e.preventDefault();z.classList.remove('over');
+      if(sortDragFrom===nm)return;
+      let v;
+      if(sortDragFrom==='bank'){v=sortBank.splice(sortDragI,1)[0];sortDrop.push(v);}
+      else{v=sortDrop.splice(sortDragI,1)[0];sortBank.push(v);}
+      renderSorter();
+    };
+  });
+}
+function checkSorter(){
+  if(sortDrop.length<5){showToast('Place all 5 terms first!','warn');return;}
+  const isSorted=sortDrop.every((v,i,a)=>i===0||v>=a[i-1]); // check ascending
+  const drop=document.querySelectorAll('#sort-drop .sort-chip');
+  drop.forEach((c,i)=>{ c.classList.add(isSorted?'correct':'wrong'); });
+  if(isSorted){
+    sortRounds++;sortXP+=10;gainXP(10);gainStreak();
+    document.getElementById('sort-fb').innerHTML='<span class="fbm fb-ok">✓ Correct order! +10 XP</span>';
+    document.getElementById('sort-score').textContent=sortXP;
+    document.getElementById('sort-rounds').textContent=sortRounds;
+    setTimeout(newSorterRound,900);
+  } else {
+    loseLife();resetStreak();
+    document.getElementById('sort-fb').innerHTML='<span class="fbm fb-no">✗ Not in order! Try again.</span>';
+    setTimeout(()=>{sortBank=[...sortBank,...sortDrop];sortDrop=[];renderSorter();document.getElementById('sort-fb').innerHTML='';},1000);
+  }
+}
+
+// ─── FORMULA MATCH ───
+const MATCH_PAIRS=[
+  {a:'aₙ=a₁+(n−1)d',b:'nth term formula'},
+  {a:'Sₙ=n/2(a₁+aₙ)',b:'sum with last term'},
+  {a:'d=a₂−a₁',b:'common difference'},
+  {a:'Hₙ=1/aₙ',b:'harmonic nth term'},
+];
+let matchFlipped=[],matchMatched=[],matchFlipCount=0,matchXP=0;
+
+function initMatch(){
+  matchFlipped=[];matchMatched=[];matchFlipCount=0;matchXP=0;
+  document.getElementById('match-pairs').textContent='0';
+  document.getElementById('match-flips').textContent='0';
+  document.getElementById('match-xp').textContent='0';
+  const cards=[];
+  MATCH_PAIRS.forEach((p,i)=>{
+    cards.push({id:i*2,pairId:i,text:p.a});
+    cards.push({id:i*2+1,pairId:i,text:p.b});
+  });
+  cards.sort(()=>Math.random()-.5);
+  const grid=document.getElementById('match-grid');
+  grid.innerHTML='';
+  cards.forEach(c=>{
+    const el=document.createElement('div');
+    el.className='match-card';
+    el.dataset.id=c.id;el.dataset.pairId=c.pairId;el.dataset.text=c.text;
+    el.textContent='?';
+    el.onclick=()=>flipMatchCard(el);
+    grid.appendChild(el);
+  });
+}
+function flipMatchCard(el){
+  if(el.classList.contains('matched')||el.classList.contains('flipped')||matchFlipped.length>=2)return;
+  el.classList.add('flipped');
+  el.textContent=el.dataset.text;
+  matchFlipped.push(el);
+  matchFlipCount++;
+  document.getElementById('match-flips').textContent=matchFlipCount;
+  if(matchFlipped.length===2){
+    const [a,b]=matchFlipped;
+    if(a.dataset.pairId===b.dataset.pairId){
+      a.classList.add('matched');b.classList.add('matched');
+      matchMatched.push(a.dataset.pairId);
+      matchFlipped=[];matchXP+=15;gainXP(15);gainStreak();
+      document.getElementById('match-xp').textContent=matchXP;
+      document.getElementById('match-pairs').textContent=matchMatched.length;
+      if(matchMatched.length===4){ showToast('🎉 All matched! +'+matchXP+' XP total','ok'); }
+    } else {
+      loseLife();
+      a.classList.add('wrong-flash');b.classList.add('wrong-flash');
+      setTimeout(()=>{
+        a.classList.remove('flipped','wrong-flash');b.classList.remove('flipped','wrong-flash');
+        a.textContent='?';b.textContent='?';
+        matchFlipped=[];
+      },900);
+    }
+  }
+}
+
+// ─── WHACK-A-SEQUENCE ───
+let wamInterval=null,wamActive=false,wamHits=0,wamMisses=0,wamCurAns=null;
+const WAM_SEQS=[
+  {seq:[2,4,6,8],next:10},{seq:[1,4,7,10],next:13},{seq:[5,10,15,20],next:25},
+  {seq:[3,7,11,15],next:19},{seq:[10,8,6,4],next:2},{seq:[1,2,4,8],next:16,trick:true},
+  {seq:[100,90,80,70],next:60},{seq:[2,5,8,11],next:14},{seq:[0,3,6,9],next:12},
+];
+function initWAM(){
+  wamHits=0;wamMisses=0;wamActive=false;
+  document.getElementById('wam-score').textContent=0;
+  document.getElementById('wam-miss').textContent=0;
+  document.getElementById('wam-seq').textContent='Press Start!';
+  document.getElementById('wam-start-btn').style.display='inline-flex';
+  // build 9 holes
+  const grid=document.getElementById('wam-grid');grid.innerHTML='';
+  for(let i=0;i<9;i++){
+    const hole=document.createElement('div');
+    hole.className='wam-hole';
+    hole.innerHTML=`<div class="wam-question" id="wam-v${i}"></div><div class="wam-mole" id="wam-m${i}">🐹</div>`;
+    hole.onclick=()=>wamHit(i);
+    grid.appendChild(hole);
+  }
+}
+function startWAM(){
+  document.getElementById('wam-start-btn').style.display='none';
+  wamActive=true;wamNextRound();
+  wamInterval=setInterval(wamNextRound,2200);
+  setTimeout(()=>{
+    clearInterval(wamInterval);wamInterval=null;wamActive=false;
+    document.getElementById('wam-seq').textContent=`Done! ${wamHits} hits, ${wamMisses} misses`;
+    document.getElementById('wam-start-btn').style.display='inline-flex';
+    document.getElementById('wam-start-btn').textContent='🔄 Play Again';
+    // hide all moles
+    for(let i=0;i<9;i++) document.getElementById('wam-m'+i).classList.remove('up');
+  },20000);
+}
+function wamNextRound(){
+  // hide all
+  for(let i=0;i<9;i++){
+    document.getElementById('wam-m'+i).classList.remove('up');
+    document.getElementById('wam-v'+i).textContent='';
+  }
+  const pick=WAM_SEQS[Math.floor(Math.random()*WAM_SEQS.length)];
+  document.getElementById('wam-seq').textContent=pick.seq.join(', ')+', ?';
+  wamCurAns=pick.next;
+  // place correct + decoys in random holes
+  const holeIds=[0,1,2,3,4,5,6,7,8].sort(()=>Math.random()-.5).slice(0,4);
+  const correct=holeIds[0];
+  const decoys=[pick.next+Math.floor(Math.random()*3+1)*pick.seq[1]-pick.seq[0],
+                pick.next-(Math.floor(Math.random()*2+1)*pick.seq[1]-pick.seq[0]),
+                pick.next*2];
+  holeIds.forEach((h,i)=>{
+    const val=i===0?pick.next:decoys[i-1];
+    document.getElementById('wam-v'+h).textContent=val;
+    document.getElementById('wam-m'+h).classList.add('up');
+    document.getElementById('wam-m'+h).closest('.wam-hole').dataset.val=val;
+  });
+}
+function wamHit(i){
+  if(!wamActive)return;
+  const mole=document.getElementById('wam-m'+i);
+  if(!mole.classList.contains('up'))return;
+  const val=parseInt(document.getElementById('wam-m'+i).closest('.wam-hole').dataset.val);
+  if(val===wamCurAns){
+    wamHits++;gainXP(5);gainStreak();
+    showToast('🔨 Whack! +5 XP','ok');
+    mole.textContent='✨';setTimeout(()=>mole.textContent='🐹',300);
+  } else {
+    wamMisses++;loseLife();resetStreak();
+    mole.textContent='😵';setTimeout(()=>mole.textContent='🐹',300);
+  }
+  mole.classList.remove('up');
+  document.getElementById('wam-score').textContent=wamHits;
+  document.getElementById('wam-miss').textContent=wamMisses;
+}
+
+// ─── FORMULA BLITZ ───
+const BLITZ_QS=[
+  {q:'What does "d" stand for in aₙ = a₁ + (n−1)d?',choices:['Common difference','First term','Number of terms','Partial sum'],ans:0},
+  {q:'If a₁=3 and d=4, what is a₅?',choices:['15','19','16','11'],ans:1},
+  {q:'Which formula uses BOTH a₁ and aₙ?',choices:['Sₙ=n/2(a₁+aₙ)','aₙ=a₁+(n−1)d','d=a₂−a₁','Hₙ=1/aₙ'],ans:0},
+  {q:'Sum of first 100 integers?',choices:['5050','5000','4950','5100'],ans:0},
+  {q:'Harmonic sequence is reciprocals of which type?',choices:['Geometric','Fibonacci','Arithmetic','Random'],ans:2},
+  {q:'If Sₙ=n/2[2a₁+(n−1)d], what is d?',choices:['Sum formula variable','Common difference','Denominator','Degrees'],ans:1},
+  {q:'a₁=2, d=3, n=10. What is a₁₀?',choices:['29','32','27','30'],ans:0},
+  {q:'For arithmetic sequence, explicit form is always:',choices:['Quadratic in n','Linear in n','Constant','Exponential'],ans:1},
+  {q:'HM of 4 and 12 equals?',choices:['8','6','9','5'],ans:1},
+  {q:'Sum of first n odd integers equals?',choices:['n(n+1)/2','n²','n(n+1)','2n−1'],ans:1},
+  {q:'If a₃=11 and a₇=31, what is d?',choices:['5','4','6','3'],ans:1},
+  {q:'Recursive formula NEEDS what to start?',choices:['Any term','Just d','The first term a₁','The sum Sₙ'],ans:2},
+];
+let blitzQ=0,blitzScore=0,blitzXP=0,blitzTimer=null,blitzActive=false;
+
+function resetBlitz(){
+  blitzQ=0;blitzScore=0;blitzXP=0;blitzActive=false;
+  document.getElementById('blitz-score').textContent=0;
+  document.getElementById('blitz-xp').textContent=0;
+  document.getElementById('blitz-qnum').textContent='Q 1/10';
+  document.getElementById('blitz-q').textContent='Press Start!';
+  document.getElementById('blitz-choices').innerHTML='';
+  document.getElementById('blitz-start').style.display='inline-flex';
+  document.getElementById('blitz-start').textContent='⚡ Start Blitz';
+  document.getElementById('blitz-ring').style.strokeDashoffset='0';
+  document.getElementById('blitz-count').textContent='5';
+}
+function startBlitz(){
+  document.getElementById('blitz-start').style.display='none';
+  blitzActive=true;blitzNextQ();
+}
+function blitzNextQ(){
+  if(blitzQ>=10){
+    blitzActive=false;
+    document.getElementById('blitz-q').textContent=`Done! ${blitzScore}/10 correct. +${blitzXP} XP!`;
+    document.getElementById('blitz-choices').innerHTML='';
+    document.getElementById('blitz-start').style.display='inline-flex';
+    document.getElementById('blitz-start').textContent='🔄 Play Again';
+    showToast(`Blitz done! ${blitzScore}/10 correct, +${blitzXP} XP`,'ok');
+    return;
+  }
+  const pool=[...BLITZ_QS].sort(()=>Math.random()-.5);
+  const q=pool[blitzQ%pool.length];
+  document.getElementById('blitz-qnum').textContent=`Q ${blitzQ+1}/10`;
+  document.getElementById('blitz-q').textContent=q.q;
+  // shuffle choices with correct index tracking
+  const indices=[0,1,2,3];
+  indices.sort(()=>Math.random()-.5);
+  const shuffled=indices.map(i=>({text:q.choices[i],isCorrect:i===q.ans}));
+  const ch=document.getElementById('blitz-choices');
+  ch.innerHTML='';
+  shuffled.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='btn gh';
+    btn.style.cssText='width:100%;border-radius:12px;padding:10px;font-size:.82rem;text-align:center;white-space:normal;min-height:48px;';
+    btn.textContent=opt.text;
+    btn.onclick=()=>blitzAnswer(opt.isCorrect, btn, ch);
+    ch.appendChild(btn);
+  });
+  // timer
+  let t=50;
+  clearInterval(blitzTimer);
+  document.getElementById('blitz-ring').style.strokeDashoffset='0';
+  blitzTimer=setInterval(()=>{
+    t--;
+    const pct=t/50;
+    document.getElementById('blitz-ring').style.strokeDashoffset=188*(1-pct);
+    document.getElementById('blitz-count').textContent=Math.ceil(t/10);
+    if(t<=15) document.getElementById('blitz-ring').style.stroke='var(--red)';
+    else document.getElementById('blitz-ring').style.stroke='var(--orange)';
+    if(t<=0){
+      clearInterval(blitzTimer);
+      blitzQ++;loseLife();resetStreak();
+      document.getElementById('blitz-choices').querySelectorAll('button').forEach(b=>b.disabled=true);
+      setTimeout(blitzNextQ,600);
+    }
+  },100);
+}
+function blitzAnswer(correct, btn, ch){
+  clearInterval(blitzTimer);
+  blitzQ++;
+  if(correct){
+    blitzScore++;blitzXP+=20;gainXP(20);gainStreak();
+    btn.style.background='var(--green-l)';btn.style.borderColor='var(--green)';btn.style.color='var(--green-d)';
+    document.getElementById('blitz-score').textContent=blitzScore;
+    document.getElementById('blitz-xp').textContent=blitzXP;
+  } else {
+    loseLife();resetStreak();
+    btn.style.background='var(--red-l)';btn.style.borderColor='var(--red)';btn.style.color='var(--red-d)';
+    // highlight correct
+    ch.querySelectorAll('button').forEach(b=>{ if(b!==btn){ b.style.background='var(--green-l)';b.style.borderColor='var(--green)'; }});
+  }
+  ch.querySelectorAll('button').forEach(b=>b.disabled=true);
+  setTimeout(blitzNextQ,700);
+}
+
+// ═══════════════════════════════ PRACTICE DATA ═══════════════════════════════
+const PQ={
+  pseq:[
+    {q:"Find the 10th term: 3,7,11,15,…",diff:"easy",ans:"a₁=3,d=4 → a₁₀=3+9(4)=<strong>39</strong>"},
+    {q:"Find the 25th term: 2,5,8,11,…",diff:"easy",ans:"a₂₅=2+24(3)=<strong>74</strong>"},
+    {q:"6th term=29, 12th term=59. Find a₁ and d.",diff:"med",ans:"d=(59−29)/6=5. a₁=29−5(5)=<strong>4</strong>; d=<strong>5</strong>"},
+    {q:"What term of 3,7,11,… equals 99?",diff:"med",ans:"99=3+(n−1)(4)→n=<strong>25</strong>"},
+    {q:"Insert 5 arithmetic means between 8 and −10.",diff:"med",ans:"7 terms,d=−3. Means:<strong>5,2,−1,−4,−7</strong>"},
+    {q:"a₃=4, a₇=28. Find a₁, d, and a₁₅.",diff:"med",ans:"d=6,a₁=−8. a₁₅=−8+14(6)=<strong>76</strong>"},
+    {q:"50th term of −18,−12,−6,0,…",diff:"med",ans:"a₅₀=−18+49(6)=<strong>276</strong>"},
+    {q:"a₁=100, d=−7. Find the first negative term.",diff:"hard",ans:"100+(n−1)(−7)<0→n>15.3→<strong>n=16</strong>, a₁₆=−5"},
+    {q:"a₅=9, a₈=21. Find a₁.",diff:"hard",ans:"d=4. a₁=9−4(4)=<strong>−7</strong>"},
+    {q:"Mean of 7,9,11,13,x,21=13. Find x.",diff:"hard",ans:"13=(61+x)/6→x=<strong>17</strong>"},
+    {q:"Find 3 arithmetic means between 12 and 40.",diff:"med",ans:"d=7. Means:<strong>19,26,33</strong>"},
+    {q:"Prize Day 20: Day 1=₱150, +₱150/day.",diff:"easy",ans:"a₂₀=150+19(150)=<strong>₱3,000</strong>"},
+    {q:"Is aₙ=4n−3 arithmetic? Find d and a₁.",diff:"easy",ans:"a₁=1,a₂=5. Yes—<strong>d=4</strong>"},
+    {q:"100th positive odd integer.",diff:"med",ans:"aₙ=1+(n−1)(2)→a₁₀₀=<strong>199</strong>"},
+    {q:"a₂=−1, a₅=−10. Find a₈.",diff:"hard",ans:"d=−3. a₈=−10+3(−3)=<strong>−19</strong>"},
+    {q:"Sum of 3rd and 9th terms=26, a₁=2. Find d.",diff:"hard",ans:"(2+2d)+(2+8d)=26→d=<strong>2.2</strong>"},
+    {q:"23rd term: aₙ=5/2+(1/3)(n−1).",diff:"med",ans:"a₂₃=5/2+22/3=<strong>59/6≈9.83</strong>"},
+    {q:"a₁=−3, d=4, n=15. Find a₁₅.",diff:"easy",ans:"a₁₅=−3+14(4)=<strong>53</strong>"},
+    {q:"Sequence 8,__,__,__,−8. Find d and missing terms.",diff:"med",ans:"5 terms,d=−4. Missing:<strong>4,0,−4</strong>"},
+    {q:"3 consecutive terms sum to 33, product is 1155. Find them.",diff:"hard",ans:"Let a−d,a,a+d. 3a=33→a=11. d=4. Terms:<strong>7,11,15</strong>"},
+  ],
+  pser:[
+    {q:"S₁₀ of 5,10,15,20,…",diff:"easy",ans:"S₁₀=5·55=<strong>275</strong>"},
+    {q:"S₂₀ of −8,1,10,19,…",diff:"med",ans:"S₂₀=10·155=<strong>1550</strong>"},
+    {q:"S₃₀ of 4,10,16,22,…",diff:"med",ans:"S₃₀=15·182=<strong>2730</strong>"},
+    {q:"S₂₅ of 15,26,37,48,…",diff:"med",ans:"S₂₅=12.5·294=<strong>3675</strong>"},
+    {q:"S₁₆ of −18,−12,−6,0,…",diff:"med",ans:"a₁₆=72. S₁₆=8·54=<strong>432</strong>"},
+    {q:"S₂₅ where a₃=4, a₇=28.",diff:"hard",ans:"d=6,a₁=−8. S₂₅=12.5·128=<strong>1600</strong>"},
+    {q:"a₅=9, a₈=21. Find S₅₀.",diff:"hard",ans:"d=4,a₁=−7. S₅₀=25·182=<strong>4550</strong>"},
+    {q:"30 roses top step, +5/step, 15 steps. Total?",diff:"hard",ans:"S₁₅=7.5·130=<strong>975 roses</strong>"},
+    {q:"Sₙ: a₁=−5, aₙ=−59, n=10.",diff:"easy",ans:"S=5·(−64)=<strong>−320</strong>"},
+    {q:"Sₙ: a₁=2, aₙ=100, n=15.",diff:"easy",ans:"S=7.5·102=<strong>765</strong>"},
+    {q:"25 seats row 1, +2/row, 20 rows. Total?",diff:"med",ans:"S₂₀=10·88=<strong>880</strong>"},
+    {q:"Sum 1+2+…+100.",diff:"easy",ans:"S=50·101=<strong>5,050</strong>"},
+    {q:"Sum first 50 positive odd integers.",diff:"med",ans:"50²=<strong>2,500</strong>"},
+    {q:"$35k yr1, +$3k/yr, 10 years total.",diff:"hard",ans:"S=5·97000=<strong>$485,000</strong>"},
+    {q:"Sum integers 50 to 100.",diff:"hard",ans:"n=51. S=25.5·150=<strong>3,825</strong>"},
+    {q:"Σ(3n−1) n=1 to 20.",diff:"med",ans:"a₁=2,a₂₀=59. S=10·61=<strong>610</strong>"},
+    {q:"S₁₀=330, d=6. Find a₁.",diff:"hard",ans:"10a₁+270=330→a₁=<strong>6</strong>"},
+    {q:"₱500/mo, +₱100/mo, 24 months.",diff:"hard",ans:"S=12·3300=<strong>₱39,600</strong>"},
+    {q:"How many terms of 1,4,7,… for sum>1000?",diff:"hard",ans:"S₂₇=1080>1000→<strong>n=27</strong>"},
+    {q:"Sum of first n even integers when n=15.",diff:"med",ans:"n(n+1)=15·16=<strong>240</strong>"},
+  ],
+  psig:[
+    {q:"Expand Σ(2n+1) n=1 to 5",diff:"easy",ans:"3+5+7+9+11=<strong>35</strong>"},
+    {q:"Expand Σ(n−2) n=1 to 5",diff:"easy",ans:"−1+0+1+2+3=<strong>5</strong>"},
+    {q:"Evaluate Σ(−5n+2) n=3 to 8",diff:"med",ans:"−13−18−23−28−33−38=<strong>−153</strong>"},
+    {q:"Write in sigma: 2+4+6+8+10",diff:"easy",ans:"<strong>Σ(2n) n=1 to 5</strong>"},
+    {q:"Write in sigma: 3+6+9+12+15+18",diff:"easy",ans:"<strong>Σ(3n) n=1 to 6</strong>"},
+    {q:"Sigma (n=1): −8+1+10+19+… (20 terms)",diff:"med",ans:"<strong>Σ(9n−17) n=1 to 20</strong>"},
+    {q:"Sigma (n=1): 4+10+16+22+… (30 terms)",diff:"med",ans:"<strong>Σ(6n−2) n=1 to 30</strong>"},
+    {q:"Evaluate Σ(4n−3) n=1 to 10",diff:"med",ans:"S=5·38=<strong>190</strong>"},
+    {q:"Evaluate Σ(5−2n) n=1 to 8",diff:"med",ans:"S=4·(−8)=<strong>−32</strong>"},
+    {q:"Evaluate Σn n=1 to 50",diff:"med",ans:"S=25·51=<strong>1275</strong>"},
+    {q:"Σ(3n+b) n=1 to 10=155. Find b.",diff:"hard",ans:"165+10b=155→b=<strong>−1</strong>"},
+    {q:"Is Σ(3n²−1) arithmetic?",diff:"hard",ans:"No — differences not constant. <strong>NOT arithmetic</strong>"},
+    {q:"Evaluate Σ(100−4n) n=1 to 25",diff:"hard",ans:"S=12.5·96=<strong>1200</strong>"},
+    {q:"Find n if Σ(3k) k=1 to n=630",diff:"hard",ans:"3n(n+1)/2=630→n=<strong>20</strong>"},
+    {q:"Evaluate Σ(n+5) n=3 to 12",diff:"med",ans:"10 terms. S=5·25=<strong>125</strong>"},
+    {q:"10+13+16+…+52 in sigma and sum.",diff:"hard",ans:"Σ(3n+7) n=1 to 15. S=7.5·62=<strong>465</strong>"},
+    {q:"Evaluate Σ(½k−3) k=2 to 14",diff:"hard",ans:"13 terms. S=<strong>13</strong>"},
+    {q:"If Σaₙ n=1 to 20=1550 and a₁=−8, find d.",diff:"hard",ans:"10[−16+19d]=1550→d=<strong>9</strong>"},
+    {q:"Evaluate Σ(2ⁿ) n=1 to 5. Is this arithmetic?",diff:"med",ans:"2+4+8+16+32=62. <strong>NOT arithmetic</strong> (geometric!)"},
+    {q:"Write 7+11+15+…+51 in sigma notation.",diff:"hard",ans:"d=4,n=12,aₙ=4n+3. <strong>Σ(4n+3) n=1 to 12</strong>"},
+  ],
+  pharm:[
+    {q:"Find the 6th term of the harmonic sequence: 1/2, 1/5, 1/8, …",diff:"easy",ans:"Arith: a₁=2,d=3. a₆=2+5(3)=17. H₆=<strong>1/17</strong>"},
+    {q:"Is 1/3, 1/6, 1/9, 1/12 harmonic? Why?",diff:"easy",ans:"Arith sequence: 3,6,9,12 — d=3 constant. <strong>Yes!</strong>"},
+    {q:"Find H₁₀ of: 1/1, 1/4, 1/7, …",diff:"easy",ans:"Arith: a₁=1,d=3. a₁₀=28. H₁₀=<strong>1/28</strong>"},
+    {q:"Which term of 1/3,1/5,1/7,… is 1/23?",diff:"med",ans:"Arith: 23=3+(n−1)(2)→n=<strong>11</strong>"},
+    {q:"Insert 2 harmonic means between 1/4 and 1/16.",diff:"med",ans:"Arith: a₁=4,a₄=16,d=4. Harm means:<strong>1/8, 1/12</strong>"},
+    {q:"Find HM of 4 and 12.",diff:"easy",ans:"HM=2(4)(12)/(4+12)=96/16=<strong>6</strong>"},
+    {q:"Verify AM≥GM≥HM for a=4, b=9.",diff:"med",ans:"AM=6.5, GM=6, HM=72/13≈5.54. <strong>6.5≥6≥5.54 ✓</strong>"},
+    {q:"Average speed: 60 km/h going, 40 km/h returning.",diff:"med",ans:"HM=2(60)(40)/100=<strong>48 km/h</strong>"},
+    {q:"H₅ of harmonic sequence with arith a₁=3, d=2.",diff:"hard",ans:"H₅=1/[3+4(2)]=<strong>1/11</strong>"},
+    {q:"Given harmonic sequence 1/a,1/(a+3),1/(a+6),…, H₄=1/15. Find a.",diff:"hard",ans:"a+9=15→a=<strong>6</strong>"},
+    {q:"HM of 3 numbers: 2, 3, 6.",diff:"med",ans:"HM=3/(1/2+1/3+1/6)=3/1=<strong>3</strong>"},
+    {q:"5th harmonic mean in sequence if arith a₁=3, d=2.",diff:"med",ans:"H₅=1/(3+4·2)=<strong>1/11</strong>"},
+  ],
+  prec:[
+    {q:"Convert to explicit: a₁=2, aₙ=aₙ₋₁+5",diff:"easy",ans:"aₙ=2+(n−1)(5)=<strong>5n−3</strong>"},
+    {q:"Convert to explicit: a₁=−4, aₙ=aₙ₋₁+3",diff:"easy",ans:"aₙ=−4+(n−1)(3)=<strong>3n−7</strong>"},
+    {q:"Convert to recursive: aₙ=7n−2",diff:"easy",ans:"a₁=5, d=7. <strong>a₁=5, aₙ=aₙ₋₁+7</strong>"},
+    {q:"Convert to recursive: aₙ=−2n+10",diff:"easy",ans:"a₁=8, d=−2. <strong>a₁=8, aₙ=aₙ₋₁−2</strong>"},
+    {q:"Which is faster for finding a₅₀?",diff:"easy",ans:"<strong>Explicit</strong> — plug n=50 directly."},
+    {q:"a₁=1, aₙ=aₙ₋₁+2n. Is this arithmetic?",diff:"hard",ans:"d changes each step. <strong>NOT arithmetic</strong>"},
+    {q:"Find the 15th term: a₁=3, d=4.",diff:"med",ans:"a₁₅=3+14(4)=<strong>59</strong>"},
+    {q:"Given a₁=10, d=−3. Write both formulas.",diff:"med",ans:"Explicit: <strong>13−3n</strong>. Recursive: <strong>a₁=10, aₙ=aₙ₋₁−3</strong>"},
+    {q:"a₁=5, d=0. Write explicit formula.",diff:"easy",ans:"<strong>aₙ=5</strong> (constant sequence)"},
+    {q:"Given aₙ=4n+1. Find a₁, d, verify a₃=13.",diff:"med",ans:"a₁=5, d=4. a₃=13. <strong>Verified ✓</strong>"},
+  ]
+};
+
+let practiceLoaded=false;
+function renderPractice(){
+  if(practiceLoaded)return;practiceLoaded=true;
+  ['pseq','pser','psig','pharm','prec'].forEach(key=>{
+    const container=document.getElementById(key);
+    if(!container)return;
+    container.innerHTML=PQ[key].map((item,i)=>`
+      <div class="qcard">
+        <div class="qhdr"><span class="qnum">Q${i+1}</span><span class="pill ${item.diff}">${item.diff.toUpperCase()}</span></div>
+        <div class="qtxt">${item.q}</div>
+        <button class="rbtn" onclick="toggleR(this)">👁 Reveal Answer</button>
+        <div class="abox"><strong>Solution:</strong> ${item.ans}</div>
+      </div>
+    `).join('');
+  });
+}
+function toggleR(btn){
+  const box=btn.nextElementSibling;
+  box.classList.toggle('show');
+  btn.textContent=box.classList.contains('show')?'🙈 Hide Answer':'👁 Reveal Answer';
+  if(box.classList.contains('show')){ gainXP(3); }
+}
+
+const HARM_QS=[
+  {q:"Find the 5th term: 1/2, 1/5, 1/8, …",diff:"easy",ans:"Arith: a₁=2,d=3. a₅=14. H₅=<strong>1/14</strong>"},
+  {q:"Which term is 1/26 in 1/2, 1/5, 1/8, …?",diff:"med",ans:"26=2+(n−1)(3)→n=<strong>9</strong>"},
+  {q:"Insert 3 harmonic means between 1/3 and 1/15.",diff:"hard",ans:"Arith: a₁=3,a₅=15,d=3. Harm:<strong>1/6, 1/9, 1/12</strong>"},
+  {q:"HM of 6 and 12?",diff:"easy",ans:"2(6)(12)/18=<strong>8</strong>"},
+  {q:"Student walks 4 km/h, returns 6 km/h. Average?",diff:"med",ans:"HM=2(4)(6)/10=<strong>4.8 km/h</strong>"},
+];
+let harmLoaded=false;
+function renderHarmPractice(){
+  if(harmLoaded)return;harmLoaded=true;
+  const c=document.getElementById('harm-qs');
+  if(!c)return;
+  c.innerHTML=HARM_QS.map((item,i)=>`
+    <div class="qcard">
+      <div class="qhdr"><span class="qnum">H${i+1}</span><span class="pill ${item.diff}">${item.diff.toUpperCase()}</span></div>
+      <div class="qtxt">${item.q}</div>
+      <button class="rbtn" onclick="toggleR(this)">👁 Reveal Answer</button>
+      <div class="abox"><strong>Solution:</strong> ${item.ans}</div>
+    </div>
+  `).join('');
+}
+
+const BOSS=[
+  {n:1,type:'Identify',q:'Sequence 7,12,17,22,… — Identify all variables then find a₄₀.',ans:'a₁=7,d=5,n=40. a₄₀=7+39(5)=<strong>202</strong>'},
+  {n:2,type:'Compute',q:'a₁=−3,d=4,n=15. Find a₁₅ and S₁₅.',ans:'a₁₅=53. S₁₅=7.5·50=<strong>375</strong>'},
+  {n:3,type:'Word',q:'Logs: 25 bottom,24 next,…,1 top. Total?',ans:'S₂₅=12.5·26=<strong>325 logs</strong>'},
+  {n:4,type:'Sigma',q:'Evaluate Σ(6n−5) n=1 to 12.',ans:'a₁=1,a₁₂=67. S=6·68=<strong>408</strong>'},
+  {n:5,type:'Missing',q:'aₙ=71,a₁=−1,d=6. Find n, then Sₙ.',ans:'n=13. Sₙ=6.5·70=<strong>455</strong>'},
+  {n:6,type:'Harmonic',q:'Find H₄ of harmonic sequence: 1/3,1/7,1/11,…',ans:'Arith: a₁=3,d=4. a₄=15. H₄=<strong>1/15</strong>'},
+  {n:7,type:'Compute',q:'Sum of all multiples of 7 from 7 to 700.',ans:'n=100. S=50·707=<strong>35,350</strong>'},
+  {n:8,type:'Missing',q:'S₂₀=1550,a₁=−8. Find d, then a₂₀.',ans:'d=9. a₂₀=<strong>163</strong>'},
+  {n:9,type:'Sigma',q:'Write 5+9+13+…+97 in sigma and compute.',ans:'Σ(4n+1) n=1 to 24. S=<strong>1224</strong>'},
+  {n:10,type:'Word',q:'Theater: 30 rows, row 1=18 seats,+4/row. Total?',ans:'S₃₀=15·152=<strong>2,280</strong>'},
+  {n:11,type:'Recursive',q:'Convert aₙ=3n+2 to recursive. Find a₁₀.',ans:'a₁=5,d=3. a₁₀=<strong>32</strong>'},
+  {n:12,type:'Compute',q:'S₅₀ of 100,97,94,91,…',ans:'d=−3. S₅₀=25·53=<strong>1,325</strong>'},
+  {n:13,type:'Missing',q:'S₁₀=330,d=6. Find a₁.',ans:'a₁=<strong>6</strong>'},
+  {n:14,type:'Word',q:'Deposit ₱500/mo,+₱100/mo,24 months. Total?',ans:'S₂₄=12·3300=<strong>₱39,600</strong>'},
+  {n:15,type:'Harmonic',q:'HM of 5 and 20. Verify AM≥GM≥HM.',ans:'HM=<strong>8</strong>. 12.5≥10≥8 ✓'},
+  {n:16,type:'Compute',q:'15th term and S₁₅ of ½,1,3/2,2,…',ans:'a₁₅=7.5. S₁₅=<strong>60</strong>'},
+  {n:17,type:'Missing',q:'3 consecutive terms: sum=33, product=1155.',ans:'a=11,d=4. Terms:<strong>7,11,15</strong>'},
+  {n:18,type:'Word',q:'Concert: row 1=20 seats,+3/row,18 rows. Total?',ans:'S₁₈=9·91=<strong>819 seats</strong>'},
+  {n:19,type:'Sigma',q:'Expand Σ(−2n+10) n=1 to 5 and verify.',ans:'8+6+4+2+0=20. Formula: S=5/2·8=<strong>20 ✓</strong>'},
+  {n:20,type:'Non-Conv.',q:'Sₙ=3n²+2n. Find a₁, d, and a₁₀.',ans:'a₁=5, a₂=11. d=6. a₁₀=<strong>59</strong>'},
+  {n:21,type:'Word',q:'Ball: 50cm 1st,−3cm each. Last=5cm. Total dist?',ans:'n=16. S=<strong>440 cm</strong>'},
+  {n:22,type:'Compute',q:'S₁₂ where a₃=7 and a₇=19.',ans:'d=3,a₁=1. S₁₂=6·35=<strong>210</strong>'},
+  {n:23,type:'Harmonic',q:'Insert 2 harmonic means between 1/6 and 1/18.',ans:'Arith: a₁=6,a₄=18,d=4. Harm:<strong>1/10, 1/14</strong>'},
+  {n:24,type:'Word',q:'Profit: ₱500k yr1,+₱80k/yr,10 years total.',ans:'S₁₀=5·1720000=<strong>₱8,600,000</strong>'},
+  {n:25,type:'Non-Conv.',q:'a₃+a₉=40. Find a₆.',ans:'By symmetry: a₆=(a₃+a₉)/2=<strong>20</strong>'},
+  {n:26,type:'Compute',q:'Sum integers 1 to 200.',ans:'S=100·201=<strong>20,100</strong>'},
+  {n:27,type:'Recursive',q:'Is Fibonacci (aₙ=aₙ₋₁+aₙ₋₂) arithmetic?',ans:'1,1,2,3,5,… differences vary. <strong>NOT arithmetic</strong>'},
+  {n:28,type:'Word',q:'30 roses top step,+5/step,15 steps. Total?',ans:'S₁₅=7.5·130=<strong>975 roses</strong>'},
+  {n:29,type:'Identify',q:'a₂=−1,a₅=−10. Find a₁,d,a₈,S₈.',ans:'d=−3,a₁=2. a₈=−19. S₈=<strong>−68</strong>'},
+  {n:30,type:'⚔️ FINAL',q:'a₅=23,S₁₀=320. Find a₁,d,a₂₀,S₃₀,Sigma notation.',ans:'d=18,a₁=−49. a₂₀=293. S₃₀=6,360. <strong>Σ(18n−67) n=1 to 30</strong>'},
+];
+const TC={Identify:'teal',Compute:'blue',Word:'orange',Sigma:'green',Missing:'purple',Harmonic:'pink','Non-Conv.':'navy',Recursive:'orange','⚔️ FINAL':'red'};
+let bossLoaded=false;
+function renderBoss(){
+  if(bossLoaded)return;bossLoaded=true;
+  document.getElementById('boss-qs').innerHTML=BOSS.map(item=>`
+    <div class="qcard">
+      <div class="qhdr"><span class="qnum">Q${item.n}</span><span class="pill ${TC[item.type]||'teal'}">${item.type}</span></div>
+      <div class="qtxt">${item.q}</div>
+      <button class="rbtn" onclick="toggleR(this)">👁 Reveal Full Solution</button>
+      <div class="abox"><strong>Solution:</strong> ${item.ans}</div>
+    </div>
+  `).join('');
+}
+
+// init stats on load
+renderStats();
+</script>
+</body>
+</html>

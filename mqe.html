@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physics 1 — Study & Notes Hub ✦</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root {
+  --cream:#fdf6ec; --green-dk:#4a7c59; --green-md:#6aab7e; --green-lt:#c2e0c8;
+  --red:#c94f4f; --red-lt:#e87070; --tan:#d4a96a; --tan-lt:#f2ddb4; --brown:#7a5230;
+  --glass:rgba(255,255,255,0.70); --gb:rgba(255,255,255,0.50);
+  --shadow:0 8px 32px rgba(74,124,89,0.16); --r:20px; --r-sm:12px;
+  --fh:'Fredoka One',cursive; --fb:'Nunito',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--fb);background:var(--cream);overflow-x:hidden;cursor:none;}
+
+/* cursor — small dot only */
+#cur{position:fixed;width:10px;height:10px;border-radius:50%;background:var(--green-dk);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .05s;}
+
+/* parallax bg */
+#pbg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.leaf{position:absolute;border-radius:50% 0 50% 0;opacity:.10;animation:floatL linear infinite;}
+@keyframes floatL{0%{transform:translateY(0) rotate(0deg);}100%{transform:translateY(-110vh) rotate(360deg);}}
+
+/* browser frame */
+#frame{position:relative;z-index:10;max-width:1120px;margin:28px auto 60px;border-radius:26px;background:var(--cream);box-shadow:0 18px 64px rgba(74,124,89,0.20),0 2px 8px rgba(0,0,0,0.08);border:3px solid var(--green-md);overflow:hidden;}
+
+/* title bar */
+#tbar{background:linear-gradient(90deg,var(--green-dk),var(--green-md));padding:10px 18px;display:flex;align-items:center;gap:12px;}
+.dot{width:14px;height:14px;border-radius:50%;}
+.dot.r{background:#e87070;}.dot.y{background:#f0d5a8;}.dot.g{background:#a8d5b0;}
+.ubar{flex:1;background:rgba(255,255,255,0.20);border-radius:20px;padding:4px 16px;color:#fff;font-family:var(--fb);font-size:13px;font-weight:700;}
+.ttxt{color:#fff;font-family:var(--fh);font-size:17px;}
+
+/* deco */
+.deco{height:9px;background:repeating-linear-gradient(90deg,var(--tan) 0,var(--tan) 17px,var(--green-md) 17px,var(--green-md) 34px);}
+
+/* tabs */
+#tabs{display:flex;flex-wrap:wrap;gap:0;background:var(--tan-lt);border-bottom:2px solid var(--tan);padding:0 16px;}
+.tab{padding:10px 16px;cursor:pointer;font-family:var(--fb);font-weight:800;font-size:12px;color:var(--brown);border-bottom:3px solid transparent;border-radius:8px 8px 0 0;transition:all .2s;display:flex;align-items:center;gap:5px;}
+.tab:hover{background:rgba(255,255,255,0.5);color:var(--green-dk);}
+.tab.active{background:var(--cream);color:var(--green-dk);border-bottom:3px solid var(--green-dk);}
+
+/* ribbon */
+.ribbon{display:flex;overflow:hidden;white-space:nowrap;background:var(--red);padding:6px 0;}
+.rib-inner{display:flex;gap:28px;animation:ribscroll 22s linear infinite;font-family:var(--fh);font-size:12px;color:#fff;letter-spacing:.06em;}
+@keyframes ribscroll{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* now playing */
+#np{background:var(--green-dk);color:#fff;padding:7px 22px;display:flex;align-items:center;gap:12px;font-family:var(--fh);font-size:13px;}
+.npdot{width:8px;height:8px;border-radius:50%;background:var(--tan);animation:npulse 1.1s infinite;}
+@keyframes npulse{0%,100%{transform:scale(1);}50%{transform:scale(1.6);}}
+
+/* content */
+#content{padding:26px 22px;min-height:600px;}
+.panel{display:none;animation:fadein .32s ease;}
+.panel.active{display:block;}
+@keyframes fadein{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* glass card */
+.card{background:var(--glass);backdrop-filter:blur(12px);border-radius:var(--r);border:2px solid var(--gb);box-shadow:var(--shadow);padding:20px 22px;margin-bottom:18px;transition:transform .2s,box-shadow .2s;}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(74,124,89,0.20);}
+.card.green-tint{background:linear-gradient(135deg,rgba(74,124,89,0.10),rgba(194,224,200,0.22));}
+.card.tan-tint{background:linear-gradient(135deg,rgba(212,169,106,0.15),rgba(242,221,180,0.25));}
+.card.red-tint{background:linear-gradient(135deg,rgba(201,79,79,0.10),rgba(232,112,112,0.12));}
+
+/* layout */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+@media(max-width:760px){.g2,.g3{grid-template-columns:1fr;}}
+
+/* badge */
+.badge{display:inline-block;border-radius:30px;padding:3px 12px;font-size:11px;font-weight:900;letter-spacing:.07em;margin-bottom:8px;}
+.badge.gr{background:var(--green-dk);color:#fff;}
+.badge.tn{background:var(--tan);color:var(--brown);}
+.badge.rd{background:var(--red);color:#fff;}
+.badge.wt{background:#fff;color:var(--brown);border:1.5px solid var(--tan);}
+
+/* headings */
+.ch{font-family:var(--fh);font-size:22px;color:var(--green-dk);margin-bottom:4px;}
+.ch2{font-family:var(--fh);font-size:17px;color:var(--green-dk);margin-bottom:6px;}
+.ch3{font-family:var(--fh);font-size:14px;color:var(--brown);margin-bottom:4px;}
+.sub{font-size:12px;color:var(--brown);font-weight:700;}
+
+/* body text */
+.txt{font-size:13.5px;font-weight:600;color:#4a3728;line-height:1.75;margin-bottom:10px;}
+.txt b{color:var(--green-dk);}
+.txt em{color:var(--red);font-style:normal;font-weight:900;}
+
+/* formula */
+.fbox{background:linear-gradient(135deg,rgba(74,124,89,0.10),rgba(168,213,176,0.18));border-left:5px solid var(--green-dk);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:16px 20px;margin:12px 0;text-align:center;}
+.fbox .feq{font-family:var(--fh);font-size:22px;color:var(--green-dk);letter-spacing:.04em;}
+.fbox .fsub{font-size:12px;color:var(--brown);font-weight:700;margin-top:4px;}
+
+/* variable pills */
+.vp{display:inline-block;background:var(--green-dk);color:#fff;border-radius:20px;padding:3px 12px;font-weight:800;font-size:13px;cursor:pointer;position:relative;margin:3px;transition:transform .15s,background .15s;}
+.vp:hover{background:var(--red);transform:scale(1.08);}
+.vp .tt{display:none;position:absolute;bottom:130%;left:50%;transform:translateX(-50%);width:240px;background:var(--brown);color:#fff;border-radius:var(--r-sm);padding:13px 15px;font-size:12px;font-weight:600;z-index:200;box-shadow:0 8px 24px rgba(0,0,0,0.24);text-align:left;line-height:1.6;}
+.vp:hover .tt{display:block;}
+.vp .tt::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:7px solid transparent;border-top-color:var(--brown);}
+.tt-lbl{font-family:var(--fh);font-size:14px;color:var(--tan-lt);margin-bottom:5px;}
+
+/* table */
+.tbl{width:100%;border-collapse:collapse;margin-top:10px;}
+.tbl th{background:var(--green-dk);color:#fff;font-family:var(--fh);padding:8px 12px;font-size:12px;letter-spacing:.04em;text-align:left;}
+.tbl td{padding:8px 12px;font-size:12px;font-weight:700;color:var(--brown);border-bottom:1px solid var(--tan-lt);}
+.tbl tr:hover td{background:rgba(168,213,176,0.18);}
+
+/* steps */
+.steps{list-style:none;counter-reset:s;}
+.steps li{counter-increment:s;padding:9px 14px 9px 46px;position:relative;margin-bottom:7px;background:rgba(255,255,255,0.55);border-radius:var(--r-sm);font-size:13px;font-weight:700;color:var(--brown);border:1.5px solid var(--gb);}
+.steps li::before{content:counter(s);position:absolute;left:10px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:var(--green-dk);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-size:13px;}
+
+/* bullets */
+.blist{list-style:none;padding:0;}
+.blist li{padding:6px 0 6px 22px;position:relative;font-size:13px;font-weight:600;color:#4a3728;line-height:1.6;}
+.blist li::before{content:'✦';position:absolute;left:0;color:var(--green-md);font-size:11px;top:8px;}
+
+/* canvas */
+.canv-wrap{position:relative;border-radius:var(--r);overflow:hidden;background:#0d1f14;}
+.canv-wrap canvas{display:block;width:100%!important;}
+.canv-lbl{position:absolute;top:10px;left:12px;font-family:var(--fh);font-size:12px;color:#fff;background:rgba(0,0,0,0.4);border-radius:20px;padding:3px 12px;}
+.canv-info{position:absolute;bottom:10px;right:12px;font-family:var(--fh);font-size:11px;color:rgba(255,255,255,0.7);text-align:right;}
+
+/* slider */
+.slrow{display:flex;align-items:center;gap:10px;margin-top:9px;flex-wrap:wrap;}
+.slrow label{font-weight:800;font-size:12px;color:var(--brown);min-width:130px;}
+.slrow input[type=range]{-webkit-appearance:none;flex:1;height:5px;border-radius:10px;background:linear-gradient(90deg,var(--green-dk),var(--green-lt));outline:none;}
+.slrow input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:19px;height:19px;border-radius:50%;background:var(--red);cursor:pointer;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.2);}
+.slval{font-family:var(--fh);font-size:13px;color:var(--green-dk);min-width:60px;}
+
+/* result box */
+.rbox{background:rgba(74,124,89,0.12);border-radius:var(--r-sm);padding:10px 14px;margin-top:10px;font-size:13px;font-weight:700;color:var(--brown);}
+.rbox span{font-family:var(--fh);font-size:18px;color:var(--red);}
+
+/* quiz */
+.qcard{background:var(--glass);border-radius:var(--r-sm);border:2px solid var(--gb);padding:15px 18px;margin-bottom:13px;}
+.qnum{font-family:var(--fh);color:var(--red);font-size:14px;margin-bottom:5px;}
+.qtxt{font-size:13px;font-weight:700;color:var(--brown);line-height:1.65;margin-bottom:9px;}
+.ainput{width:100%;padding:8px 12px;border-radius:var(--r-sm);border:2px solid var(--tan);font-family:var(--fb);font-weight:700;font-size:13px;background:rgba(255,255,255,0.8);outline:none;color:var(--brown);}
+.ainput:focus{border-color:var(--green-dk);}
+.rbtn{margin-top:7px;padding:6px 16px;border-radius:20px;border:none;background:var(--tan);color:var(--brown);font-family:var(--fb);font-weight:800;font-size:12px;cursor:pointer;transition:background .2s;}
+.rbtn:hover{background:var(--green-dk);color:#fff;}
+.arev{display:none;margin-top:9px;background:rgba(74,124,89,0.12);border-radius:var(--r-sm);padding:12px 14px;font-size:12.5px;font-weight:700;color:var(--green-dk);border-left:4px solid var(--green-dk);line-height:1.7;}
+.arev.show{display:block;animation:fadein .25s ease;}
+
+/* minigame */
+.mgbox{border-radius:var(--r);padding:20px;color:#fff;margin-bottom:18px;}
+.mgbox h3{font-family:var(--fh);font-size:18px;margin-bottom:8px;}
+.mgscore{font-family:var(--fh);font-size:26px;color:var(--tan-lt);}
+.mgq{background:rgba(255,255,255,0.14);border-radius:var(--r-sm);padding:13px;margin:10px 0;font-weight:700;font-size:14px;line-height:1.5;}
+.mgopts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px;}
+.mgbtn{padding:9px 12px;border-radius:var(--r-sm);border:2px solid rgba(255,255,255,0.35);background:rgba(255,255,255,0.13);color:#fff;font-family:var(--fb);font-weight:800;font-size:13px;cursor:pointer;transition:all .2s;}
+.mgbtn:hover{background:rgba(255,255,255,0.28);transform:scale(1.03);}
+.mgbtn.correct{background:rgba(168,213,176,0.45);border-color:#a8d5b0;}
+.mgbtn.wrong{background:rgba(232,112,112,0.45);border-color:#e87070;}
+.mgbtn:disabled{cursor:not-allowed;}
+.mgfb{font-weight:800;font-size:13px;margin-top:8px;min-height:20px;}
+.mgnxt{margin-top:10px;padding:7px 20px;border-radius:20px;border:none;background:var(--tan);color:var(--brown);font-family:var(--fb);font-weight:800;font-size:12px;cursor:pointer;display:none;}
+
+/* gauntlet */
+.gbanner{background:linear-gradient(135deg,var(--red),#8b1a1a);border-radius:var(--r);padding:22px;color:#fff;text-align:center;margin-bottom:20px;}
+.gbanner h2{font-family:var(--fh);font-size:28px;}
+.gbanner p{font-size:13px;font-weight:700;opacity:.85;margin-top:5px;}
+
+hr.deco-hr{border:none;border-top:2px dashed var(--tan);margin:16px 0;}
+.pill{display:inline-block;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:800;background:var(--tan-lt);color:var(--brown);margin:2px;}
+
+/* right-hand rule box */
+.rhr-box{background:linear-gradient(135deg,rgba(201,79,79,0.12),rgba(212,169,106,0.15));border:2px solid rgba(201,79,79,0.3);border-radius:var(--r);padding:18px 20px;margin:14px 0;}
+
+/* callout */
+.callout{border-left:4px solid var(--green-dk);background:rgba(74,124,89,0.08);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:12px 16px;margin:12px 0;font-size:13px;font-weight:700;color:var(--brown);line-height:1.65;}
+.callout.red{border-left-color:var(--red);background:rgba(201,79,79,0.07);}
+.callout.tan{border-left-color:var(--tan);background:rgba(212,169,106,0.10);}
+
+/* scroll top */
+#stbtn{position:fixed;bottom:22px;right:22px;width:42px;height:42px;background:var(--green-dk);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,0.18);z-index:200;opacity:0;transition:opacity .3s,transform .2s;}
+#stbtn.vis{opacity:1;}#stbtn:hover{transform:scale(1.15);}
+
+/* energy bar */
+.ebar-wrap{display:flex;gap:8px;align-items:center;margin:4px 0;}
+.ebar-lbl{font-size:11px;font-weight:800;color:var(--brown);min-width:28px;}
+.ebar{flex:1;height:12px;background:rgba(255,255,255,0.4);border-radius:10px;overflow:hidden;border:1.5px solid var(--gb);}
+.ebar-fill{height:100%;border-radius:10px;transition:width .3s ease;}
+
+/* ── EQUATION MANIPULATOR ── */
+.eq-manip{background:linear-gradient(135deg,rgba(74,124,89,0.08),rgba(194,224,200,0.20));border:2px solid var(--green-lt);border-radius:var(--r);padding:18px 20px;margin:14px 0;}
+.eq-manip .em-title{font-family:var(--fh);font-size:15px;color:var(--green-dk);margin-bottom:12px;}
+.eq-display{background:#0d1f14;border-radius:var(--r-sm);padding:14px;text-align:center;font-family:var(--fh);font-size:20px;color:#a8d5b0;margin-bottom:12px;letter-spacing:.04em;min-height:52px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;}
+.eq-display .eq-num{color:var(--tan);}
+.eq-display .eq-var{color:#e87070;}
+.eq-display .eq-result{color:#6aab7e;font-size:24px;}
+.em-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+@media(max-width:600px){.em-grid{grid-template-columns:1fr;}}
+.em-var{background:rgba(255,255,255,0.65);border-radius:var(--r-sm);padding:10px 12px;border:1.5px solid var(--gb);}
+.em-var label{font-size:11px;font-weight:900;color:var(--green-dk);display:block;margin-bottom:5px;}
+.em-var input[type=range]{width:100%;-webkit-appearance:none;height:5px;border-radius:10px;background:linear-gradient(90deg,var(--green-dk),var(--green-lt));outline:none;margin-bottom:4px;}
+.em-var input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:var(--red);cursor:pointer;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.2);}
+.em-val{font-family:var(--fh);font-size:15px;color:var(--brown);}
+.em-insight{background:rgba(201,79,79,0.09);border:1.5px solid rgba(201,79,79,0.25);border-radius:var(--r-sm);padding:10px 14px;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--brown);line-height:1.6;}
+.em-insight b{color:var(--red);}
+
+/* readiness quiz */
+.rq-wrap{background:linear-gradient(135deg,rgba(212,169,106,0.15),rgba(242,221,180,0.30));border:2px solid var(--tan);border-radius:var(--r);padding:20px;margin-bottom:20px;}
+.rq-title{font-family:var(--fh);font-size:17px;color:var(--brown);margin-bottom:12px;}
+.rq-q{font-size:13px;font-weight:800;color:var(--brown);margin-bottom:8px;line-height:1.6;}
+.rq-opts{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;}
+.rq-opt{padding:8px 14px;border-radius:var(--r-sm);border:2px solid var(--tan);background:rgba(255,255,255,0.65);font-size:13px;font-weight:700;color:var(--brown);cursor:pointer;transition:all .18s;text-align:left;}
+.rq-opt:hover{background:rgba(255,255,255,0.9);border-color:var(--green-md);}
+.rq-opt.correct-opt{background:rgba(74,124,89,0.2);border-color:var(--green-dk);color:var(--green-dk);}
+.rq-opt.wrong-opt{background:rgba(201,79,79,0.15);border-color:var(--red);color:var(--red);}
+.rq-fb{font-size:12.5px;font-weight:700;color:var(--brown);line-height:1.65;padding:10px 14px;background:rgba(255,255,255,0.6);border-radius:var(--r-sm);display:none;margin-bottom:8px;}
+.rq-fb.show{display:block;}
+.rq-progress{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;}
+.rq-dot{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,0.4);border:2px solid var(--tan);}
+.rq-dot.done-ok{background:var(--green-dk);}
+.rq-dot.done-bad{background:var(--red);}
+.rq-dot.cur{border-color:var(--brown);background:var(--tan);}
+.rq-score-banner{text-align:center;padding:20px;background:rgba(255,255,255,0.6);border-radius:var(--r-sm);}
+.rq-score-banner .big-score{font-family:var(--fh);font-size:48px;color:var(--green-dk);}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<div id="pbg"></div>
+<div id="stbtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+<div id="frame">
+  <!-- title bar -->
+  <div id="tbar">
+    <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+    <div class="ubar">✦ physics1-notes.carrd.co — Saquing, Reign Mckayla</div>
+    <div class="ttxt">Physics 1 Notes Hub 🌿</div>
+  </div>
+  <div class="deco"></div>
+
+  <!-- tabs -->
+  <div id="tabs">
+    <div class="tab active" data-tab="home">🏠 Home</div>
+    <div class="tab" data-tab="rotinertia">🌀 Rotational Inertia</div>
+    <div class="tab" data-tab="com">⚖️ Center of Mass</div>
+    <div class="tab" data-tab="torque">⚙️ Torque</div>
+    <div class="tab" data-tab="energy">⚡ Work & Energy</div>
+    <div class="tab" data-tab="power">🔋 Power</div>
+    <div class="tab" data-tab="practice">📝 Practice</div>
+    <div class="tab" data-tab="boss">💀 Final Boss</div>
+  </div>
+
+  <!-- now playing -->
+  <div id="np">
+    <div class="npdot"></div>
+    <span>Now Studying — Physics 1: Rotational Inertia · Center of Mass · Torque · Work & Energy · Power  ◎ ──────────────── ◎</span>
+  </div>
+
+  <!-- ribbon -->
+  <div class="ribbon">
+    <div class="rib-inner">
+      <span>✦ I = mr²</span><span>✦ τ = rFsinθ</span><span>✦ τ⃗ = r⃗ × F⃗</span>
+      <span>✦ W = Fdcosθ</span><span>✦ KE = ½mv²</span><span>✦ PE = mgh</span>
+      <span>✦ PE = ½kx²</span><span>✦ P = E/Δt</span><span>✦ KE_i + PE_i = KE_f + PE_f</span>
+      <span>✦ I = mr²</span><span>✦ τ = rFsinθ</span><span>✦ τ⃗ = r⃗ × F⃗</span>
+      <span>✦ W = Fdcosθ</span><span>✦ KE = ½mv²</span><span>✦ PE = mgh</span>
+      <span>✦ PE = ½kx²</span><span>✦ P = E/Δt</span><span>✦ KE_i + PE_i = KE_f + PE_f</span>
+    </div>
+  </div>
+
+  <div id="content">
+
+<!-- ═══════════════════ HOME ═══════════════════ -->
+<div class="panel active" id="tab-home">
+  <div style="display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:start;padding:16px 18px;background:var(--glass);border-radius:var(--r);border:2px solid var(--gb);margin-bottom:20px;">
+    <div style="width:68px;height:68px;border-radius:var(--r-sm);background:linear-gradient(135deg,var(--tan-lt),var(--green-lt));display:flex;align-items:center;justify-content:center;font-size:30px;border:3px solid var(--tan);">🌿</div>
+    <div>
+      <div class="ch" style="font-size:19px;">Reign Mckayla ✿</div>
+      <div class="sub">Physics 1 — Rotational Inertia, Center of Mass, Torque, Energy & Power Module</div>
+      <div style="display:inline-block;background:var(--red);color:#fff;border-radius:6px;padding:2px 9px;font-size:11px;font-weight:900;margin-top:5px;">🌱 Active Learner</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:7px;">
+      <div style="cursor:pointer;font-weight:800;font-size:13px;color:var(--green-dk);" onclick="switchTab('rotinertia')">🌀 Rotational Inertia</div>
+      <div style="cursor:pointer;font-weight:800;font-size:13px;color:var(--green-dk);" onclick="switchTab('com')">⚖️ Center of Mass</div>
+      <div style="cursor:pointer;font-weight:800;font-size:13px;color:var(--green-dk);" onclick="switchTab('torque')">⚙️ Torque</div>
+      <div style="cursor:pointer;font-weight:800;font-size:13px;color:var(--green-dk);" onclick="switchTab('energy')">⚡ Work & Energy</div>
+      <div style="cursor:pointer;font-weight:800;font-size:13px;color:var(--green-dk);" onclick="switchTab('power')">🔋 Power</div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div>
+      <div class="card">
+        <div class="badge gr">📋 FORMULA REFERENCE</div>
+        <table class="tbl">
+          <tr><th>Topic</th><th>Formula</th><th>Unit</th></tr>
+          <tr><td>Rotational Inertia</td><td>I = mr²</td><td>kg·m²</td></tr>
+          <tr><td>Torque</td><td>τ = rFsinθ</td><td>N·m</td></tr>
+          <tr><td>Torque (cross product)</td><td>τ⃗ = r⃗ × F⃗</td><td>N·m</td></tr>
+          <tr><td>Work</td><td>W = Fdcosθ</td><td>J</td></tr>
+          <tr><td>Kinetic Energy</td><td>KE = ½mv²</td><td>J</td></tr>
+          <tr><td>Gravitational PE</td><td>PE = mgh</td><td>J</td></tr>
+          <tr><td>Elastic PE</td><td>PE = ½kx²</td><td>J</td></tr>
+          <tr><td>Conservation of ME</td><td>KE_i + PE_i = KE_f + PE_f</td><td>J</td></tr>
+          <tr><td>Power</td><td>P = Energy / Δt</td><td>W</td></tr>
+          <tr><td>Energy consumed</td><td>E = P·Δt</td><td>J</td></tr>
+        </table>
+      </div>
+    </div>
+    <div>
+      <div class="card green-tint">
+        <div class="badge gr">🌀 3D — WELCOME SCENE</div>
+        <div class="canv-wrap" style="height:220px;margin-top:10px;">
+          <canvas id="home3d"></canvas>
+          <div class="canv-lbl">Move your mouse ✦</div>
+        </div>
+      </div>
+      <div class="card tan-tint">
+        <div class="badge tn">💡 HOW TO USE THIS HUB</div>
+        <ul class="blist">
+          <li>Each tab = a full lesson with concepts, formulas, and intuition</li>
+          <li>Hover the <b style="color:var(--green-dk)">green pills</b> on any formula to see isolations</li>
+          <li>Use <b>Equation Manipulators</b> 🎛️ — drag sliders to see how changing one variable shifts the result</li>
+          <li>Use <b>Readiness Quizzes</b> to self-test before the practice tab</li>
+          <li>Practice tab has 20 questions per topic with step-by-step solutions</li>
+          <li>Final Boss = mixed gauntlet — try first, then reveal!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ ROTATIONAL INERTIA ═══════════════════ -->
+<div class="panel" id="tab-rotinertia">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;">
+    <div style="font-size:30px;">🌀</div>
+    <div><div class="ch">Rotational Inertia</div><div class="sub">The resistance to rotational change — how mass distribution matters</div></div>
+  </div>
+
+  <!-- MINIGAME -->
+  <div class="mgbox" style="background:linear-gradient(135deg,#3d2b8a,#6a4ecf);">
+    <h3>🎮 Rotational Inertia Trivia</h3>
+    <div style="display:flex;justify-content:space-between;align-items:center;"><div>Score: <span class="mgscore" id="mgRIs">0</span></div><div style="font-weight:700;font-size:13px;" id="mgRIc">Q 1/6</div></div>
+    <div class="mgq" id="mgRIq"></div>
+    <div class="mgopts" id="mgRIo"></div>
+    <div class="mgfb" id="mgRIfb"></div>
+    <button class="mgnxt" id="mgRIn" onclick="mgRINext()">Next ➜</button>
+  </div>
+
+  <div class="g2">
+    <div>
+      <div class="card">
+        <div class="badge gr">🌀 WHAT IS ROTATIONAL INERTIA?</div>
+        <div class="ch2">The Resistance to Spin Change</div>
+        <p class="txt">In linear motion, <b>inertia</b> is an object's resistance to changes in linear motion — and it depends only on <em>mass</em>. But in <b>rotational motion</b>, an object's resistance to changes in spinning depends on two things: mass AND how that mass is <em>distributed</em> relative to the axis of rotation.</p>
+        <p class="txt">This rotational resistance is called <b>Rotational Inertia</b> (also known as the <em>moment of inertia</em>), symbolized by <b>I</b>. Just like heavier objects are harder to push linearly, objects with higher rotational inertia are harder to spin up — or stop from spinning.</p>
+        <div class="callout">Rotational inertia is the rotational analog of mass. More I = harder to change rotational state. Think of it as "how stubborn is this object about spinning?"</div>
+        
+        <div class="ch3" style="margin-top:12px;">The Tale of Two Barbells</div>
+        <p class="txt">Two barbells have the same total mass, but on the second one, the weights are placed farther from the center. Try spinning each: the second is <em>noticeably harder to rotate</em>. Same mass — but mass farther out = higher I.</p>
+        <div class="callout tan">Connection to translational inertia: F = ma (net force causes linear acceleration). The rotational equivalent is: τ_net = I·α where α is angular acceleration. Net torque causes rotational acceleration — and the larger the I, the slower the angular acceleration for the same torque.</div>
+      </div>
+
+      <div class="card">
+        <div class="badge gr">📐 THE FORMULA</div>
+        <div class="ch2">I = mr²</div>
+        <div class="fbox">
+          <div class="feq">I = m · r²</div>
+          <div class="fsub">For a single point mass at distance r from axis of rotation</div>
+        </div>
+        <div style="margin-top:8px;">
+          <span class="vp">I<div class="tt"><div class="tt-lbl">Rotational Inertia (I)</div><b>What it is:</b> Resistance to angular acceleration.<br><b>Unit:</b> kg·m² (kilogram-meter squared)<br><b>Isolate:</b> I = mr²</div></span>
+          <span class="vp">m<div class="tt"><div class="tt-lbl">Mass (m)</div><b>What it is:</b> Amount of matter in the object.<br><b>Unit:</b> kilograms (kg)<br><b>Isolate:</b> m = I/r²</div></span>
+          <span class="vp">r<div class="tt"><div class="tt-lbl">Radius / Distance from Axis (r)</div><b>What it is:</b> Perpendicular distance from rotation axis to the mass.<br><b>Unit:</b> meters (m)<br><b>Isolate:</b> r = √(I/m)</div></span>
+        </div>
+        <div class="callout red" style="margin-top:12px;">⚠️ r is SQUARED — this is huge. Doubling the distance quadruples the rotational inertia! This is why mass distribution matters so much more than total mass alone.</div>
+
+        <table class="tbl" style="margin-top:12px;">
+          <tr><th>Object</th><th>Formula for I</th><th>Notes</th></tr>
+          <tr><td>Point mass</td><td>I = mr²</td><td>All mass at r from axis</td></tr>
+          <tr><td>Solid sphere</td><td>I = 2/5 mr²</td><td>Axis through center</td></tr>
+          <tr><td>Hollow sphere</td><td>I = 2/3 mr²</td><td>Mass is farther out → bigger I</td></tr>
+          <tr><td>Solid cylinder/disk</td><td>I = 1/2 mr²</td><td>Axis along center</td></tr>
+          <tr><td>Thin ring/hoop</td><td>I = mr²</td><td>All mass at max r</td></tr>
+        </table>
+        <div class="callout" style="margin-top:8px;">Notice: hollow sphere > solid sphere for same mass & radius. The hollow one has its mass concentrated farther from the center → more rotational inertia → harder to spin.</div>
+      </div>
+    </div>
+
+    <div>
+      <!-- EQUATION MANIPULATOR -->
+      <div class="card">
+        <div class="badge rd">🎛️ EQUATION MANIPULATOR — I = mr²</div>
+        <div class="eq-manip">
+          <div class="em-title">Drag sliders to see how I changes in real time</div>
+          <div class="eq-display" id="ri-eq-display">I = <span class="eq-result" id="ri-result">5.0</span> kg·m²</div>
+          <div class="em-grid">
+            <div class="em-var">
+              <label>Mass m (kg)</label>
+              <input type="range" min="0.5" max="20" step="0.5" value="5" id="ri-m" oninput="updateRI()">
+              <div class="em-val"><span id="ri-mv">5</span> kg</div>
+            </div>
+            <div class="em-var">
+              <label>Distance r (m)</label>
+              <input type="range" min="0.1" max="5" step="0.1" value="1" id="ri-r" oninput="updateRI()">
+              <div class="em-val"><span id="ri-rv">1.0</span> m</div>
+            </div>
+          </div>
+          <div class="em-insight" id="ri-insight">Try doubling r — watch the result change by 4×!</div>
+        </div>
+
+        <div class="badge gr" style="margin-top:14px;">🌀 SYSTEM OF PARTICLES</div>
+        <div class="ch2">Adding Rotational Inertias</div>
+        <p class="txt">When multiple masses are rotating around the same axis, the total rotational inertia is simply the sum of each individual I:</p>
+        <div class="fbox">
+          <div class="feq">I_total = m₁r₁² + m₂r₂² + m₃r₃² + ...</div>
+          <div class="fsub">Each mass contributes independently based on its distance from the axis</div>
+        </div>
+        <div class="callout">This is why a figure skater spins faster when they pull their arms in — decreasing r decreases I, and with the same angular momentum, ω (spin rate) must increase!</div>
+
+        <div class="badge tn" style="margin-top:14px;">📊 WORKED EXAMPLES</div>
+        <div class="ch3">Example 1 — Barbell System</div>
+        <p class="txt" style="font-size:12.5px;">Two 3 kg weights at 0.6 m each from axis. I_total = 2 × (3 × 0.6²) = 2 × 1.08 = <b>2.16 kg·m²</b></p>
+        <hr class="deco-hr">
+        <div class="ch3">Example 2 — Farther Weights</div>
+        <p class="txt" style="font-size:12.5px;">Same weights but at 1.2 m: I_total = 2 × (3 × 1.44) = 2 × 4.32 = <b>8.64 kg·m²</b> — 4× more! (because r doubled → r² quadrupled)</p>
+      </div>
+
+      <!-- READINESS QUIZ -->
+      <div class="rq-wrap">
+        <div class="rq-title">✅ Readiness Check — Rotational Inertia</div>
+        <div id="rq-ri"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ CENTER OF MASS ═══════════════════ -->
+<div class="panel" id="tab-com">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;">
+    <div style="font-size:30px;">⚖️</div>
+    <div><div class="ch">Center of Mass & Center of Gravity</div><div class="sub">The balance point of any object or system</div></div>
+  </div>
+
+  <!-- MINIGAME -->
+  <div class="mgbox" style="background:linear-gradient(135deg,#5c3d11,#a0621a);">
+    <h3>🎮 Center of Mass Trivia</h3>
+    <div style="display:flex;justify-content:space-between;align-items:center;"><div>Score: <span class="mgscore" id="mgCMs">0</span></div><div style="font-weight:700;font-size:13px;" id="mgCMc">Q 1/6</div></div>
+    <div class="mgq" id="mgCMq"></div>
+    <div class="mgopts" id="mgCMo"></div>
+    <div class="mgfb" id="mgCMfb"></div>
+    <button class="mgnxt" id="mgCMn" onclick="mgCMNext()">Next ➜</button>
+  </div>
+
+  <div class="g2">
+    <div>
+      <div class="card">
+        <div class="badge tn">⚖️ CENTER OF MASS</div>
+        <div class="ch2">The Mass Balance Point</div>
+        <p class="txt">The <b>center of mass (CM)</b> is the single point where the entire mass of an object or system can be considered concentrated for the purpose of analyzing its motion. If you support an object exactly at its center of mass, it will balance perfectly with no tendency to rotate.</p>
+        <p class="txt">For a <b>uniformly distributed object</b>, the center of mass is at the geometric center (the centroid): the center of a uniform rod, the center of a uniform sphere, the center of a uniform rectangle.</p>
+        <div class="callout">For a one-dimensional object: if you're standing at the center of mass, the mass to your left equals the mass to your right. It's the "average position" of all the mass.</div>
+        
+        <div class="ch3" style="margin-top:12px;">Non-Uniform Objects</div>
+        <p class="txt">If mass is not evenly distributed, the center of mass shifts toward where mass is concentrated. A hammer's center of mass is near its heavy metal head, not at its geometric center. A basketball's center of mass is at the hollow center — it can lie outside the solid material entirely!</p>
+        <div class="callout tan">The center of mass does NOT have to be inside the object. A donut's center of mass is in the hole. An L-shaped beam's CM may be in the air between the two arms.</div>
+      </div>
+
+      <div class="card">
+        <div class="badge gr">🌍 CENTER OF GRAVITY</div>
+        <div class="ch2">The Weight Balance Point</div>
+        <p class="txt">The <b>center of gravity (CG)</b> is the point where gravity appears to act on the entire object — where the total gravitational force effectively acts. In most everyday situations, CG and CM are at the exact same location.</p>
+        
+        <div class="ch3">When Are They Different?</div>
+        <p class="txt">They differ only when the gravitational field is <em>non-uniform</em> across the object. Since W = mg, if g varies across the object, heavier parts (higher g) pull more, shifting CG away from CM. For everyday objects on Earth's surface, g is so uniform that CG ≡ CM.</p>
+        <div class="callout red">Key difference: CM depends only on mass distribution. CG depends on mass distribution AND the gravitational field. In uniform g: CM = CG always.</div>
+        
+        <div class="ch3" style="margin-top:12px;">The Toothpick-Fork-Spoon Trick</div>
+        <p class="txt">The famous balancing trick where a toothpick balances on a glass rim with a fork and spoon hanging off works because the entire system's CM sits directly above the rim contact point. The torque from the spoon-fork end and the rest cancel perfectly at that pivot — the system is in rotational equilibrium!</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="badge rd">🎛️ EQUATION MANIPULATOR — Center of Mass</div>
+        <p class="txt" style="font-size:12.5px;">For two particles, CM position on x-axis: x_cm = (m₁x₁ + m₂x₂) / (m₁ + m₂)</p>
+        <div class="eq-manip">
+          <div class="em-title">Two-mass system — find center of mass position</div>
+          <div class="eq-display" id="cm-eq-display">x_cm = <span class="eq-result" id="cm-result">2.50</span> m</div>
+          <div class="em-grid">
+            <div class="em-var">
+              <label>Mass 1 m₁ (kg)</label>
+              <input type="range" min="1" max="20" step="1" value="5" id="cm-m1" oninput="updateCM()">
+              <div class="em-val"><span id="cm-m1v">5</span> kg at x=0m</div>
+            </div>
+            <div class="em-var">
+              <label>Mass 2 m₂ (kg)</label>
+              <input type="range" min="1" max="20" step="1" value="5" id="cm-m2" oninput="updateCM()">
+              <div class="em-val"><span id="cm-m2v">5</span> kg at x=5m</div>
+            </div>
+          </div>
+          <div class="em-insight" id="cm-insight">Equal masses → CM is exactly halfway at 2.5m</div>
+        </div>
+
+        <div class="badge gr" style="margin-top:14px;">🔗 WHY CM MATTERS FOR TORQUE</div>
+        <p class="txt">The center of gravity is directly tied to torque. When an object is not supported at its CG, the weight of the object creates a torque about the support point. This torque causes rotation until the CG is directly below the support. This is why:</p>
+        <ul class="blist">
+          <li>A beam held at one end rotates down — CG is at midpoint, creating a torque about the pivot</li>
+          <li>A pencil balanced on a finger must have CG directly above the fingertip</li>
+          <li>Towers and tall structures must keep their CG above their base of support</li>
+        </ul>
+        <div class="callout">The weight of any object effectively acts at the center of gravity. The torque due to gravity = W × (horizontal distance from pivot to CG).</div>
+      </div>
+
+      <!-- READINESS QUIZ -->
+      <div class="rq-wrap">
+        <div class="rq-title">✅ Readiness Check — Center of Mass</div>
+        <div id="rq-com"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ TORQUE ═══════════════════ -->
+<div class="panel" id="tab-torque">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;">
+    <div style="font-size:30px;">⚙️</div>
+    <div><div class="ch">Torque — The Rotation Engine</div><div class="sub">What makes things spin, and why lever arms matter</div></div>
+  </div>
+
+  <!-- MINIGAME -->
+  <div class="mgbox" style="background:linear-gradient(135deg,var(--green-dk),#2d5038);">
+    <h3>🎮 Torque Trivia Sprint</h3>
+    <div style="display:flex;justify-content:space-between;align-items:center;"><div>Score: <span class="mgscore" id="mg1s">0</span></div><div style="font-weight:700;font-size:13px;" id="mg1c">Q 1/8</div></div>
+    <div class="mgq" id="mg1q"></div>
+    <div class="mgopts" id="mg1o"></div>
+    <div class="mgfb" id="mg1fb"></div>
+    <button class="mgnxt" id="mg1n" onclick="mg1Next()">Next ➜</button>
+  </div>
+
+  <div class="g2">
+    <div>
+      <div class="card">
+        <div class="badge gr">⚙️ WHAT IS TORQUE?</div>
+        <div class="ch2">The Rotational Equivalent of Force</div>
+        <p class="txt">In linear motion, a <b>net force</b> causes linear acceleration. In rotational motion, it is <em>torque (τ)</em> that causes angular acceleration — it makes things spin, or changes how fast they spin. Torque is the rotational equivalent of force, just as rotational inertia (I) is the rotational equivalent of mass.</p>
+        <p class="txt">Think of tightening a bolt with a wrench. The wrench doesn't push the bolt sideways — it <b>twists</b> it. The longer the wrench, the easier it is — this is why torque depends critically on the <b>distance from the pivot</b>. Torque depends on three factors: <em>strength of force</em>, <em>distance from pivot</em>, and <em>direction of force</em>.</p>
+        <div class="callout">Connection: τ_net = I·α. Net torque causes angular acceleration α. The larger I (more rotational inertia), the smaller α for the same torque. Torque is to rotation what force is to translation.</div>
+      </div>
+
+      <div class="card">
+        <div class="badge gr">📐 THE 3 FACTORS</div>
+        <div class="ch2">What Determines Torque?</div>
+        <div class="ch3">① Magnitude of Force (F)</div>
+        <p class="txt">The stronger the push/pull, the more torque. Directly proportional.</p>
+        <div class="ch3">② Distance from Pivot (r) — the Lever Arm</div>
+        <p class="txt">The farther the force from the pivot, the more torque. A force at <b>r = 0</b> (directly at the pivot) creates <em>zero torque</em> regardless of its magnitude — it can't make the object rotate around that pivot.</p>
+        <div class="ch3">③ Angle of Force (θ)</div>
+        <p class="txt">Only the force component <b>perpendicular</b> to the beam produces torque. At 90°, torque is maximum. At 0° or 180° (parallel to beam), torque is zero — the force has no lever effect.</p>
+        <div class="callout tan">Door handles are placed far from hinges intentionally — same force, larger r, bigger torque = easier to open. This is mechanical advantage through torque.</div>
+      </div>
+
+      <div class="card">
+        <div class="badge gr">📐 THE FORMULA</div>
+        <div class="fbox">
+          <div class="feq">τ = r · F · sin θ</div>
+          <div class="fsub">also: τ = F · (r·sinθ) where r·sinθ is the moment/lever arm</div>
+        </div>
+        <div style="margin-top:8px;">
+          <span class="vp">τ (tau)<div class="tt"><div class="tt-lbl">Torque (τ)</div><b>Unit:</b> Newton-meter (N·m)<br><b>Isolate:</b> τ = r·F·sinθ</div></span>
+          <span class="vp">r<div class="tt"><div class="tt-lbl">Lever Arm (r)</div><b>Unit:</b> meters (m)<br><b>Isolate:</b> r = τ ÷ (F·sinθ)</div></span>
+          <span class="vp">F<div class="tt"><div class="tt-lbl">Applied Force (F)</div><b>Unit:</b> Newtons (N)<br><b>Isolate:</b> F = τ ÷ (r·sinθ)</div></span>
+          <span class="vp">θ<div class="tt"><div class="tt-lbl">Angle (θ)</div><b>Unit:</b> degrees<br><b>Isolate:</b> sinθ = τ ÷ (r·F)</div></span>
+        </div>
+        <table class="tbl" style="margin-top:14px;">
+          <tr><th>Angle θ</th><th>sin θ</th><th>Torque</th><th>Why?</th></tr>
+          <tr><td>0° (parallel)</td><td>0</td><td><b style="color:var(--red)">ZERO</b></td><td>Force along beam — no spin</td></tr>
+          <tr><td>30°</td><td>0.5</td><td>Half max</td><td>Partial perpendicular component</td></tr>
+          <tr><td>90° (perpendicular)</td><td>1</td><td><b style="color:var(--green-dk)">MAXIMUM</b></td><td>Full force creates spin</td></tr>
+          <tr><td>180°</td><td>0</td><td>ZERO</td><td>Parallel again, opposite side</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div>
+      <!-- EQUATION MANIPULATOR for TORQUE -->
+      <div class="card">
+        <div class="badge rd">🎛️ EQUATION MANIPULATOR — τ = rFsinθ</div>
+        <div class="eq-manip">
+          <div class="em-title">Change F, r, or θ to see how torque responds</div>
+          <div class="eq-display" id="tq-eq-display">τ = <span class="eq-result" id="tq-result">50.0</span> N·m</div>
+          <div class="em-grid">
+            <div class="em-var">
+              <label>Force F (N)</label>
+              <input type="range" min="1" max="100" step="1" value="10" id="tq-f" oninput="updateTQ()">
+              <div class="em-val"><span id="tq-fv">10</span> N</div>
+            </div>
+            <div class="em-var">
+              <label>Lever arm r (m)</label>
+              <input type="range" min="0.1" max="10" step="0.1" value="5" id="tq-r" oninput="updateTQ()">
+              <div class="em-val"><span id="tq-rv">5.0</span> m</div>
+            </div>
+            <div class="em-var" style="grid-column:1/-1;">
+              <label>Angle θ (degrees from beam)</label>
+              <input type="range" min="0" max="180" step="1" value="90" id="tq-a" oninput="updateTQ()">
+              <div class="em-val"><span id="tq-av">90</span>° → sinθ = <span id="tq-sinv">1.00</span></div>
+            </div>
+          </div>
+          <div class="em-insight" id="tq-insight">At 90°: maximum torque. Try θ=0° or 180° → torque drops to zero!</div>
+        </div>
+
+        <div class="card red-tint" style="box-shadow:none;border:none;margin-top:0;padding:14px 0;">
+          <div class="badge rd">🖐️ THE RIGHT-HAND RULE (Direction of τ⃗)</div>
+          <p class="txt">Torque is a <b>vector</b>. The right-hand rule tells us its direction.</p>
+          <div class="rhr-box">
+            <div class="ch3">Step-by-Step</div>
+            <ul class="steps">
+              <li>Point right-hand fingers along <b>r⃗</b> (pivot → force application point)</li>
+              <li>Curl fingers toward <b>F⃗</b> (the applied force direction)</li>
+              <li>Thumb points in direction of <b>τ⃗</b></li>
+              <li>Thumb OUT of page → <b style="color:var(--green-dk)">+ torque → CCW rotation</b></li>
+              <li>Thumb INTO page → <b style="color:var(--red)">− torque → CW rotation</b></li>
+            </ul>
+          </div>
+          <div class="callout red">τ⃗ = r⃗ × F⃗ is a cross product. The result is always perpendicular to both r⃗ and F⃗. Torque direction lies along the axis of rotation, not the direction of motion.</div>
+        </div>
+
+        <!-- 3D SIM -->
+        <div class="badge gr">🌀 3D TORQUE SIMULATOR</div>
+        <div class="canv-wrap" style="height:240px;margin-top:8px;">
+          <canvas id="torque3d"></canvas>
+          <div class="canv-lbl">Torque Simulator ✦</div>
+          <div class="canv-info" id="t3d-info">τ = 50 N·m</div>
+        </div>
+        <div class="slrow" style="margin-top:10px;">
+          <label>Force F (N):</label>
+          <input type="range" min="1" max="30" value="10" id="tf" oninput="updateT3D()">
+          <span class="slval" id="tfv">10 N</span>
+        </div>
+        <div class="slrow">
+          <label>Lever Arm r (m):</label>
+          <input type="range" min="1" max="10" value="5" id="tr" oninput="updateT3D()">
+          <span class="slval" id="trv">5 m</span>
+        </div>
+        <div class="slrow">
+          <label>Angle θ (°):</label>
+          <input type="range" min="0" max="180" value="90" id="ta" oninput="updateT3D()">
+          <span class="slval" id="tav">90°</span>
+        </div>
+        <div class="rbox">Torque: <span id="tres">50.0 N·m</span></div>
+
+        <div class="card tan-tint" style="box-shadow:none;border:none;margin-top:14px;padding:14px 0;">
+          <div class="badge tn">🔑 EQUILIBRIUM NOTE</div>
+          <div class="ch2">Net Torque = 0</div>
+          <p class="txt">Rotational equilibrium: the net torque is zero, so the object doesn't rotate (or rotates at constant speed). For a seesaw: τ_left = τ_right → F₁·r₁ = F₂·r₂.</p>
+          <div class="callout">Example: Kid A (300 N, 2 m left) vs Kid B (200 N, ? right) → 300 × 2 = 200 × r₂ → r₂ = <b>3 m</b></div>
+        </div>
+      </div>
+
+      <!-- READINESS QUIZ -->
+      <div class="rq-wrap">
+        <div class="rq-title">✅ Readiness Check — Torque</div>
+        <div id="rq-torque"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ ENERGY ═══════════════════ -->
+<div class="panel" id="tab-energy">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;">
+    <div style="font-size:30px;">⚡</div>
+    <div><div class="ch">Work & Energy</div><div class="sub">Work · KE · PE · Work-Energy Theorem · Conservation of Mechanical Energy</div></div>
+  </div>
+
+  <!-- MINIGAME -->
+  <div class="mgbox" style="background:linear-gradient(135deg,var(--tan),var(--brown));">
+    <h3>🎮 Energy Equation Match</h3>
+    <div style="display:flex;justify-content:space-between;align-items:center;"><div>Score: <span class="mgscore" id="mg2s">0</span></div><div style="font-weight:700;font-size:13px;" id="mg2c">Q 1/8</div></div>
+    <div class="mgq" id="mg2q"></div>
+    <div class="mgopts" id="mg2o"></div>
+    <div class="mgfb" id="mg2fb"></div>
+    <button class="mgnxt" id="mg2n" onclick="mg2Next()">Next ➜</button>
+  </div>
+
+  <div class="g2">
+    <div>
+      <div class="card">
+        <div class="badge gr">💪 WHAT IS WORK?</div>
+        <div class="ch2">Energy Transfer Through Force × Displacement</div>
+        <p class="txt">In everyday language, "work" means effort. In physics, work has a <b>strict definition</b>: work is done <em>only</em> when a force causes a displacement, and only the component of force <b>parallel to the displacement</b> does work. Perpendicular force components contribute nothing.</p>
+        <p class="txt">Work quantifies the <em>energy transfer</em> that occurs. Positive work adds energy to the object; negative work removes it. Work is a <b>scalar</b> — it has no direction, only magnitude (and sign).</p>
+        <div class="callout">Zero displacement → zero work, regardless of force size. Carrying groceries horizontally: holding force is vertical, motion is horizontal (90° apart) → W = Fdcos90° = 0 J.</div>
+        <div class="fbox"><div class="feq">W = F · d · cos θ</div></div>
+        <div style="margin-top:8px;">
+          <span class="vp">W<div class="tt"><div class="tt-lbl">Work (W)</div><b>Unit:</b> Joules (J) = 1 N·m<br><b>Sign:</b> + = energy added, − = energy removed<br><b>Isolate:</b> W = F·d·cosθ</div></span>
+          <span class="vp">F<div class="tt"><div class="tt-lbl">Force (F)</div><b>Unit:</b> Newtons (N)<br><b>Isolate:</b> F = W ÷ (d·cosθ)</div></span>
+          <span class="vp">d<div class="tt"><div class="tt-lbl">Displacement (d)</div><b>Unit:</b> meters (m)<br><b>Isolate:</b> d = W ÷ (F·cosθ)</div></span>
+          <span class="vp">θ<div class="tt"><div class="tt-lbl">Angle (θ)</div><b>What it is:</b> Angle between F⃗ and d⃗<br><b>Isolate:</b> cosθ = W ÷ (Fd)</div></span>
+        </div>
+        <table class="tbl" style="margin-top:12px;">
+          <tr><th>Scenario</th><th>θ</th><th>Work</th></tr>
+          <tr><td>Force in direction of motion</td><td>0°</td><td style="color:var(--green-dk)">+Fd (speeds up)</td></tr>
+          <tr><td>Normal force on horizontal surface</td><td>90°</td><td>0 J (no work)</td></tr>
+          <tr><td>Friction opposing motion</td><td>180°</td><td style="color:var(--red)">−Fd (slows down)</td></tr>
+        </table>
+      </div>
+
+      <!-- WORK-ENERGY THEOREM -->
+      <div class="card">
+        <div class="badge rd">⚡ WORK-ENERGY THEOREM</div>
+        <div class="ch2">Net Work = ΔKE</div>
+        <p class="txt">When you derive Newton's second law (F_net = ma) combined with kinematics (v² = v₀² + 2ad), you get a profound result: the <b>net work done on an object equals the change in its kinetic energy</b>. This is the Work-Energy Theorem — it bridges forces and energy in one relationship.</p>
+        <div class="fbox">
+          <div class="feq">W_total = ΔKE = KE_f − KE_i = ½mv_f² − ½mv_i²</div>
+        </div>
+        <ul class="blist">
+          <li><b>Positive net work</b> → KE increases → object speeds up</li>
+          <li><b>Negative net work</b> → KE decreases → object slows down</li>
+          <li><b>Zero net work</b> → KE constant → constant speed</li>
+        </ul>
+        <div class="callout">If both forces on a particle do negative work → speed <em>must</em> decrease. This theorem leaves no ambiguity about what happens to motion.</div>
+      </div>
+
+      <div class="card">
+        <div class="badge gr">🏃 KINETIC ENERGY</div>
+        <div class="ch2">Energy of Motion</div>
+        <p class="txt">Any moving object has kinetic energy. KE depends on both mass and speed — but speed matters <em>more</em> because it's squared. Doubling mass → 2× KE. Doubling speed → 4× KE. KE is always ≥ 0 (can't be negative).</p>
+        <div class="fbox"><div class="feq">KE = ½ m v²</div></div>
+        <div style="margin-top:8px;">
+          <span class="vp">KE<div class="tt"><div class="tt-lbl">Kinetic Energy</div><b>Unit:</b> Joules (J)<br><b>Always:</b> ≥ 0, scalar</div></span>
+          <span class="vp">m<div class="tt"><div class="tt-lbl">Mass (m)</div><b>Unit:</b> kg<br><b>Isolate:</b> m = 2KE/v²</div></span>
+          <span class="vp">v<div class="tt"><div class="tt-lbl">Speed (v)</div><b>Unit:</b> m/s<br><b>Isolate:</b> v = √(2KE/m)</div></span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <!-- KE MANIPULATOR -->
+      <div class="card">
+        <div class="badge rd">🎛️ EQUATION MANIPULATOR — KE = ½mv²</div>
+        <div class="eq-manip">
+          <div class="em-title">See how mass and speed affect kinetic energy</div>
+          <div class="eq-display" id="ke-eq-display">KE = <span class="eq-result" id="ke-result">25.0</span> J</div>
+          <div class="em-grid">
+            <div class="em-var">
+              <label>Mass m (kg)</label>
+              <input type="range" min="0.5" max="20" step="0.5" value="2" id="ke-m" oninput="updateKE()">
+              <div class="em-val"><span id="ke-mv">2</span> kg</div>
+            </div>
+            <div class="em-var">
+              <label>Speed v (m/s)</label>
+              <input type="range" min="0.5" max="20" step="0.5" value="5" id="ke-v" oninput="updateKE()">
+              <div class="em-val"><span id="ke-vv">5</span> m/s</div>
+            </div>
+          </div>
+          <div class="em-insight" id="ke-insight">Try doubling v — KE quadruples! Speed has a squared effect.</div>
+        </div>
+
+        <!-- WORK MANIPULATOR -->
+        <div class="badge rd" style="margin-top:14px;">🎛️ EQUATION MANIPULATOR — W = Fdcosθ</div>
+        <div class="eq-manip">
+          <div class="em-title">How does the angle between force and motion affect work?</div>
+          <div class="eq-display" id="wk-eq-display">W = <span class="eq-result" id="wk-result">100.0</span> J</div>
+          <div class="em-grid">
+            <div class="em-var">
+              <label>Force F (N)</label>
+              <input type="range" min="1" max="100" step="1" value="10" id="wk-f" oninput="updateWK()">
+              <div class="em-val"><span id="wk-fv">10</span> N</div>
+            </div>
+            <div class="em-var">
+              <label>Displacement d (m)</label>
+              <input type="range" min="1" max="50" step="1" value="10" id="wk-d" oninput="updateWK()">
+              <div class="em-val"><span id="wk-dv">10</span> m</div>
+            </div>
+            <div class="em-var" style="grid-column:1/-1;">
+              <label>Angle θ (°) between F and d</label>
+              <input type="range" min="0" max="180" step="1" value="0" id="wk-a" oninput="updateWK()">
+              <div class="em-val"><span id="wk-av">0</span>° → cosθ = <span id="wk-cosv">1.00</span></div>
+            </div>
+          </div>
+          <div class="em-insight" id="wk-insight">At 0°: maximum work. At 90°: zero work. At 180°: negative work (energy removed).</div>
+        </div>
+      </div>
+
+      <!-- PE & CONSERVATION -->
+      <div class="card">
+        <div class="badge tn">🌍 POTENTIAL ENERGY & CONSERVATION</div>
+        <div class="ch2">Stored Energy & the Big Picture</div>
+        <p class="txt"><b>Gravitational PE</b>: When you lift an object against gravity, the work done gets stored as PE in the object-Earth system. Released, it converts back to KE. PE = mgh (h measured from any reference level).</p>
+        <p class="txt"><b>Elastic PE</b>: A compressed/stretched spring stores energy. The spring constant k (stiffness) and compression/extension x determine how much: PE = ½kx².</p>
+        <div class="fbox">
+          <div class="feq">PE_grav = mgh &nbsp;|&nbsp; PE_elastic = ½kx²</div>
+        </div>
+        <div class="ch3" style="margin-top:12px;">Conservation of Mechanical Energy</div>
+        <p class="txt">In the absence of dissipative forces (friction, air resistance), the total mechanical energy (KE + PE) is constant. Energy just converts between forms:</p>
+        <div class="fbox">
+          <div class="feq">KE_i + PE_i = KE_f + PE_f</div>
+          <div class="fsub">Only valid without friction or energy loss</div>
+        </div>
+        <div class="callout">Falling ball: at top — all PE, KE=0. At bottom — all KE, PE=0. Midway — equal mix. Total ME never changes (without friction).</div>
+        <div class="callout red">With friction: ME decreases. Friction converts ME to heat. Total energy is still conserved in the universe — just not as mechanical energy.</div>
+
+        <!-- PE manipulator -->
+        <div class="badge rd" style="margin-top:14px;">🎛️ EQUATION MANIPULATOR — Conservation</div>
+        <div class="eq-manip">
+          <div class="em-title">Ball dropped from height h — find speed at bottom</div>
+          <div class="eq-display" id="con-eq-display">v_f = <span class="eq-result" id="con-result">9.90</span> m/s</div>
+          <div class="em-grid">
+            <div class="em-var">
+              <label>Mass m (kg)</label>
+              <input type="range" min="0.1" max="10" step="0.1" value="0.5" id="con-m" oninput="updateCON()">
+              <div class="em-val"><span id="con-mv">0.5</span> kg</div>
+            </div>
+            <div class="em-var">
+              <label>Height h (m)</label>
+              <input type="range" min="0.5" max="50" step="0.5" value="5" id="con-h" oninput="updateCON()">
+              <div class="em-val"><span id="con-hv">5</span> m</div>
+            </div>
+          </div>
+          <div class="em-insight" id="con-insight">Notice mass doesn't affect final speed! v = √(2gh) — only height matters.</div>
+        </div>
+      </div>
+
+      <!-- 3D Energy sim -->
+      <div class="card" style="padding:14px;">
+        <div class="badge gr">🌀 3D ENERGY SIMULATOR</div>
+        <div class="canv-wrap" style="height:240px;margin-top:8px;">
+          <canvas id="energy3d"></canvas>
+          <div class="canv-lbl">KE ↔ PE Exchange ✦</div>
+        </div>
+        <div class="ebar-wrap" style="margin-top:10px;">
+          <div class="ebar-lbl" style="color:var(--green-dk);">PE</div>
+          <div class="ebar"><div class="ebar-fill" id="pe-bar" style="background:var(--green-md);width:100%;"></div></div>
+          <span style="font-size:11px;font-weight:800;color:var(--green-dk);min-width:50px;" id="pe-val">—</span>
+        </div>
+        <div class="ebar-wrap">
+          <div class="ebar-lbl" style="color:var(--red);">KE</div>
+          <div class="ebar"><div class="ebar-fill" id="ke-bar" style="background:var(--red);width:0%;"></div></div>
+          <span style="font-size:11px;font-weight:800;color:var(--red);min-width:50px;" id="ke-val">—</span>
+        </div>
+        <div class="slrow" style="margin-top:10px;">
+          <label>Mass (kg):</label>
+          <input type="range" min="1" max="10" value="5" id="em" oninput="updateE3D()">
+          <span class="slval" id="emv">5 kg</span>
+        </div>
+        <div class="slrow">
+          <label>Max Height (m):</label>
+          <input type="range" min="1" max="20" value="8" id="eh" oninput="updateE3D()">
+          <span class="slval" id="ehv">8 m</span>
+        </div>
+      </div>
+
+      <!-- READINESS QUIZ -->
+      <div class="rq-wrap">
+        <div class="rq-title">✅ Readiness Check — Work & Energy</div>
+        <div id="rq-energy"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ POWER ═══════════════════ -->
+<div class="panel" id="tab-power">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;">
+    <div style="font-size:30px;">🔋</div>
+    <div><div class="ch">Power — The Rate of Energy Transfer</div><div class="sub">Same work, different time = different power</div></div>
+  </div>
+
+  <!-- MINIGAME -->
+  <div class="mgbox" style="background:linear-gradient(135deg,#2c3e7a,#4a5c7c);">
+    <h3>🎮 Power Blitz Quiz</h3>
+    <div style="display:flex;justify-content:space-between;align-items:center;"><div>Score: <span class="mgscore" id="mg3s">0</span></div><div style="font-weight:700;font-size:13px;" id="mg3c">Q 1/8</div></div>
+    <div class="mgq" id="mg3q"></div>
+    <div class="mgopts" id="mg3o"></div>
+    <div class="mgfb" id="mg3fb"></div>
+    <button class="mgnxt" id="mg3n" onclick="mg3Next()">Next ➜</button>
+  </div>
+
+  <div class="g2">
+    <div>
+      <div class="card">
+        <div class="badge gr">🔋 WHAT IS POWER?</div>
+        <div class="ch2">Energy Transfer Rate</div>
+        <p class="txt">Work and energy tell us <em>how much</em> energy was transferred. Power tells us <em>how fast</em>. Two weightlifters lifting the same barbell to the same height do the same work — but if one does it twice as fast, they deliver twice the power.</p>
+        <p class="txt">Power is the time rate of energy transfer. Whether the energy is in the form of work done, change in KE, or change in PE — dividing by time gives power:</p>
+        <div class="fbox">
+          <div class="feq">P = Energy / Δt</div>
+          <div class="fsub">or equivalently: P = W / Δt (when energy is transferred as work)</div>
+        </div>
+        <div style="margin-top:8px;">
+          <span class="vp">P<div class="tt"><div class="tt-lbl">Power (P)</div><b>Unit:</b> Watt (W) = J/s<br><b>Isolate:</b> P = E/Δt</div></span>
+          <span class="vp">Energy (E)<div class="tt"><div class="tt-lbl">Energy transferred</div><b>Unit:</b> Joules (J)<br><b>Isolate:</b> E = P·Δt</div></span>
+          <span class="vp">Δt<div class="tt"><div class="tt-lbl">Time elapsed</div><b>Unit:</b> seconds (s)<br><b>Isolate:</b> Δt = E/P</div></span>
+        </div>
+        <div class="callout">The Watt (W) is named after James Watt, the Scottish inventor who improved the steam engine. 1 W = 1 J/s. Another unit: 1 horsepower (hp) = 746 W.</div>
+        <div class="callout tan">Electric bills use kilowatt-hours (kWh). 1 kWh = 1000 W × 3600 s = 3,600,000 J = 3.6 MJ. This is how much energy a 1 kW device uses in 1 hour.</div>
+      </div>
+
+      <div class="card">
+        <div class="badge rd">💡 WORK vs POWER — Don't Confuse Them</div>
+        <ul class="blist">
+          <li><b>Work (J)</b> = total energy transferred</li>
+          <li><b>Power (W)</b> = rate of energy transfer</li>
+          <li>Same work, less time → more power</li>
+          <li>More work, same time → more power</li>
+        </ul>
+        <div class="callout">Hose analogy: Work = total water in bucket. Power = flow rate. Same water, faster flow = same work, more power.</div>
+        <div class="ch3" style="margin-top:12px;">Weightlifter Example (from your textbook)</div>
+        <p class="txt" style="font-size:12.5px;">Two lifters lift same barbell: m=50 kg, h=1.6 m. W = mgh = 50×9.8×1.6 = <b>784 J ≈ 780 J</b></p>
+        <ul class="steps">
+          <li>Lifter A: Δt = 2.20 s → P_A = 780/2.20 ≈ <b>355 W</b></li>
+          <li>Lifter B: Δt = 1.20 s → P_B = 780/1.20 ≈ <b>650 W</b></li>
+          <li>B is more powerful by ~295 W — same work, less time.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div>
+      <!-- POWER MANIPULATOR -->
+      <div class="card">
+        <div class="badge rd">🎛️ EQUATION MANIPULATOR — P = E/Δt</div>
+        <div class="eq-manip">
+          <div class="em-title">Adjust energy and time to see power change</div>
+          <div class="eq-display" id="pw-eq-display">P = <span class="eq-result" id="pw-result">130.0</span> W</div>
+          <div class="em-grid">
+            <div class="em-var">
+              <label>Energy E (J)</label>
+              <input type="range" min="100" max="10000" step="100" value="780" id="pw-e" oninput="updatePW()">
+              <div class="em-val"><span id="pw-ev">780</span> J</div>
+            </div>
+            <div class="em-var">
+              <label>Time Δt (s)</label>
+              <input type="range" min="0.5" max="30" step="0.5" value="6" id="pw-t" oninput="updatePW()">
+              <div class="em-val"><span id="pw-tv">6</span> s</div>
+            </div>
+          </div>
+          <div class="em-insight" id="pw-insight">Halving the time doubles the power — same work done faster = more powerful!</div>
+        </div>
+
+        <!-- Energy from P×t manipulator -->
+        <div class="badge rd" style="margin-top:14px;">🎛️ EQUATION MANIPULATOR — E = P·Δt</div>
+        <div class="eq-manip">
+          <div class="em-title">How much energy does a device consume?</div>
+          <div class="eq-display" id="en-eq-display">E = <span class="eq-result" id="en-result">720</span> J</div>
+          <div class="em-grid">
+            <div class="em-var">
+              <label>Power P (W)</label>
+              <input type="range" min="1" max="2000" step="1" value="12" id="en-p" oninput="updateEN()">
+              <div class="em-val"><span id="en-pv">12</span> W (like a light bulb)</div>
+            </div>
+            <div class="em-var">
+              <label>Time Δt (seconds)</label>
+              <input type="range" min="1" max="3600" step="1" value="60" id="en-t" oninput="updateEN()">
+              <div class="em-val"><span id="en-tv">60</span> s = <span id="en-tmin">1.0</span> min</div>
+            </div>
+          </div>
+          <div class="em-insight" id="en-insight">A 12W bulb in 60s uses 720 J. Try 746W (1 hp) for 3600s = 1 hour!</div>
+        </div>
+
+        <!-- 3D Power sim -->
+        <div class="badge gr" style="margin-top:14px;">🌀 3D POWER SIMULATOR</div>
+        <div class="canv-wrap" style="height:250px;margin-top:8px;">
+          <canvas id="power3d"></canvas>
+          <div class="canv-lbl">Two Weightlifters — Same Work, Different Time ✦</div>
+        </div>
+        <div class="slrow" style="margin-top:10px;">
+          <label>Work (J):</label>
+          <input type="range" min="100" max="2000" value="780" id="pw" oninput="updateP3D()">
+          <span class="slval" id="pwv">780 J</span>
+        </div>
+        <div class="slrow">
+          <label>Time A (s) — 🟢:</label>
+          <input type="range" min="1" max="20" value="6" id="pta" oninput="updateP3D()">
+          <span class="slval" id="ptav">6 s</span>
+        </div>
+        <div class="slrow">
+          <label>Time B (s) — 🔴:</label>
+          <input type="range" min="1" max="20" value="2" id="ptb" oninput="updateP3D()">
+          <span class="slval" id="ptbv">2 s</span>
+        </div>
+        <div class="rbox">
+          Power A: <span id="pa-res">130 W</span> &nbsp;|&nbsp;
+          Power B: <span id="pb-res">390 W</span>
+        </div>
+      </div>
+
+      <!-- READINESS QUIZ -->
+      <div class="rq-wrap">
+        <div class="rq-title">✅ Readiness Check — Power</div>
+        <div id="rq-power"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ PRACTICE ═══════════════════ -->
+<div class="panel" id="tab-practice">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;">
+    <div style="font-size:30px;">📝</div>
+    <div><div class="ch">Practice Arena</div><div class="sub">20 questions per topic — try before revealing!</div></div>
+  </div>
+  <div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px;">
+    <button class="rbtn" style="background:#3d2b8a;color:#fff;padding:8px 18px;" onclick="loadPractice('rotinertia')">🌀 Rot. Inertia (20 Qs)</button>
+    <button class="rbtn" style="background:var(--brown);color:#fff;padding:8px 18px;" onclick="loadPractice('com')">⚖️ Center of Mass (20 Qs)</button>
+    <button class="rbtn" style="background:var(--green-dk);color:#fff;padding:8px 18px;" onclick="loadPractice('torque')">⚙️ Torque (20 Qs)</button>
+    <button class="rbtn" style="background:var(--tan);color:var(--brown);padding:8px 18px;" onclick="loadPractice('energy')">⚡ Work & Energy (20 Qs)</button>
+    <button class="rbtn" style="background:#4a5c7c;color:#fff;padding:8px 18px;" onclick="loadPractice('power')">🔋 Power (20 Qs)</button>
+  </div>
+  <div id="parea"></div>
+</div>
+
+<!-- ═══════════════════ FINAL BOSS ═══════════════════ -->
+<div class="panel" id="tab-boss">
+  <div class="gbanner">
+    <div style="font-size:40px;">💀</div>
+    <h2>The Final Boss Gauntlet</h2>
+    <p>35 Mixed Questions · All Topics · Identify the missing variable first, then calculate · Solutions hidden</p>
+  </div>
+  <div id="barea"></div>
+</div>
+
+  </div><!-- end #content -->
+  <div class="deco"></div>
+</div><!-- end #frame -->
+
+<script>
+// ── CURSOR (small dot only) ──
+const cur=document.getElementById('cur');
+document.addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';});
+
+// ── PARALLAX BG ──
+const pbg=document.getElementById('pbg');
+const lc=['#6aab7e','#a8d5b0','#d4a96a','#c94f4f','#4a7c59'];
+for(let i=0;i<16;i++){const l=document.createElement('div');l.className='leaf';const sz=20+Math.random()*55;l.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}vw;top:${80+Math.random()*40}vh;background:${lc[i%5]};animation-duration:${9+Math.random()*13}s;animation-delay:${-Math.random()*13}s;`;pbg.appendChild(l);}
+document.addEventListener('mousemove',e=>{pbg.style.transform=`translate(${(e.clientX/window.innerWidth-.5)*16}px,${(e.clientY/window.innerHeight-.5)*9}px)`;});
+
+// ── SCROLL TOP ──
+const stbtn=document.getElementById('stbtn');
+window.addEventListener('scroll',()=>stbtn.classList.toggle('vis',window.scrollY>160));
+
+// ── TABS ──
+function switchTab(id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelector(`[data-tab="${id}"]`).classList.add('active');
+  document.getElementById(`tab-${id}`).classList.add('active');
+  if(id==='torque')setTimeout(initT3D,80);
+  if(id==='energy')setTimeout(initE3D,80);
+  if(id==='power')setTimeout(initP3D,80);
+  if(id==='practice'&&!document.getElementById('parea').innerHTML)loadPractice('torque');
+  if(id==='boss'&&!document.getElementById('barea').innerHTML)buildBoss();
+}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>switchTab(t.dataset.tab)));
+
+// ══════════════════════════════════════════════
+// ── EQUATION MANIPULATORS ──
+// ══════════════════════════════════════════════
+function updateRI(){
+  const m=parseFloat(document.getElementById('ri-m').value);
+  const r=parseFloat(document.getElementById('ri-r').value);
+  document.getElementById('ri-mv').textContent=m;
+  document.getElementById('ri-rv').textContent=r.toFixed(1);
+  const I=(m*r*r).toFixed(2);
+  document.getElementById('ri-result').textContent=I;
+  document.getElementById('ri-eq-display').innerHTML=`I = ${m} × ${r.toFixed(1)}² = <span class="eq-result">${I}</span> kg·m²`;
+  // insight
+  let msg='';
+  if(r<1) msg='Small r → small I. Mass close to axis = easy to spin.';
+  else if(r>3) msg='Large r → huge I! Mass far from axis = very hard to spin.';
+  else msg='Try sliding r to 2× its current value — I will quadruple (r is squared)!';
+  document.getElementById('ri-insight').innerHTML=`<b>${msg}</b>`;
+}
+updateRI();
+
+function updateCM(){
+  const m1=parseFloat(document.getElementById('cm-m1').value);
+  const m2=parseFloat(document.getElementById('cm-m2').value);
+  document.getElementById('cm-m1v').textContent=m1;
+  document.getElementById('cm-m2v').textContent=m2;
+  const xcm=((m1*0 + m2*5)/(m1+m2)).toFixed(2);
+  document.getElementById('cm-result').textContent=xcm;
+  document.getElementById('cm-eq-display').innerHTML=`x_cm = (${m1}×0 + ${m2}×5) / (${m1}+${m2}) = <span class="eq-result">${xcm}</span> m`;
+  let msg='';
+  if(m1>m2*1.5) msg=`m₁ is heavier → CM pulled left (closer to 0m): ${xcm}m`;
+  else if(m2>m1*1.5) msg=`m₂ is heavier → CM pulled right (closer to 5m): ${xcm}m`;
+  else msg=`Masses roughly equal → CM near the middle at ${xcm}m`;
+  document.getElementById('cm-insight').innerHTML=`<b>${msg}</b>`;
+}
+updateCM();
+
+function updateTQ(){
+  const f=parseFloat(document.getElementById('tq-f').value);
+  const r=parseFloat(document.getElementById('tq-r').value);
+  const a=parseFloat(document.getElementById('tq-a').value);
+  const sinVal=Math.sin(a*Math.PI/180);
+  const tau=(r*f*sinVal).toFixed(1);
+  document.getElementById('tq-fv').textContent=f;
+  document.getElementById('tq-rv').textContent=r.toFixed(1);
+  document.getElementById('tq-av').textContent=a;
+  document.getElementById('tq-sinv').textContent=sinVal.toFixed(2);
+  document.getElementById('tq-result').textContent=tau;
+  document.getElementById('tq-eq-display').innerHTML=`τ = ${r.toFixed(1)}×${f}×sin${a}° = ${r.toFixed(1)}×${f}×${sinVal.toFixed(2)} = <span class="eq-result">${tau}</span> N·m`;
+  let msg='';
+  if(a===0||a===180) msg='θ=0° or 180°: sin=0 → ZERO TORQUE! Force is parallel to beam.';
+  else if(a===90) msg='θ=90°: sin=1 → MAXIMUM TORQUE! Force is perfectly perpendicular.';
+  else msg=`sin(${a}°) = ${sinVal.toFixed(2)} → only ${(sinVal*100).toFixed(0)}% of max torque.`;
+  document.getElementById('tq-insight').innerHTML=`<b>${msg}</b>`;
+}
+updateTQ();
+
+function updateKE(){
+  const m=parseFloat(document.getElementById('ke-m').value);
+  const v=parseFloat(document.getElementById('ke-v').value);
+  const ke=(0.5*m*v*v).toFixed(1);
+  document.getElementById('ke-mv').textContent=m;
+  document.getElementById('ke-vv').textContent=v;
+  document.getElementById('ke-result').textContent=ke;
+  document.getElementById('ke-eq-display').innerHTML=`KE = ½×${m}×${v}² = <span class="eq-result">${ke}</span> J`;
+  let msg=`v=${v} m/s. If v doubles to ${v*2} m/s → KE = ${(0.5*m*v*v*4).toFixed(1)} J (4× larger!). Mass doubles → KE doubles linearly.`;
+  document.getElementById('ke-insight').innerHTML=`<b>${msg}</b>`;
+}
+updateKE();
+
+function updateWK(){
+  const f=parseFloat(document.getElementById('wk-f').value);
+  const d=parseFloat(document.getElementById('wk-d').value);
+  const a=parseFloat(document.getElementById('wk-a').value);
+  const cosVal=Math.cos(a*Math.PI/180);
+  const w=(f*d*cosVal).toFixed(1);
+  document.getElementById('wk-fv').textContent=f;
+  document.getElementById('wk-dv').textContent=d;
+  document.getElementById('wk-av').textContent=a;
+  document.getElementById('wk-cosv').textContent=cosVal.toFixed(2);
+  document.getElementById('wk-result').textContent=w;
+  document.getElementById('wk-eq-display').innerHTML=`W = ${f}×${d}×cos${a}° = ${f}×${d}×${cosVal.toFixed(2)} = <span class="eq-result">${w}</span> J`;
+  let msg='';
+  if(a<30) msg=`Small angle: cos≈${cosVal.toFixed(2)} → most force goes into work!`;
+  else if(a===90) msg='90°: cos=0 → ZERO WORK! Force perpendicular to motion.';
+  else if(a>150) msg=`Large angle: cos=${cosVal.toFixed(2)} → NEGATIVE WORK — energy taken from object.`;
+  else msg=`cos(${a}°)=${cosVal.toFixed(2)} → ${(cosVal*100).toFixed(0)}% of force×distance becomes work.`;
+  document.getElementById('wk-insight').innerHTML=`<b>${msg}</b>`;
+}
+updateWK();
+
+function updateCON(){
+  const m=parseFloat(document.getElementById('con-m').value);
+  const h=parseFloat(document.getElementById('con-h').value);
+  document.getElementById('con-mv').textContent=m.toFixed(1);
+  document.getElementById('con-hv').textContent=h;
+  const vf=Math.sqrt(2*9.8*h).toFixed(2);
+  const pe=(m*9.8*h).toFixed(1);
+  document.getElementById('con-result').textContent=vf;
+  document.getElementById('con-eq-display').innerHTML=`v_f = √(2×9.8×${h}) = <span class="eq-result">${vf}</span> m/s`;
+  document.getElementById('con-insight').innerHTML=`<b>PE stored = mgh = ${m.toFixed(1)}×9.8×${h} = ${pe} J → all converts to KE at bottom. Mass (${m.toFixed(1)} kg) doesn't affect v_f!</b>`;
+}
+updateCON();
+
+function updatePW(){
+  const e=parseFloat(document.getElementById('pw-e').value);
+  const t=parseFloat(document.getElementById('pw-t').value);
+  document.getElementById('pw-ev').textContent=e;
+  document.getElementById('pw-tv').textContent=t;
+  const p=(e/t).toFixed(1);
+  document.getElementById('pw-result').textContent=p;
+  document.getElementById('pw-eq-display').innerHTML=`P = ${e}J / ${t}s = <span class="eq-result">${p}</span> W`;
+  const hp=(p/746).toFixed(3);
+  document.getElementById('pw-insight').innerHTML=`<b>${p} W = ${hp} hp. Halve the time → power doubles. More energy in same time → more power.</b>`;
+}
+updatePW();
+
+function updateEN(){
+  const p=parseFloat(document.getElementById('en-p').value);
+  const t=parseFloat(document.getElementById('en-t').value);
+  document.getElementById('en-pv').textContent=p;
+  document.getElementById('en-tv').textContent=t;
+  document.getElementById('en-tmin').textContent=(t/60).toFixed(1);
+  const e=(p*t).toFixed(0);
+  document.getElementById('en-result').textContent=e;
+  document.getElementById('en-eq-display').innerHTML=`E = ${p}W × ${t}s = <span class="eq-result">${e}</span> J`;
+  let note=p>=746?` (≈${(p/746).toFixed(2)} hp!)`:'';
+  document.getElementById('en-insight').innerHTML=`<b>${p}W${note} × ${t}s = ${e} J = ${(e/1000).toFixed(2)} kJ</b>`;
+}
+updateEN();
+
+// ══════════════════════════════════════════════
+// ── HOME 3D ──
+// ══════════════════════════════════════════════
+(()=>{
+  const canvas=document.getElementById('home3d');
+  if(!canvas)return;
+  const wrap=canvas.parentElement;
+  let W=wrap.clientWidth||460,H=220;
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+  renderer.setSize(W,H);renderer.setClearColor(0x0d1f14,1);
+  const scene=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(58,W/H,.1,100);
+  cam.position.set(0,1,7);
+  scene.add(new THREE.AmbientLight(0xffffff,.5));
+  const dl=new THREE.DirectionalLight(0xa8d5b0,1.2);dl.position.set(3,5,3);scene.add(dl);
+  const dl2=new THREE.DirectionalLight(0xd4a96a,.6);dl2.position.set(-3,2,-2);scene.add(dl2);
+  const objs=[];
+  const geos=[new THREE.TorusGeometry(.7,.22,16,50),new THREE.IcosahedronGeometry(.7,1),new THREE.OctahedronGeometry(.7,0),new THREE.TorusKnotGeometry(.5,.18,80,12)];
+  const cols=[0x6aab7e,0xd4a96a,0xc94f4f,0xa8d5b0];
+  for(let i=0;i<4;i++){
+    const m=new THREE.Mesh(geos[i],new THREE.MeshPhongMaterial({color:cols[i],shininess:80,specular:0x444444}));
+    m.position.x=(i-1.5)*2.3;
+    scene.add(m);objs.push(m);
+  }
+  let mx2=0,my2=0;
+  wrap.addEventListener('mousemove',e=>{const r=wrap.getBoundingClientRect();mx2=(e.clientX-r.left)/W-.5;my2=(e.clientY-r.top)/H-.5;});
+  function tick(){
+    requestAnimationFrame(tick);
+    const t=Date.now()*.001;
+    objs.forEach((o,i)=>{o.rotation.y=t*(.5+i*.18);o.rotation.x=t*(.2+i*.1);o.position.y=Math.sin(t*(.7+i*.3)+i)*.45;});
+    cam.position.x=mx2*2.5;cam.position.y=1.2-my2*2;cam.lookAt(0,0,0);
+    renderer.render(scene,cam);
+  }
+  tick();
+})();
+
+// ══════════════════════════════════════════════
+// ── TORQUE 3D ──
+// ══════════════════════════════════════════════
+let tRen=null,tScene,tCam,tBeam,tArrow,tShaft,tPivot;
+function initT3D(){
+  if(tRen)return;
+  const canvas=document.getElementById('torque3d');
+  if(!canvas)return;
+  const wrap=canvas.parentElement;
+  const W=wrap.clientWidth||440,H=240;
+  tRen=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+  tRen.setSize(W,H);tRen.setClearColor(0x0d1f14,1);
+  tScene=new THREE.Scene();
+  tCam=new THREE.PerspectiveCamera(52,W/H,.1,100);
+  tCam.position.set(0,2.5,9);tCam.lookAt(0,0,0);
+  tScene.add(new THREE.AmbientLight(0xffffff,.55));
+  const dl=new THREE.DirectionalLight(0xa8d5b0,1.3);dl.position.set(4,7,4);tScene.add(dl);
+  tPivot=new THREE.Mesh(new THREE.SphereGeometry(.28,16,16),new THREE.MeshPhongMaterial({color:0xd4a96a}));
+  tScene.add(tPivot);
+  tBeam=new THREE.Group();
+  const beamMesh=new THREE.Mesh(new THREE.BoxGeometry(5,.18,.18),new THREE.MeshPhongMaterial({color:0x6aab7e,shininess:60}));
+  beamMesh.position.x=2.5;tBeam.add(beamMesh);
+  tScene.add(tBeam);
+  tArrow=new THREE.Group();
+  tShaft=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,1.4,12),new THREE.MeshPhongMaterial({color:0xe87070}));
+  tShaft.position.y=.7;tArrow.add(tShaft);
+  const tip=new THREE.Mesh(new THREE.ConeGeometry(.16,.45,12),new THREE.MeshPhongMaterial({color:0xc94f4f}));
+  tip.position.y=1.625;tArrow.add(tip);
+  tScene.add(tArrow);
+  let t=0;
+  function tick(){
+    requestAnimationFrame(tick);
+    t+=.012;
+    const wobble=Math.sin(t)*.04;
+    tBeam.rotation.z=wobble;
+    tArrow.rotation.z=wobble;
+    tRen.render(tScene,tCam);
+  }
+  tick();
+  updateT3D();
+}
+function updateT3D(){
+  const F=parseFloat(document.getElementById('tf').value);
+  const r=parseFloat(document.getElementById('tr').value);
+  const ang=parseFloat(document.getElementById('ta').value);
+  document.getElementById('tfv').textContent=F+' N';
+  document.getElementById('trv').textContent=r+' m';
+  document.getElementById('tav').textContent=ang+'°';
+  const tau=(r*F*Math.sin(ang*Math.PI/180)).toFixed(1);
+  document.getElementById('tres').textContent=tau+' N·m';
+  document.getElementById('t3d-info').textContent='τ = '+tau+' N·m';
+  if(tBeam){tBeam.scale.x=r/5;}
+  if(tArrow){tArrow.position.x=r;tArrow.rotation.z=-(ang*Math.PI/180);tArrow.scale.y=Math.max(.3,F/20);}
+}
+
+// ══════════════════════════════════════════════
+// ── ENERGY 3D ──
+// ══════════════════════════════════════════════
+let eRen=null,eScene,eCam,eBall,eT=0,eMaxH=8,eMass=5;
+function initE3D(){
+  if(eRen)return;
+  const canvas=document.getElementById('energy3d');
+  if(!canvas)return;
+  const wrap=canvas.parentElement;
+  const W=wrap.clientWidth||440,H=240;
+  eRen=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+  eRen.setSize(W,H);eRen.setClearColor(0x0d1f14,1);
+  eScene=new THREE.Scene();
+  eCam=new THREE.PerspectiveCamera(52,W/H,.1,100);
+  eCam.position.set(0,4,11);eCam.lookAt(0,2,0);
+  eScene.add(new THREE.AmbientLight(0xffffff,.5));
+  const dl=new THREE.DirectionalLight(0xd4a96a,1.2);dl.position.set(3,8,3);eScene.add(dl);
+  const gnd=new THREE.Mesh(new THREE.BoxGeometry(10,.12,5),new THREE.MeshPhongMaterial({color:0x4a7c59}));
+  gnd.position.y=-.06;eScene.add(gnd);
+  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,10,8),new THREE.MeshPhongMaterial({color:0x6aab7e,opacity:.4,transparent:true}));
+  pole.position.set(-3,5,0);eScene.add(pole);
+  eBall=new THREE.Mesh(new THREE.SphereGeometry(.4,24,24),new THREE.MeshPhongMaterial({color:0x6aab7e,shininess:100}));
+  eScene.add(eBall);
+  function tick(){
+    requestAnimationFrame(tick);
+    eT+=.018;
+    const frac=Math.abs(Math.sin(eT));
+    const y=frac*eMaxH*.5;
+    eBall.position.y=y+.4;
+    const hue=(1-frac)*.08;
+    eBall.material.color.setHSL(hue,.85,.55);
+    const maxPE=eMass*9.8*(eMaxH*.5);
+    const curPE=eMass*9.8*y;
+    const curKE=maxPE-curPE;
+    const pct=maxPE>0?(curPE/maxPE*100):0;
+    document.getElementById('pe-bar').style.width=pct+'%';
+    document.getElementById('ke-bar').style.width=(100-pct)+'%';
+    document.getElementById('pe-val').textContent=curPE.toFixed(1)+' J';
+    document.getElementById('ke-val').textContent=curKE.toFixed(1)+' J';
+    eRen.render(eScene,eCam);
+  }
+  tick();
+  updateE3D();
+}
+function updateE3D(){
+  eMass=parseFloat(document.getElementById('em').value);
+  eMaxH=parseFloat(document.getElementById('eh').value);
+  document.getElementById('emv').textContent=eMass+' kg';
+  document.getElementById('ehv').textContent=eMaxH+' m';
+}
+
+// ══════════════════════════════════════════════
+// ── POWER 3D ──
+// ══════════════════════════════════════════════
+let pRen=null,pScene,pCam,pLifterA,pLifterB,pBarA,pBarB,pT=0,pW=780,pTA=6,pTB=2;
+function initP3D(){
+  if(pRen)return;
+  const canvas=document.getElementById('power3d');
+  if(!canvas)return;
+  const wrap=canvas.parentElement;
+  const W=wrap.clientWidth||440,H=250;
+  pRen=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+  pRen.setSize(W,H);pRen.setClearColor(0x0d1f14,1);
+  pScene=new THREE.Scene();
+  pCam=new THREE.PerspectiveCamera(52,W/H,.1,100);
+  pCam.position.set(0,3,10);pCam.lookAt(0,1,0);
+  pScene.add(new THREE.AmbientLight(0xffffff,.55));
+  const dl=new THREE.DirectionalLight(0xa8d5b0,1.2);dl.position.set(4,7,4);pScene.add(dl);
+  const fl=new THREE.Mesh(new THREE.BoxGeometry(12,.1,5),new THREE.MeshPhongMaterial({color:0x4a7c59}));
+  fl.position.y=-.05;pScene.add(fl);
+  pLifterA=new THREE.Group();
+  const bodyA=new THREE.Mesh(new THREE.CylinderGeometry(.25,.25,1.2,12),new THREE.MeshPhongMaterial({color:0x6aab7e}));
+  bodyA.position.y=.6;pLifterA.add(bodyA);
+  const headA=new THREE.Mesh(new THREE.SphereGeometry(.25,12,12),new THREE.MeshPhongMaterial({color:0xf0d5a8}));
+  headA.position.y=1.45;pLifterA.add(headA);
+  pBarA=new THREE.Mesh(new THREE.CylinderGeometry(.35,.35,.18,16),new THREE.MeshPhongMaterial({color:0xd4a96a}));
+  pBarA.position.y=1.8;pLifterA.add(pBarA);
+  pLifterA.position.x=-3;pScene.add(pLifterA);
+  pLifterB=new THREE.Group();
+  const bodyB=new THREE.Mesh(new THREE.CylinderGeometry(.25,.25,1.2,12),new THREE.MeshPhongMaterial({color:0xc94f4f}));
+  bodyB.position.y=.6;pLifterB.add(bodyB);
+  const headB=new THREE.Mesh(new THREE.SphereGeometry(.25,12,12),new THREE.MeshPhongMaterial({color:0xf0d5a8}));
+  headB.position.y=1.45;pLifterB.add(headB);
+  pBarB=new THREE.Mesh(new THREE.CylinderGeometry(.35,.35,.18,16),new THREE.MeshPhongMaterial({color:0xd4a96a}));
+  pBarB.position.y=1.8;pLifterB.add(pBarB);
+  pLifterB.position.x=3;pScene.add(pLifterB);
+  function tick(){
+    requestAnimationFrame(tick);
+    pT+=.016;
+    const cycA=(pT%(pTA*2));const fracA=cycA<pTA?cycA/pTA:2-cycA/pTA;
+    pBarA.position.y=1.8+fracA*2.5;
+    const cycB=(pT%(pTB*2));const fracB=cycB<pTB?cycB/pTB:2-cycB/pTB;
+    pBarB.position.y=1.8+fracB*2.5;
+    pRen.render(pScene,pCam);
+  }
+  tick();
+  updateP3D();
+}
+function updateP3D(){
+  pW=parseFloat(document.getElementById('pw').value);
+  pTA=parseFloat(document.getElementById('pta').value);
+  pTB=parseFloat(document.getElementById('ptb').value);
+  document.getElementById('pwv').textContent=pW+' J';
+  document.getElementById('ptav').textContent=pTA+' s';
+  document.getElementById('ptbv').textContent=pTB+' s';
+  document.getElementById('pa-res').textContent=(pW/pTA).toFixed(1)+' W';
+  document.getElementById('pb-res').textContent=(pW/pTB).toFixed(1)+' W';
+}
+
+// ══════════════════════════════════════════════
+// ── MINIGAMES ──
+// ══════════════════════════════════════════════
+function buildMG(qs,prefix){
+  let idx=0,sc=0;
+  const sEl=document.getElementById(prefix+'s');
+  const cEl=document.getElementById(prefix+'c');
+  const qEl=document.getElementById(prefix+'q');
+  const oEl=document.getElementById(prefix+'o');
+  const fbEl=document.getElementById(prefix+'fb');
+  const nEl=document.getElementById(prefix+'n');
+  function render(){
+    const q=qs[idx];
+    qEl.textContent=q.q;
+    cEl.textContent=`Q ${idx+1}/${qs.length}`;
+    fbEl.textContent='';nEl.style.display='none';
+    oEl.innerHTML='';
+    q.opts.forEach((opt,i)=>{
+      const b=document.createElement('button');b.className='mgbtn';b.textContent=opt;
+      b.onclick=()=>{
+        oEl.querySelectorAll('.mgbtn').forEach((x,j)=>{x.disabled=true;if(j===q.ans)x.classList.add('correct');if(j===i&&i!==q.ans)x.classList.add('wrong');});
+        if(i===q.ans){sc++;sEl.textContent=sc;fbEl.textContent='✅ Correct!';}
+        else fbEl.textContent='❌ Wrong. See correct answer highlighted.';
+        nEl.style.display='block';
+      };
+      oEl.appendChild(b);
+    });
+  }
+  nEl.onclick=()=>{idx=(idx+1)%qs.length;render();};
+  render();
+}
+
+const mgRIQs=[
+  {q:"Rotational inertia depends on which two factors?",opts:["Force and angle","Mass and distance from axis","Mass and velocity","Speed and time"],ans:1},
+  {q:"I = mr². If r doubles, what happens to I?",opts:["Doubles","Triples","Quadruples","Halves"],ans:2},
+  {q:"Which barbell is harder to spin? Same total mass, weights placed farther vs closer to center.",opts:["Farther weights (larger r)","Closer weights (smaller r)","They're the same","Depends on force applied"],ans:0},
+  {q:"SI unit of rotational inertia?",opts:["kg·m/s","N·m","kg·m²","J"],ans:2},
+  {q:"A hollow sphere vs solid sphere of the same mass and radius. Which has more rotational inertia?",opts:["Solid sphere","Hollow sphere","They're equal","Depends on size"],ans:1},
+  {q:"τ_net = I·α. If I doubles and α stays constant, τ must:",opts:["Stay same","Double","Halve","Quadruple"],ans:1},
+];
+buildMG(mgRIQs,'mgRI');
+
+const mgCMQs=[
+  {q:"The center of mass of a uniformly distributed object is located at:",opts:["One end","The geometric center","Near the surface","Wherever it's supported"],ans:1},
+  {q:"Can the center of mass be outside the physical object?",opts:["Never","Yes — e.g., a donut's CM is in the hole","Only for very large objects","Only in zero gravity"],ans:1},
+  {q:"Center of gravity (CG) and center of mass (CM) are the same when:",opts:["Object is small","Gravitational field is uniform","Object is symmetric","Object is stationary"],ans:1},
+  {q:"A hammer's center of mass is closer to:",opts:["The handle end","The heavy metal head","Exactly the midpoint","Outside the hammer"],ans:1},
+  {q:"A beam supported at one end rotates down. Why?",opts:["Gravity only acts at the tip","The CM is not at the support point, creating torque","The material is weak","Friction acts upward"],ans:1},
+  {q:"Two equal masses at opposite ends of a rod. CM is:",opts:["At one end","At the rod's geometric center","Outside the rod","At the heavier mass"],ans:1},
+];
+buildMG(mgCMQs,'mgCM');
+
+const mg1Qs=[
+  {q:"Which of these produces ZERO torque?",opts:["Force at end of beam, perpendicular","Force at pivot (r=0)","Force at midpoint, perpendicular","Force at end, 45°"],ans:1},
+  {q:"τ = 60 N·m, r = 2 m, θ = 90°. Find F.",opts:["120 N","30 N","60 N","180 N"],ans:1},
+  {q:"A force parallel to the beam (θ=0°). Torque = ?",opts:["Maximum","F·r","Zero","F/r"],ans:2},
+  {q:"Right-hand rule: thumb points OUT of page. Rotation is:",opts:["Clockwise (−)","Counterclockwise (+)","No rotation","Into the page"],ans:1},
+  {q:"τ = 48 N·m, F = 16 N, θ = 90°. Find r.",opts:["3 m","4 m","2 m","768 m"],ans:0},
+  {q:"Torque is the rotational equivalent of what?",opts:["Velocity","Mass","Force","Displacement"],ans:2},
+  {q:"Rotational equilibrium means net torque is:",opts:["Maximum","Positive","Zero","Equal to weight"],ans:2},
+  {q:"F=80N, r=0.5m, θ=30°. τ = ?",opts:["40 N·m","20 N·m","80 N·m","69.3 N·m"],ans:1},
+];
+buildMG(mg1Qs,'mg1');
+
+const mg2Qs=[
+  {q:"Work is zero when force is __ to displacement.",opts:["Parallel","Antiparallel","Perpendicular","Equal in magnitude"],ans:2},
+  {q:"Both forces on a particle do NEGATIVE work. What happens to speed?",opts:["Increases","Stays same","Decreases","Becomes zero instantly"],ans:2},
+  {q:"KE = ½mv². If speed triples (mass fixed), KE changes by:",opts:["×3","×9","×6","×1/3"],ans:1},
+  {q:"Conservation of ME applies when:",opts:["Friction acts","Speed is constant","No dissipative forces","At ground level"],ans:2},
+  {q:"A ball at max height in a throw: KE = ?",opts:["Maximum","Equal to PE","Zero","½mgh"],ans:2},
+  {q:"PE = mgh. If h doubles, PE:",opts:["Halves","Stays same","Doubles","Quadruples"],ans:2},
+  {q:"Work-Energy Theorem states W_total = ?",opts:["½mv²","ΔKE","F×d","mgh"],ans:1},
+  {q:"A 2 kg ball falls from 5m. Speed at bottom? (g=10)",opts:["5 m/s","10 m/s","25 m/s","50 m/s"],ans:1},
+];
+buildMG(mg2Qs,'mg2');
+
+const mg3Qs=[
+  {q:"Power = Energy / ?",opts:["Force","Distance","Time","Mass"],ans:2},
+  {q:"The SI unit of power is named after:",opts:["Newton","Joule","Watt","Pascal"],ans:2},
+  {q:"1 horsepower = ?",opts:["100 W","746 W","1000 W","60 W"],ans:1},
+  {q:"Same work done in half the time = ?",opts:["Same power","Double power","Half power","Quarter power"],ans:1},
+  {q:"E = P × Δt. A 100W bulb runs 30s. Energy used?",opts:["3000 J","100 J","300 J","3 J"],ans:0},
+  {q:"Power tells us:",opts:["Total energy transferred","How fast energy is transferred","Direction of energy flow","Type of energy"],ans:1},
+  {q:"Lifter A: 500J in 5s. Lifter B: 500J in 2.5s. Who is more powerful?",opts:["A (100W)","B (200W)","Same power","Can't tell"],ans:1},
+  {q:"1 kWh = how many Joules?",opts:["1000 J","3,600,000 J","100,000 J","60,000 J"],ans:1},
+];
+buildMG(mg3Qs,'mg3');
+
+// ══════════════════════════════════════════════
+// ── READINESS QUIZZES ──
+// ══════════════════════════════════════════════
+const rqData={
+  'ri':{
+    questions:[
+      {q:"A 4 kg mass is placed 2 m from an axis. What is its rotational inertia?",opts:["2 kg·m²","4 kg·m²","8 kg·m²","16 kg·m²"],ans:3,fb:"I = mr² = 4 × 2² = 4 × 4 = 16 kg·m². Remember r is squared!"},
+      {q:"Which shape has higher rotational inertia for the same mass and radius: solid disk or thin ring?",opts:["Solid disk (½mr²)","Thin ring (mr²)","They're equal","Depends on spin direction"],ans:1,fb:"Thin ring: I = mr². Solid disk: I = ½mr². Ring has all its mass at max r, so higher I."},
+      {q:"If you triple the distance r from the rotation axis (mass stays same), I changes by factor:",opts:["×3","×6","×9","×27"],ans:2,fb:"I = mr². Tripling r: I_new = m(3r)² = 9mr². So I increases by factor 9."},
+      {q:"A spinning figure skater pulls their arms in. Their spin rate:",opts:["Decreases","Stays same","Increases","Becomes zero"],ans:2,fb:"Pulling arms in decreases r → decreases I. Angular momentum is conserved: L = Iω. If I decreases, ω (spin rate) must increase!"},
+    ]
+  },
+  'com':{
+    questions:[
+      {q:"A 3 kg mass is at x=0 and a 1 kg mass is at x=4 m. Where is the center of mass?",opts:["x = 1 m","x = 2 m","x = 1.5 m","x = 3 m"],ans:0,fb:"x_cm = (m₁x₁ + m₂x₂)/(m₁+m₂) = (3×0 + 1×4)/(3+1) = 4/4 = 1 m. CM is closer to the heavier mass."},
+      {q:"Center of gravity and center of mass are different when:",opts:["Object spins","Gravitational field varies across the object","Object has non-uniform mass","Object is at rest"],ans:1,fb:"CG ≠ CM only when g varies across the object (non-uniform gravitational field). For everyday objects, CG = CM."},
+      {q:"A uniform meter stick is supported at the 30 cm mark. It:",opts:["Balances perfectly","Rotates — CM is at 50 cm, creating torque","Falls straight down","Depends on material"],ans:1,fb:"The CM of a uniform stick is at 50 cm. Supported at 30 cm, the CM is 20 cm away from support → weight creates torque → stick rotates."},
+      {q:"The center of mass of a donut (hollow ring):",opts:["Is at the thickest part","Is in the hole (empty space)","Is at the edge","Doesn't exist"],ans:1,fb:"The center of mass of a symmetric hollow ring is at its geometric center — which is empty space in the hole. CM doesn't have to be inside solid material."},
+    ]
+  },
+  'torque':{
+    questions:[
+      {q:"F=20N, r=3m, θ=90°. What is τ?",opts:["60 N·m","6.67 N·m","20 N·m","90 N·m"],ans:0,fb:"τ = r·F·sinθ = 3×20×sin90° = 3×20×1 = 60 N·m. At 90°, sin=1 → maximum torque."},
+      {q:"A seesaw: left side 400N at 2m. Right side: what force at 4m to balance?",opts:["400 N","200 N","800 N","100 N"],ans:1,fb:"Equilibrium: τ_left = τ_right → 400×2 = F×4 → F = 800/4 = 200 N."},
+      {q:"Torque direction: r⃗ points right, F⃗ points up. Using right-hand rule, τ⃗ points:",opts:["Right","Up","Out of the page","Into the page"],ans:2,fb:"Point fingers right (r⃗ direction), curl up (F⃗ direction) → thumb points OUT of page = positive torque = CCW rotation."},
+      {q:"Same force F at angle 60° vs 90° to beam. At 60°, torque is:",opts:["Same as 90°","Greater than 90°","Less than 90° — sin60° < sin90°","Zero"],ans:2,fb:"τ = rFsinθ. sin60°≈0.866, sin90°=1. So τ at 60° is about 86.6% of τ at 90°. Maximum torque always occurs at θ=90°."},
+    ]
+  },
+  'energy':{
+    questions:[
+      {q:"A 5kg box is pushed 10m with 30N at θ=60°. Work done?",opts:["300 J","150 J","180 J","260 J"],ans:1,fb:"W = Fdcosθ = 30×10×cos60° = 30×10×0.5 = 150 J. cos60°=0.5, not sin!"},
+      {q:"Ball: m=2kg, v=6 m/s. KE = ?",opts:["36 J","12 J","72 J","6 J"],ans:0,fb:"KE = ½mv² = ½×2×36 = 36 J. Always ½×m×v_squared."},
+      {q:"No friction: ball dropped from h=20m. Speed at h=5m?",opts:["√(2×9.8×15) ≈ 17.1 m/s","√(2×9.8×20) ≈ 19.8 m/s","√(2×9.8×5) ≈ 9.9 m/s","Same as start"],ans:0,fb:"Δh = 20−5 = 15m of fall. v = √(2gΔh) = √(2×9.8×15) = √294 ≈ 17.1 m/s"},
+      {q:"Total work done = 10 kJ, initial KE = 5 kJ. Final KE = ?",opts:["5 kJ","10 kJ","15 kJ","2 kJ"],ans:2,fb:"Work-Energy Theorem: W_total = KE_f − KE_i → KE_f = W + KE_i = 10 + 5 = 15 kJ"},
+    ]
+  },
+  'power':{
+    questions:[
+      {q:"A motor does 9000 J of work in 45 s. Power = ?",opts:["200 W","405 kW","200 J","45 W"],ans:0,fb:"P = W/Δt = 9000/45 = 200 W. Always divide energy by time."},
+      {q:"A 60W light bulb runs for 2 minutes. Energy consumed?",opts:["120 J","7200 J","30 J","3600 J"],ans:1,fb:"E = P×Δt = 60W × (2×60s) = 60 × 120 = 7200 J"},
+      {q:"1 hp = 746 W. A 3 hp engine runs 10s. Energy output?",opts:["22,380 J","746 J","3 J","7460 J"],ans:0,fb:"P = 3×746 = 2238 W. E = P×Δt = 2238×10 = 22,380 J"},
+      {q:"Same work, double the time → power is:",opts:["Doubled","Same","Halved","Quadrupled"],ans:2,fb:"P = W/Δt. If Δt doubles and W stays same, P = W/(2Δt) = half the original power."},
+    ]
+  }
+};
+
+function buildRQ(topicKey, containerId){
+  const data=rqData[topicKey];
+  if(!data)return;
+  const qs=data.questions;
+  let current=0,results=[];
+  function render(){
+    const c=document.getElementById(containerId);
+    if(current>=qs.length){
+      const score=results.filter(x=>x).length;
+      const total=qs.length;
+      const pct=Math.round(score/total*100);
+      let emoji=pct===100?'🏆':pct>=75?'✅':pct>=50?'🤔':'❌';
+      let msg=pct===100?'Perfect! You are ready for practice!':pct>=75?'Almost there! Review the missed ones.':pct>=50?'Review the lesson again before practice.':'Go back and re-read the lesson carefully.';
+      c.innerHTML=`<div class="rq-score-banner"><div class="big-score">${emoji}</div><div style="font-family:var(--fh);font-size:24px;color:var(--green-dk);margin:8px 0;">${score}/${total} — ${pct}%</div><div style="font-weight:700;color:var(--brown);font-size:13px;">${msg}</div><button class="rbtn" style="margin-top:12px;" onclick="buildRQ('${topicKey}','${containerId}')">Try Again ↺</button></div>`;
+      return;
+    }
+    const q=qs[current];
+    const dots=qs.map((_,i)=>`<div class="rq-dot${i<current?(results[i]?' done-ok':' done-bad'):i===current?' cur':''}"></div>`).join('');
+    c.innerHTML=`<div class="rq-progress">${dots}</div><div class="rq-q">Q${current+1}: ${q.q}</div><div class="rq-opts" id="rq-opts-${containerId}"></div><div class="rq-fb" id="rq-fb-${containerId}">${q.fb}</div>`;
+    const optsDiv=document.getElementById(`rq-opts-${containerId}`);
+    q.opts.forEach((opt,i)=>{
+      const btn=document.createElement('button');
+      btn.className='rq-opt';btn.textContent=opt;
+      btn.onclick=()=>{
+        const correct=i===q.ans;
+        results[current]=correct;
+        optsDiv.querySelectorAll('.rq-opt').forEach((b,j)=>{b.disabled=true;if(j===q.ans)b.classList.add('correct-opt');if(j===i&&!correct)b.classList.add('wrong-opt');});
+        const fb=document.getElementById(`rq-fb-${containerId}`);
+        fb.classList.add('show');
+        setTimeout(()=>{current++;render();},1800);
+      };
+      optsDiv.appendChild(btn);
+    });
+  }
+  render();
+}
+buildRQ('ri','rq-ri');
+buildRQ('com','rq-com');
+buildRQ('torque','rq-torque');
+buildRQ('energy','rq-energy');
+buildRQ('power','rq-power');
+
+// ══════════════════════════════════════════════
+// ── PRACTICE QUESTIONS ──
+// ══════════════════════════════════════════════
+const pqs={
+rotinertia:[
+  {q:"A 2 kg mass sits 3 m from the rotation axis. Find I.",a:"I = mr² = 2 × 3² = 2 × 9 = **18 kg·m²**"},
+  {q:"Two 5 kg masses are each 0.8 m from axis of a barbell. Find I_total.",a:"I = 2 × mr² = 2 × 5 × 0.64 = **6.4 kg·m²**"},
+  {q:"I = 50 kg·m², m = 2 kg. Find r.",a:"r = √(I/m) = √(50/2) = √25 = **5 m**"},
+  {q:"I = 8 kg·m², r = 2 m. Find m.",a:"m = I/r² = 8/4 = **2 kg**"},
+  {q:"If r doubles and m is constant, how does I change?",a:"I = mr² → I_new = m(2r)² = 4mr² → **I quadruples (×4)**"},
+  {q:"Solid disk: I = ½mr², m=4 kg, r=1.5 m. Find I.",a:"I = ½ × 4 × 1.5² = ½ × 4 × 2.25 = **4.5 kg·m²**"},
+  {q:"Thin ring: I = mr², m=4 kg, r=1.5 m. Find I. Compare with solid disk.",a:"I = 4 × 1.5² = 4 × 2.25 = **9 kg·m²** — twice the disk's 4.5 kg·m². Ring has more I because all mass is at max r."},
+  {q:"τ_net = I·α. If τ = 30 N·m and I = 6 kg·m², find α.",a:"α = τ/I = 30/6 = **5 rad/s²**"},
+  {q:"Three particles: m₁=1 kg at r=1m, m₂=2 kg at r=2m, m₃=3 kg at r=3m. I_total = ?",a:"I = 1×1² + 2×2² + 3×3² = 1 + 8 + 27 = **36 kg·m²**"},
+  {q:"Hollow sphere I = 2/3 mr², m=3 kg, r=1 m. Find I.",a:"I = 2/3 × 3 × 1² = **2 kg·m²**"},
+  {q:"Solid sphere I = 2/5 mr², same m and r as above. Compare.",a:"I = 2/5 × 3 × 1 = **1.2 kg·m²** — less than hollow (2 kg·m²) because mass is distributed inward."},
+  {q:"A figure skater extends arms from r=0.4m to r=0.8m (mass in hands=2 kg each). How does I from just the hands change?",a:"I_before = 2×(2×0.4²) = 2×0.32 = 0.64 kg·m². I_after = 2×(2×0.8²) = 2×1.28 = **2.56 kg·m²** — 4× more (r doubled)."},
+  {q:"I = 12 kg·m², α = 3 rad/s². Net torque?",a:"τ = Iα = 12 × 3 = **36 N·m**"},
+  {q:"Two equal masses m at distance r and 2r from axis. Ratio I_far/I_close = ?",a:"I_far = m(2r)² = 4mr². I_close = mr². Ratio = **4:1**"},
+  {q:"Why is it harder to spin a barbell with weights far out vs weights close in, even if total mass is same?",a:"Because I = mr². Farther weights means larger r → r² term is much larger → **higher rotational inertia (I)** → requires more torque to achieve the same angular acceleration (τ = Iα)."},
+  {q:"m = 0.5 kg, r = 4 m. Find I. Then if τ = 2 N·m, find α.",a:"I = 0.5 × 16 = **8 kg·m²**. α = τ/I = 2/8 = **0.25 rad/s²**"},
+  {q:"Two barbells: A has I=10 kg·m², B has I=40 kg·m². Same torque applied. Which accelerates faster?",a:"α = τ/I. Same τ → smaller I = faster α. **Barbell A accelerates faster** (I=10 vs 40). A spins up 4× more quickly."},
+  {q:"Rotational inertia of a point mass at r=0 from axis?",a:"I = m × 0² = **0 kg·m²** — no rotational inertia at the axis. This is why a force at the pivot creates no torque."},
+  {q:"m₁=6 kg at r=1m, m₂=2 kg at r=3m. Compare their contributions to I.",a:"I₁ = 6×1² = 6 kg·m². I₂ = 2×3² = 18 kg·m². Despite m₂ being lighter, its **larger r makes it contribute 3× more** to rotational inertia."},
+  {q:"CONCEPTUAL: Why does a hollow sphere roll slower down a ramp than a solid sphere of same mass and radius?",a:"Hollow sphere (I=2/3mr²) has **more rotational inertia** than solid sphere (I=2/5mr²). More energy goes into rotation, less into translation. Hollow sphere rolls slower."},
+],
+com:[
+  {q:"m₁=5 kg at x=0, m₂=5 kg at x=10 m. Find x_cm.",a:"x_cm = (5×0 + 5×10)/(5+5) = 50/10 = **5 m** — exactly halfway, as expected for equal masses."},
+  {q:"m₁=8 kg at x=0, m₂=2 kg at x=10 m. Find x_cm.",a:"x_cm = (8×0 + 2×10)/(8+2) = 20/10 = **2 m** — closer to heavier mass at x=0."},
+  {q:"A uniform 6 m rod, mass 3 kg. Where is the CM?",a:"Uniform distribution → CM at geometric center = **3 m** from either end."},
+  {q:"Why is a hammer's CM near its head?",a:"Because mass is concentrated at the heavy metal head end. CM shifts toward where mass is **concentrated**, not the geometric center."},
+  {q:"A 10 kg, 4 m beam is held at one end and released. What torque causes it to rotate?",a:"CM is at 2 m (midpoint). Weight W = 10×9.8 = 98 N acts at CM. Torque = W × d_cm = 98 × 2 = **196 N·m** about the end pivot."},
+  {q:"When is CG ≠ CM?",a:"When the **gravitational field is non-uniform** across the object. Since W=mg, if g varies, different parts have different weights despite equal masses, shifting CG relative to CM."},
+  {q:"A basketball's CM is at its center. True or False?",a:"**True** — the hollow interior doesn't matter. CM is at the geometric center. CM doesn't need to be inside solid material."},
+  {q:"m₁=2 kg at x=1m, m₂=3 kg at x=6m. Find x_cm.",a:"x_cm = (2×1 + 3×6)/(2+3) = (2+18)/5 = 20/5 = **4 m**"},
+  {q:"An L-shaped bracket: is its CM necessarily inside the metal?",a:"**No.** The CM can be in the empty corner of the L-shape. For non-convex objects, CM can be in empty space."},
+  {q:"For a uniform ring, CM is:",opts:["At the ring","At the center of the hole"],a:"**At the center of the hole.** All mass is at equal distances r from center, so CM is exactly in the middle — in empty space."},
+  {q:"m₁=10 kg at x=0, m₂=10 kg at x=4m, m₃=10 kg at x=8m. CM?",a:"x_cm = (10×0 + 10×4 + 10×8)/(30) = (0+40+80)/30 = 120/30 = **4 m** — middle object's position, as expected for equal masses."},
+  {q:"What happens to an object not supported at its CG?",a:"The **weight creates a torque** about the support point (since CG is not directly above/below it), causing the object to rotate until CG is directly below the support."},
+  {q:"A 3 m uniform rod: is it in equilibrium when supported at 2 m from one end?",a:"**No.** CM is at 1.5 m (midpoint). Supporting at 2 m puts CM 0.5 m away → torque due to weight → not in equilibrium."},
+  {q:"Person stands on one leg. What must be true for balance?",a:"The person's **entire body CM must be directly above** the supporting foot. If CM shifts past the foot, they fall."},
+  {q:"Two masses: m₁=4 kg, m₂=? such that CM is at x=3m, given m₁ at x=1m, m₂ at x=5m.",a:"3 = (4×1 + m₂×5)/(4+m₂) → 3(4+m₂) = 4 + 5m₂ → 12 + 3m₂ = 4 + 5m₂ → 8 = 2m₂ → **m₂ = 4 kg**"},
+  {q:"Why do tightrope walkers hold long poles?",a:"The long pole distributes mass outward, **lowering the CM**. A lower CM is more stable and makes it easier to make fine balance corrections."},
+  {q:"A human stands upright. When they bend forward, what happens to their CM?",a:"The CM **shifts forward and downward**. If CM moves past the base of support (feet), they topple — which is why we lean back when picking something up."},
+  {q:"Uniform square plate, side 1m, mass 4 kg. Where is CM?",a:"CM is at the **geometric center** — at coordinates (0.5m, 0.5m) from one corner. Symmetric, uniform → centroid = CM."},
+  {q:"CONCEPTUAL: Why does the toothpick-fork-spoon balance trick work?",a:"The system's **CM is at the rim of the glass** — the support point. With CM directly at the support, there is no net torque → stable equilibrium. The fork/spoon overhang lowers the system's CM to exactly that point."},
+  {q:"m=1 kg at x=0, m=1 kg at x=2m, m=4 kg at x=5m. CM?",a:"x_cm = (1×0 + 1×2 + 4×5)/(1+1+4) = (0+2+20)/6 = 22/6 ≈ **3.67 m** — pulled toward the heavy 4 kg mass."},
+],
+torque:[
+  {q:"F=50N, r=2m, θ=90°. Find τ.",a:"τ = rFsinθ = 2×50×1 = **100 N·m**"},
+  {q:"τ=24 N·m, r=0.8 m, θ=90°. Find F.",a:"F = τ/(r·sinθ) = 24/(0.8×1) = **30 N**"},
+  {q:"τ=80 N·m, F=200 N, θ=90°. Find r.",a:"r = τ/(F·sinθ) = 80/(200×1) = **0.4 m**"},
+  {q:"F=80 N, r=0.5 m, θ=30°. Find τ.",a:"τ = 0.5×80×sin30° = 0.5×80×0.5 = **20 N·m**"},
+  {q:"τ=36 N·m, r=0.6 m, F=100 N. Find angle θ.",a:"sinθ = τ/(rF) = 36/(0.6×100) = 0.6 → θ = arcsin(0.6) ≈ **36.87°**"},
+  {q:"A force of 50 N is applied at 45° to a 2m beam. Torque?",a:"τ = 2×50×sin45° = 100×0.707 ≈ **70.7 N·m**"},
+  {q:"τ₁=+55, τ₂=−30, τ₃=+10 N·m. Net torque?",a:"τ_net = 55−30+10 = **+35 N·m (counterclockwise)**"},
+  {q:"Equilibrium: F₁=40 N at r=1.5 m. F₂=60 N, opposite side. Find r₂.",a:"40×1.5 = 60×r₂ → r₂ = 60/60 = **1.0 m**"},
+  {q:"Same F and θ, r doubles. How does τ change?",a:"τ = rFsinθ. If r doubles: τ_new = 2r·F·sinθ = **2τ (doubles)**"},
+  {q:"θ = 0°. Torque = ?",a:"τ = rFsin0° = rF×0 = **0 N·m** — force parallel to beam, no rotation."},
+  {q:"Right-hand rule: r⃗ points right (+x), F⃗ points down (−y). τ⃗ direction?",a:"Curl right-hand fingers from +x toward −y → thumb points **into the page (−z)** → negative torque → clockwise rotation."},
+  {q:"Seesaw: Kid A = 500 N at 2 m left. Kid B = 250 N at ? m right. For balance?",a:"500×2 = 250×r₂ → r₂ = 1000/250 = **4 m**"},
+  {q:"τ=rFsinθ. Double F, halve r. New τ?",a:"τ_new = (r/2)(2F)sinθ = rFsinθ = **same τ** — they cancel exactly."},
+  {q:"What is the moment arm (lever arm) when θ=30°, r=4m?",a:"Moment arm = r·sinθ = 4×sin30° = 4×0.5 = **2 m**. This is the perpendicular distance from pivot to line of action of force."},
+  {q:"τ = F × (moment arm). F=100 N, moment arm=0.3 m. τ?",a:"τ = 100×0.3 = **30 N·m**"},
+  {q:"Why does a door handle sit far from the hinge?",a:"Torque τ = rFsinθ. Larger r → larger τ for same force. Placing handle far from hinge (large r) means you need **less force** to open the door."},
+  {q:"Three equal forces on a beam. One at pivot, one at midpoint, one at far end (all perpendicular). Rank torques.",a:"Force at pivot: τ=0. Force at midpoint: τ=F×(L/2). Force at end: τ=F×L. Ranking: **Far end > Midpoint > Pivot** (zero)."},
+  {q:"F=25 N, r=3 m, sinθ=0.6. τ?",a:"τ = r×F×sinθ = 3×25×0.6 = **45 N·m**"},
+  {q:"CONCEPTUAL: Why does torque depend on sinθ and not cosθ?",a:"Because only the force component **perpendicular to the lever arm** causes rotation. That perpendicular component = F·sinθ (where θ is angle between force and beam). A force parallel to the beam (θ=0°) passes through no lever advantage → zero torque."},
+  {q:"τ = r(Fsinθ) = F(rsinθ). Which form uses the moment arm approach?",a:"**F(r·sinθ)** — here (r·sinθ) is the moment arm (perpendicular distance from pivot to line of action of force). Both forms give the same result."},
+],
+energy:[
+  {q:"F=100N, d=8m, θ=0°. Work done?",a:"W = 100×8×cos0° = 100×8×1 = **800 J**"},
+  {q:"The weight lifter raises a 710 N barbell 0.65 m. Work done lifting?",a:"W = F×d×cosθ = 710×0.65×cos0° = **461.5 ≈ 460 J**"},
+  {q:"Same barbell lowered 0.65 m. Work done by weightlifter?",a:"Force is still upward (710 N) but displacement is downward → θ=180°. W = 710×0.65×cos180° = **−460 J**"},
+  {q:"A grocery bag (50 N) is carried 3 m horizontally. Work done on bag by carrier?",a:"Carrying force is vertical, displacement is horizontal → θ=90°. W = 50×3×cos90° = **0 J**"},
+  {q:"W=10 kJ, m=1500 kg, v₁=2 m/s. Find v₂ (Work-Energy Theorem).",a:"W = ½mv₂² − ½mv₁² → ½×1500×v₂² = 10000 + ½×1500×4 = 13000 → v₂² = 17.33 → v₂ ≈ **4.16 ≈ 4.2 m/s**"},
+  {q:"Tractor: 5000 N at 36.9°, d=20 m. Work by tractor?",a:"W = 5000×20×cos36.9° = 100,000×0.8 = **80,000 J = 80 kJ**"},
+  {q:"Friction force = 3500 N opposes sled, d = 20 m. Work by friction?",a:"W = 3500×20×cos180° = **−70,000 J = −70 kJ**"},
+  {q:"Total work on sled: W_tractor=80 kJ, W_friction=−70 kJ. Total?",a:"W_total = 80 + (−70) = **10 kJ** — net positive work → sled speeds up."},
+  {q:"m=3 kg, v=4 m/s. KE?",a:"KE = ½×3×16 = **24 J**"},
+  {q:"KE=200 J, m=4 kg. Find speed.",a:"v = √(2KE/m) = √(2×200/4) = √100 = **10 m/s**"},
+  {q:"Ball m=0.5 kg, h=1.5 m, g=9.8. PE_grav?",a:"PE = mgh = 0.5×9.8×1.5 = **7.35 J ≈ 7.4 J**"},
+  {q:"Conservation: ball dropped from h=5m. Speed at bottom (no friction, g=9.8)?",a:"v = √(2gh) = √(2×9.8×5) = √98 ≈ **9.9 m/s**"},
+  {q:"Ball at h=10m, g=9.8, m=2kg. At h=4m, find KE.",a:"Δh=6m fallen. KE = mgΔh = 2×9.8×6 = **117.6 J** (all PE converted to KE over that drop)"},
+  {q:"Spring: k=200 N/m, x=0.3 m. PE_elastic?",a:"PE = ½kx² = ½×200×0.09 = **9 J**"},
+  {q:"Spring: k=200 N/m, x=0.15 m, m=0.5 kg. Launch speed?",a:"½kx² = ½mv² → v = x√(k/m) = 0.15×√(200/0.5) = 0.15×√400 = 0.15×20 = **3 m/s**"},
+  {q:"At what height is 60% of ME stored as KE for a ball dropped from 10m?",a:"KE/ME = 0.6 → PE/ME = 0.4 → h/h_max = 0.4 → h = 0.4×10 = **4 m**"},
+  {q:"Both forces on an object do negative work. What happens to KE?",a:"W_total < 0 → ΔKE < 0 → **KE decreases** → object slows down. Work-Energy Theorem is absolute."},
+  {q:"m=5 kg ball, KE_i=100 J, W_total=−40 J. Find v_f.",a:"KE_f = KE_i + W = 100 − 40 = 60 J. v_f = √(2×60/5) = √24 ≈ **4.9 m/s**"},
+  {q:"Elastic PE is stored in what type of force?",a:"**Conservative (restoring) forces** like spring force. Elastic PE = ½kx² is fully recoverable — when spring releases, all PE converts back to KE (no friction)."},
+  {q:"A cyclist coasts downhill (no pedaling). What energy conversion happens?",a:"**Gravitational PE → KE**. As height decreases, PE decreases. By conservation of ME (no friction), KE increases by the same amount. No work needed from cyclist."},
+],
+power:[
+  {q:"W=9000 J, Δt=45 s. Power?",a:"P = W/Δt = 9000/45 = **200 W**"},
+  {q:"P=350 W, Δt=2.20 s. Energy transferred?",a:"E = P×Δt = 350×2.20 = **770 J**"},
+  {q:"A 746 W motor runs 10 minutes. Energy in Joules?",a:"E = 746 × (10 × 60) = 746 × 600 = **447,600 J ≈ 448 kJ**"},
+  {q:"1 kWh (kilowatt-hour) = ? Joules",a:"1 kWh = 1000 W × 3600 s = **3,600,000 J = 3.6 MJ**"},
+  {q:"P=780/2.2 W vs P=780/1.2 W. Who is more powerful, and by how much?",a:"P_A≈355 W; P_B=650 W → **B is more powerful by 295 W**"},
+  {q:"A motor lifts 200 kg box 5m in 4s. Power? (g=9.8)",a:"W = mgh = 200×9.8×5 = 9800 J. P = 9800/4 = **2450 W** = 3.28 hp"},
+  {q:"P = 200 W. Time to transfer 5000 J?",a:"Δt = E/P = 5000/200 = **25 s**"},
+  {q:"1 hp A/C unit runs 8 hours. Daily energy in Joules?",a:"E = 746 × (8×3600) = 746 × 28800 = **21,484,800 J ≈ 21.5 MJ**"},
+  {q:"What is the SI unit of power? Who is it named after?",a:"SI unit is **Watt (W)**, named after **James Watt**, Scottish inventor who improved the steam engine."},
+  {q:"A person does 9000 J climbing stairs in 45 s. Power in W and hp?",a:"P = 9000/45 = **200 W** = 200/746 ≈ **0.268 hp**"},
+  {q:"Can two objects have the same power but different work done? Explain.",a:"Yes! P = W/Δt. If one does more work over more time at same rate, both have same power. 200J in 2s = 500J in 5s = **100 W** both."},
+  {q:"P=4500 J in 30 s. Power in W and hp?",a:"P=4500/30=**150 W**; hp=150/746≈**0.201 hp**"},
+  {q:"A 12 W light bulb runs for 1 hour. Energy in Joules and kWh?",a:"E = 12 × 3600 = **43,200 J = 0.012 kWh**"},
+  {q:"Work and power are often confused. What's the key difference?",a:"**Work (J)** = total energy transferred (how much). **Power (W)** = rate of energy transfer (how fast). Same work done quickly = more power; same work done slowly = less power."},
+  {q:"Weightlifter A: 600 J in 3 s. Weightlifter B: 400 J in 1.5 s. Who is more powerful?",a:"P_A = 600/3 = 200 W. P_B = 400/1.5 = **267 W**. B is more powerful despite doing less total work!"},
+  {q:"A car engine outputs 150 hp. Convert to Watts.",a:"P = 150 × 746 = **111,900 W ≈ 112 kW**"},
+  {q:"E = PΔt. How is this used in electric bills?",a:"Electric companies measure energy consumed in **kWh** (kilowatt-hours). Bill = P(kW) × time(hours). 1 kWh = 3.6 MJ of electrical energy."},
+  {q:"F=500 N pushes box 10 m in 5 s at θ=0°. Power?",a:"W = F×d = 500×10 = 5000 J. P = W/Δt = 5000/5 = **1000 W = 1 kW**"},
+  {q:"Same work done in 3× less time. Power changes by factor?",a:"P = W/Δt. If Δt is 3× less: P_new = W/(Δt/3) = 3W/Δt = **3× the original power**"},
+  {q:"CONCEPTUAL: A strong person lifts slowly; a weaker person lifts faster. Can they have the same power?",a:"Yes! P = W/Δt. If stronger person does 3× the work but takes 3× as long, both have same power. **Power is about rate, not total work.**"},
+]};
+
+function loadPractice(topic){
+  const qs=pqs[topic];
+  const col={rotinertia:'#3d2b8a',com:var_brown,torque:'var(--green-dk)',energy:'var(--tan)',power:'#4a5c7c'}[topic];
+  const icon={rotinertia:'🌀',com:'⚖️',torque:'⚙️',energy:'⚡',power:'🔋'}[topic];
+  const label={rotinertia:'Rotational Inertia',com:'Center of Mass',torque:'Torque',energy:'Work & Energy',power:'Power'}[topic];
+  let html=`<div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;"><div style="font-size:24px;">${icon}</div><div class="ch2">${label} — ${qs.length} Questions</div></div>`;
+  qs.forEach((q,i)=>{
+    html+=`<div class="qcard"><div class="qnum">Q${i+1} <span class="pill" style="background:${col};color:#fff;">${label.toUpperCase()}</span></div><div class="qtxt">${q.q}</div><input class="ainput" placeholder="Show your working here..."><button class="rbtn" onclick="this.nextElementSibling.classList.toggle('show')">Reveal Step-by-Step Solution ▾</button><div class="arev">${q.a.replace(/\*\*(.*?)\*\*/g,'<b style="color:var(--green-dk)">$1</b>')}</div></div>`;
+  });
+  document.getElementById('parea').innerHTML=html;
+}
+const var_brown='#7a5230';
+
+// ── BOSS ──
+const bqs=[
+  {q:"IDENTIFY missing: τ = 24 N·m, r = 0.8 m, θ = 90°. Missing = F. Solve.",a:"F = τ/(r·sinθ) = 24/(0.8×1) = **30 N**",tag:"Torque"},
+  {q:"I = mr². m=5 kg, r=3 m. Find I. Then: τ=45 N·m. Find α.",a:"I = 5×9 = **45 kg·m²**. α = τ/I = 45/45 = **1 rad/s²**",tag:"Rot. Inertia"},
+  {q:"Two masses: m₁=6 kg at x=0, m₂=4 kg at x=5m. Find x_cm.",a:"x_cm = (6×0 + 4×5)/(6+4) = 20/10 = **2 m** (closer to heavier m₁)",tag:"Center of Mass"},
+  {q:"Cyclist: 400 W for 2 minutes. Energy transferred?",a:"E = P×Δt = 400 × 120 = **48,000 J = 48 kJ**",tag:"Power"},
+  {q:"Ball m=0.8 kg, h=5 m. Find final speed at bottom (g=9.8, no friction).",a:"v = √(2gh) = √(2×9.8×5) = √98 ≈ **9.9 m/s**",tag:"Energy"},
+  {q:"Barbell: two 4 kg masses at r=1.5 m each from axis. I_total?",a:"I = 2×(4×1.5²) = 2×(4×2.25) = 2×9 = **18 kg·m²**",tag:"Rot. Inertia"},
+  {q:"τ = 80 N·m, F = 200 N, θ = 90°. Find r.",a:"r = τ/(F·sinθ) = 80/200 = **0.4 m**",tag:"Torque"},
+  {q:"Work = 500 J, d = 10 m, θ = 0°. Find force.",a:"F = W/(d·cosθ) = 500/(10×1) = **50 N**",tag:"Work"},
+  {q:"Spring: k=200 N/m, x=0.15 m, m=0.5 kg. Find launch speed.",a:"½kx²=½mv² → v = x√(k/m) = 0.15×√400 = 0.15×20 = **3 m/s**",tag:"Spring→KE"},
+  {q:"LOGIC: Both forces on a particle do negative work. Speed ___ ?",a:"**Decreases** — W_total < 0 → ΔKE < 0 → speed decreases.",tag:"Conceptual"},
+  {q:"CM of m₁=3 kg at x=2m, m₂=6 kg at x=8m?",a:"x_cm = (3×2 + 6×8)/(3+6) = (6+48)/9 = 54/9 = **6 m** (closer to heavier m₂)",tag:"Center of Mass"},
+  {q:"τ₁=+55, τ₂=−30, τ₃=+10 N·m. Net torque direction?",a:"τ_net = 55−30+10 = **+35 N·m → CCW (counterclockwise)**",tag:"Torque"},
+  {q:"m=4 kg, KE=50 J. Find velocity.",a:"v = √(2KE/m) = √(2×50/4) = √25 = **5 m/s**",tag:"KE"},
+  {q:"9000 J of work in 45 s. Power in W and hp?",a:"P = 9000/45 = **200 W**; hp = 200/746 ≈ **0.268 hp**",tag:"Power"},
+  {q:"Ball dropped from 20 m. At h=8 m, what % of ME is KE?",a:"KE fraction = (20−8)/20 = 12/20 = **60% KE**, 40% PE",tag:"Conservation"},
+  {q:"Solid disk: I=½mr², m=6 kg, r=2m. Compare to thin ring of same m,r.",a:"Disk: I=½×6×4=**12 kg·m²**. Ring: I=6×4=**24 kg·m²** — ring has 2× more I.",tag:"Rot. Inertia"},
+  {q:"A grocery bag carrier walks horizontally. Work done on bag?",a:"**0 J** — support force (up) ⊥ displacement (horizontal). W = Fdcos90° = 0.",tag:"Work"},
+  {q:"Tractor: 5000 N at 36.9°, d=20 m. Work done?",a:"W = 5000×20×cos36.9° = 100,000×0.8 = **80,000 J = 80 kJ**",tag:"Work"},
+  {q:"I=30 kg·m², m=? if r=√3 m.",a:"m = I/r² = 30/3 = **10 kg**",tag:"Rot. Inertia"},
+  {q:"p=600 kg·m/s, m=75 kg. KE = p²/(2m)?",a:"KE = 600²/(2×75) = 360,000/150 = **2400 J**",tag:"KE"},
+  {q:"Beam equilibrium: 500 N at 2m left, 200 N at ?m right.",a:"500×2 = 200×r₂ → r₂ = 1000/200 = **5 m**",tag:"Torque Equil."},
+  {q:"1 hp A/C, 8 hrs/day. Daily energy in Joules?",a:"E = 746 × (8×3600) = 746 × 28800 = **21,484,800 J ≈ 21.5 MJ**",tag:"Power"},
+  {q:"Ball at h=10m, v=0. Speed at h=4m? (g=9.8, no friction)",a:"v=√(2×g×Δh)=√(2×9.8×6)=√117.6≈**10.84 m/s**",tag:"Conservation"},
+  {q:"F=80 N, r=0.5 m, θ=90°. Double r, halve F. New τ?",a:"τ_new=(1.0)(40)sin90°=**40 N·m** — unchanged! Doubling r and halving F cancel exactly.",tag:"Torque Ratio"},
+  {q:"Power A: 780J in 2.2s vs B: 780J in 1.2s. By how much is B more powerful?",a:"P_A≈355 W; P_B=650 W → **B is more powerful by ~295 W**",tag:"Power"},
+  {q:"m=0.2 kg, KE=90 J. Find v.",a:"v=√(2KE/m)=√(2×90/0.2)=√900=**30 m/s**",tag:"KE"},
+  {q:"Object slides frictionless ramp. What happens to total ME? With friction?",a:"Without friction: ME **conserved** (KE+PE constant). With friction: ME **decreases** — converted to heat. Friction is dissipative.",tag:"Conservation"},
+  {q:"FINAL: 50 kg barbell, h=1.6m. Lifter A: 2.2s, B: 1.2s. (a) Work done? (b) Power each? (c) Who's more powerful?",a:"(a) W=50×9.8×1.6=**784 J≈780 J**. (b) P_A=780/2.2≈**355 W**; P_B=780/1.2≈**650 W**. (c) **B is more powerful** by ~295 W.",tag:"Combined"},
+  {q:"I=mr². Same mass, r₁=1m vs r₂=3m. Ratio I₂/I₁?",a:"I₂/I₁ = r₂²/r₁² = 9/1 = **9** — nine times more rotational inertia!",tag:"Rot. Inertia"},
+  {q:"Three masses at same r from axis: 2kg, 3kg, 5kg. Total I if r=2m.",a:"I = (2+3+5)×2² = 10×4 = **40 kg·m²**",tag:"Rot. Inertia"},
+  {q:"A beam (3 kg, 4m uniform) held at one end. Torque of gravity about the end?",a:"W = 3×9.8 = 29.4 N at CM (2m from end). τ = 29.4×2 = **58.8 N·m**",tag:"Torque+CM"},
+  {q:"KE_i + PE_i = KE_f + PE_f. Ball: KE_i=0, PE_i=100J, PE_f=40J. Find KE_f.",a:"KE_f = (KE_i + PE_i) − PE_f = (0+100)−40 = **60 J**",tag:"Conservation"},
+  {q:"LOGIC: Same torque applied to two objects. Object A (I=5) vs B (I=20). Which accelerates more?",a:"α = τ/I. Same τ → **A accelerates 4× faster** (α_A = τ/5, α_B = τ/20). Smaller I = greater angular acceleration."},
+  {q:"LOGIC: Hollow vs solid ball rolling down ramp (same m, r). Which reaches bottom first?",a:"**Solid ball** — it has smaller I (2/5 mr² vs 2/3 mr²). Less energy goes into rotational KE → more into translational KE → faster linear speed at bottom.",tag:"Conceptual"},
+  {q:"A disk (I=½mr², m=2kg, r=0.5m) has τ_net=0.5 N·m. Find α.",a:"I = ½×2×0.25 = 0.25 kg·m². α = τ/I = 0.5/0.25 = **2 rad/s²**",tag:"Rot. Inertia"},
+];
+
+function buildBoss(){
+  const tc={Torque:'var(--green-dk)','Rot. Inertia':'#3d2b8a','Center of Mass':'var(--brown)',Power:'#4a5c7c',Work:'var(--tan)',Conservation:'var(--green-md)',Conceptual:'var(--brown)','Torque Equil.':'var(--green-dk)','Torque Ratio':'var(--green-dk)',KE:'var(--green-md)','Spring→KE':'var(--tan)',Combined:'var(--red)','Torque+CM':'var(--green-dk)'};
+  let html='';
+  bqs.forEach((q,i)=>{
+    const c=tc[q.tag]||'var(--brown)';
+    html+=`<div class="qcard"><div class="qnum">💀 Q${i+1} <span class="pill" style="background:${c};color:#fff;">${q.tag||'Mixed'}</span></div><div class="qtxt">${q.q}</div><input class="ainput" placeholder="Show your working..."><button class="rbtn" onclick="this.nextElementSibling.classList.toggle('show')">☠️ Reveal Full Solution ▾</button><div class="arev">${q.a.replace(/\*\*(.*?)\*\*/g,'<b style="color:var(--green-dk)">$1</b>')}</div></div>`;
+  });
+  document.getElementById('barea').innerHTML=html;
+}
+
+// init
+window.addEventListener('load',()=>setTimeout(()=>{},100));
+</script>
+</body>
+</html>

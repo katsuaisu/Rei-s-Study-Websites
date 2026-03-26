@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🚀 Expo & Log — Math Study Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+/* ══════════════════ ROOT & RESET ══════════════════ */
+:root {
+  --sky: #1a0533;
+  --sky2: #0d1b4b;
+  --card: rgba(255,255,255,0.08);
+  --card-border: rgba(255,255,255,0.15);
+  --yellow: #FFD93D;
+  --coral: #FF6B6B;
+  --mint: #6BCB77;
+  --blue: #4D96FF;
+  --purple: #C77DFF;
+  --orange: #FF9F43;
+  --pink: #FF6EB4;
+  --white: #FEFEFE;
+  --text-muted: rgba(255,255,255,0.6);
+  --radius: 20px;
+  --glow-y: 0 0 30px rgba(255,217,61,0.35);
+  --glow-c: 0 0 30px rgba(255,107,107,0.35);
+  --glow-m: 0 0 30px rgba(107,203,119,0.35);
+  --glow-b: 0 0 30px rgba(77,150,255,0.35);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Nunito',sans-serif;
+  background: var(--sky);
+  color: var(--white);
+  overflow-x:hidden;
+  cursor: none;
+}
+
+/* ══════════════════ CUSTOM CURSOR ══════════════════ */
+#cursor{
+  width:18px;height:18px;
+  background:var(--yellow);
+  border-radius:50%;
+  position:fixed;top:0;left:0;
+  pointer-events:none;
+  z-index:9999;
+  transition:transform 0.1s, background 0.2s;
+  mix-blend-mode:difference;
+}
+#cursor-ring{
+  width:36px;height:36px;
+  border:2px solid rgba(255,217,61,0.5);
+  border-radius:50%;
+  position:fixed;top:0;left:0;
+  pointer-events:none;
+  z-index:9998;
+  transition:all 0.15s ease;
+}
+
+/* ══════════════════ THREE.JS CANVAS ══════════════════ */
+#space-canvas{
+  position:fixed;inset:0;
+  z-index:0;
+  pointer-events:none;
+}
+
+/* ══════════════════ PARALLAX WRAPPER ══════════════════ */
+.parallax-layer{
+  position:fixed;inset:0;
+  pointer-events:none;
+  z-index:1;
+}
+.star{
+  position:absolute;
+  background:white;
+  border-radius:50%;
+  animation:twinkle var(--d,3s) ease-in-out infinite;
+  opacity:0;
+}
+@keyframes twinkle{
+  0%,100%{opacity:0;transform:scale(0.5);}
+  50%{opacity:var(--op,0.8);transform:scale(1);}
+}
+
+/* ══════════════════ NAV ══════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  z-index:100;
+  padding:0.6rem 1.5rem;
+  display:flex;align-items:center;gap:0.5rem;
+  background:rgba(10,5,30,0.7);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  flex-wrap:wrap;
+}
+.nav-logo{
+  font-family:'Fredoka One',cursive;
+  font-size:1.3rem;
+  color:var(--yellow);
+  margin-right:auto;
+  text-shadow: 0 0 20px rgba(255,217,61,0.6);
+}
+.nav-pill{
+  padding:0.3rem 0.85rem;
+  border-radius:100px;
+  font-size:0.72rem;
+  font-weight:800;
+  cursor:pointer;
+  border:none;
+  transition:all 0.25s;
+  white-space:nowrap;
+  font-family:'Nunito',sans-serif;
+  background:rgba(255,255,255,0.1);
+  color:rgba(255,255,255,0.7);
+}
+.nav-pill:hover,.nav-pill.active{
+  transform:scale(1.08) translateY(-1px);
+  box-shadow:0 4px 16px rgba(0,0,0,0.3);
+}
+.np-yellow.active,.np-yellow:hover{background:var(--yellow);color:#1a0533;}
+.np-coral.active,.np-coral:hover{background:var(--coral);color:white;}
+.np-mint.active,.np-mint:hover{background:var(--mint);color:#0a1a0a;}
+.np-blue.active,.np-blue:hover{background:var(--blue);color:white;}
+.np-purple.active,.np-purple:hover{background:var(--purple);color:white;}
+.np-pink.active,.np-pink:hover{background:var(--pink);color:white;}
+
+/* ══════════════════ HERO ══════════════════ */
+#hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  text-align:center;
+  padding:80px 2rem 2rem;
+  position:relative;z-index:2;
+}
+.hero-badge{
+  background:rgba(255,217,61,0.15);
+  border:1.5px solid var(--yellow);
+  color:var(--yellow);
+  padding:0.3rem 1rem;
+  border-radius:100px;
+  font-size:0.75rem;
+  font-weight:800;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  margin-bottom:1.2rem;
+  display:inline-block;
+  animation:bounceIn 0.6s cubic-bezier(0.34,1.56,0.64,1) 0.2s both;
+}
+@keyframes bounceIn{
+  from{opacity:0;transform:scale(0.5) translateY(20px);}
+  to{opacity:1;transform:scale(1) translateY(0);}
+}
+.hero-title{
+  font-family:'Fredoka One',cursive;
+  font-size:clamp(2.5rem,7vw,5.5rem);
+  line-height:1.1;
+  margin-bottom:1rem;
+  animation:slideUp 0.7s ease 0.3s both;
+}
+@keyframes slideUp{
+  from{opacity:0;transform:translateY(40px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.hero-title span.hl-yellow{color:var(--yellow);text-shadow:var(--glow-y);}
+.hero-title span.hl-coral{color:var(--coral);text-shadow:var(--glow-c);}
+.hero-sub{
+  font-size:1rem;color:var(--text-muted);
+  max-width:500px;margin-bottom:2.5rem;
+  font-weight:600;line-height:1.6;
+  animation:slideUp 0.7s ease 0.45s both;
+}
+.hero-chips{
+  display:flex;flex-wrap:wrap;gap:0.6rem;
+  justify-content:center;margin-bottom:3rem;
+  animation:slideUp 0.7s ease 0.55s both;
+}
+.hchip{
+  padding:0.5rem 1.1rem;border-radius:100px;
+  font-size:0.82rem;font-weight:800;
+  animation:float var(--fd,3s) ease-in-out infinite;
+  cursor:pointer;border:none;
+  transition:transform 0.2s;
+}
+.hchip:hover{transform:scale(1.1) rotate(-2deg);}
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-6px);}
+}
+.hchip-y{background:var(--yellow);color:#1a0533;}
+.hchip-c{background:var(--coral);color:white;}
+.hchip-m{background:var(--mint);color:#0a1a0a;}
+.hchip-b{background:var(--blue);color:white;}
+.hchip-p{background:var(--purple);color:white;}
+
+.scroll-hint{
+  font-size:0.78rem;color:var(--text-muted);
+  display:flex;align-items:center;gap:0.4rem;
+  animation:pulse 2s ease-in-out infinite, slideUp 0.7s ease 0.7s both;
+  font-weight:700;
+}
+@keyframes pulse{0%,100%{opacity:0.4;}50%{opacity:1;}}
+
+/* ══════════════════ FORMULA WALL (HERO BOTTOM) ══════════════════ */
+.formula-ticker{
+  position:relative;z-index:2;
+  padding:1rem 0;
+  overflow:hidden;
+  background:rgba(255,255,255,0.04);
+  border-top:1px solid rgba(255,255,255,0.08);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.ticker-track{
+  display:flex;gap:3rem;
+  animation:ticker 20s linear infinite;
+  white-space:nowrap;
+}
+@keyframes ticker{
+  from{transform:translateX(0);}
+  to{transform:translateX(-50%);}
+}
+.ticker-item{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.85rem;
+  color:rgba(255,255,255,0.5);
+  flex-shrink:0;
+}
+.ticker-item span{color:var(--yellow);font-weight:600;}
+
+/* ══════════════════ MAIN SECTIONS ══════════════════ */
+.main-wrap{
+  position:relative;z-index:2;
+  max-width:1100px;margin:0 auto;
+  padding:0 1.5rem;
+}
+
+/* Section */
+.topic-section{
+  padding:5rem 0 3rem;
+  opacity:0;
+  transform:translateY(40px);
+  transition:opacity 0.6s ease, transform 0.6s ease;
+}
+.topic-section.visible{opacity:1;transform:translateY(0);}
+
+.section-eyebrow{
+  font-size:0.7rem;font-weight:800;
+  letter-spacing:0.14em;text-transform:uppercase;
+  margin-bottom:0.4rem;
+  font-family:'JetBrains Mono',monospace;
+}
+.section-title{
+  font-family:'Fredoka One',cursive;
+  font-size:clamp(1.8rem,4vw,3rem);
+  line-height:1.1;margin-bottom:0.6rem;
+}
+.section-blurb{
+  color:var(--text-muted);font-size:0.9rem;
+  max-width:560px;margin-bottom:2rem;
+  font-weight:600;line-height:1.6;
+}
+
+/* ══════════════════ FORMULA CARD (BIG HERO) ══════════════════ */
+.formula-card{
+  background:rgba(255,255,255,0.06);
+  border:1.5px solid rgba(255,255,255,0.14);
+  border-radius:24px;
+  padding:2.5rem;
+  margin:1.5rem 0;
+  position:relative;
+  overflow:hidden;
+  transition:transform 0.3s, box-shadow 0.3s;
+}
+.formula-card::before{
+  content:'';position:absolute;
+  top:-80px;right:-80px;
+  width:250px;height:250px;
+  border-radius:50%;
+  opacity:0.08;
+  background:var(--card-accent,#FFD93D);
+  filter:blur(40px);
+  pointer-events:none;
+}
+.formula-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 20px 60px rgba(0,0,0,0.3);
+}
+
+.formula-big{
+  font-family:'JetBrains Mono',monospace;
+  font-size:clamp(1.1rem,3vw,1.9rem);
+  font-weight:600;
+  text-align:center;
+  padding:1.5rem;
+  line-height:1.7;
+  letter-spacing:0.02em;
+}
+
+/* ══════════════════ VARIABLE TOOLTIP PILLS ══════════════════ */
+.var-row{
+  display:flex;flex-wrap:wrap;
+  gap:0.5rem;justify-content:center;
+  margin:1rem 0;
+}
+.var-pill{
+  position:relative;
+  display:inline-flex;align-items:center;gap:0.35rem;
+  padding:0.45rem 1rem;
+  border-radius:100px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.8rem;font-weight:600;
+  cursor:pointer;
+  border:1.5px solid;
+  transition:all 0.2s;
+  background:transparent;
+  color:inherit;
+}
+.var-pill:hover{transform:translateY(-3px) scale(1.04);}
+.var-pill .tip{
+  display:none;
+  position:absolute;
+  bottom:calc(100% + 10px);
+  left:50%;transform:translateX(-50%);
+  background:rgba(10,5,30,0.97);
+  border:1.5px solid rgba(255,255,255,0.2);
+  border-radius:14px;
+  padding:0.75rem 1rem;
+  width:220px;text-align:left;
+  z-index:200;
+  pointer-events:none;
+  box-shadow:0 10px 40px rgba(0,0,0,0.5);
+  backdrop-filter:blur(16px);
+  font-family:'Nunito',sans-serif;
+}
+.var-pill:hover .tip,.var-pill:focus .tip{display:block;}
+.var-pill .tip .tip-var{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.9rem;font-weight:700;
+  margin-bottom:0.3rem;
+}
+.var-pill .tip .tip-def{
+  font-size:0.8rem;color:rgba(255,255,255,0.8);
+  line-height:1.4;font-weight:600;
+}
+.var-pill .tip .tip-unit{
+  font-size:0.7rem;color:var(--text-muted);
+  margin-top:0.2rem;font-style:italic;
+}
+.var-pill .tip::after{
+  content:'';position:absolute;
+  top:100%;left:50%;transform:translateX(-50%);
+  border:6px solid transparent;
+  border-top-color:rgba(255,255,255,0.2);
+}
+/* pill color themes */
+.vp-y{border-color:var(--yellow);color:var(--yellow);}
+.vp-y .tip-var{color:var(--yellow);}
+.vp-c{border-color:var(--coral);color:var(--coral);}
+.vp-c .tip-var{color:var(--coral);}
+.vp-m{border-color:var(--mint);color:var(--mint);}
+.vp-m .tip-var{color:var(--mint);}
+.vp-b{border-color:var(--blue);color:var(--blue);}
+.vp-b .tip-var{color:var(--blue);}
+.vp-p{border-color:var(--purple);color:var(--purple);}
+.vp-p .tip-var{color:var(--purple);}
+.vp-o{border-color:var(--orange);color:var(--orange);}
+.vp-o .tip-var{color:var(--orange);}
+
+/* ══════════════════ CALLOUT BOX ══════════════════ */
+.callout{
+  border-left:4px solid;
+  border-radius:0 14px 14px 0;
+  padding:0.9rem 1.2rem;
+  margin:1rem 0;
+  font-size:0.85rem;font-weight:700;
+  line-height:1.5;
+}
+.callout-y{border-color:var(--yellow);background:rgba(255,217,61,0.08);color:rgba(255,255,255,0.9);}
+.callout-c{border-color:var(--coral);background:rgba(255,107,107,0.08);}
+.callout-m{border-color:var(--mint);background:rgba(107,203,119,0.08);}
+.callout-b{border-color:var(--blue);background:rgba(77,150,255,0.08);}
+
+/* ══════════════════ TWO COL ══════════════════ */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin:1rem 0;}
+@media(max-width:640px){.two-col{grid-template-columns:1fr;}}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1rem 0;}
+@media(max-width:768px){.three-col{grid-template-columns:1fr;}}
+
+/* ══════════════════ MINI CARD ══════════════════ */
+.mini-card{
+  background:rgba(255,255,255,0.05);
+  border:1.5px solid rgba(255,255,255,0.1);
+  border-radius:18px;padding:1.4rem;
+  transition:all 0.25s;
+}
+.mini-card:hover{
+  background:rgba(255,255,255,0.09);
+  transform:translateY(-3px);
+}
+.mini-card-title{
+  font-family:'Fredoka One',cursive;
+  font-size:1rem;margin-bottom:0.6rem;
+}
+
+/* ══════════════════ TABLE ══════════════════ */
+.data-table{width:100%;border-collapse:collapse;font-size:0.83rem;margin:1rem 0;}
+.data-table th{
+  text-align:left;padding:0.6rem 0.9rem;
+  background:rgba(255,255,255,0.06);
+  color:rgba(255,255,255,0.6);
+  font-weight:800;font-size:0.7rem;
+  text-transform:uppercase;letter-spacing:0.07em;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.data-table td{
+  padding:0.55rem 0.9rem;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+  font-weight:600;
+}
+.data-table td:first-child{
+  font-family:'JetBrains Mono',monospace;
+  color:var(--yellow);font-size:0.82rem;
+}
+.data-table tr:last-child td{border-bottom:none;}
+.data-table tr:hover td{background:rgba(255,255,255,0.04);}
+
+/* ══════════════════ SIMULATION BOX ══════════════════ */
+.sim-wrap{
+  border:1.5px solid rgba(255,255,255,0.12);
+  border-radius:20px;overflow:hidden;
+  background:rgba(0,0,0,0.3);
+  margin:1.5rem 0;
+}
+.sim-canvas-area{width:100%;height:260px;position:relative;}
+.sim-canvas-area canvas{width:100%!important;height:100%!important;}
+.sim-controls{
+  padding:1rem 1.5rem;
+  display:flex;flex-wrap:wrap;gap:1rem;
+  border-top:1px solid rgba(255,255,255,0.08);
+  background:rgba(0,0,0,0.2);
+}
+.sim-ctrl{flex:1;min-width:160px;}
+.sim-ctrl label{
+  display:flex;justify-content:space-between;
+  font-size:0.72rem;font-weight:800;
+  color:rgba(255,255,255,0.6);
+  margin-bottom:0.35rem;
+  text-transform:uppercase;letter-spacing:0.06em;
+  font-family:'JetBrains Mono',monospace;
+}
+.sim-ctrl label em{color:var(--yellow);font-style:normal;}
+input[type=range]{
+  width:100%;-webkit-appearance:none;
+  height:4px;border-radius:2px;
+  background:rgba(255,255,255,0.15);outline:none;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  width:14px;height:14px;border-radius:50%;
+  background:var(--yellow);cursor:pointer;
+  box-shadow:0 0 10px rgba(255,217,61,0.6);
+}
+.sim-results{
+  padding:0.8rem 1.5rem;
+  background:rgba(255,217,61,0.04);
+  border-top:1px solid rgba(255,217,61,0.1);
+  display:flex;flex-wrap:wrap;gap:1.5rem;
+  font-family:'JetBrains Mono',monospace;font-size:0.8rem;
+}
+.sim-stat{display:flex;flex-direction:column;gap:0.1rem;}
+.sim-stat small{color:var(--text-muted);font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em;font-family:'Nunito',sans-serif;font-weight:800;}
+.sim-stat span{color:var(--yellow);font-weight:600;}
+
+/* ══════════════════ PRACTICE TABS ══════════════════ */
+#practice{padding:4rem 0;}
+.ptab-row{display:flex;flex-wrap:wrap;gap:0.6rem;margin-bottom:1.5rem;}
+.ptab{
+  padding:0.5rem 1.2rem;border-radius:100px;
+  font-size:0.8rem;font-weight:800;
+  cursor:pointer;border:1.5px solid rgba(255,255,255,0.15);
+  background:rgba(255,255,255,0.06);
+  color:rgba(255,255,255,0.7);
+  transition:all 0.2s;font-family:'Nunito',sans-serif;
+}
+.ptab:hover,.ptab.active{
+  border-color:var(--tab-color,var(--yellow));
+  background:rgba(255,217,61,0.12);
+  color:var(--tab-color,var(--yellow));
+  transform:translateY(-2px);
+}
+.ptab-panel{display:none;}
+.ptab-panel.show{display:block;}
+
+/* ══════════════════ QUESTION CARD ══════════════════ */
+.q-card{
+  background:rgba(255,255,255,0.05);
+  border:1.5px solid rgba(255,255,255,0.1);
+  border-radius:16px;
+  padding:1.3rem 1.5rem;
+  margin-bottom:0.8rem;
+  transition:border-color 0.2s, box-shadow 0.2s;
+}
+.q-card:hover{
+  border-color:rgba(255,255,255,0.2);
+  box-shadow:0 4px 20px rgba(0,0,0,0.2);
+}
+.q-meta{
+  display:flex;align-items:center;gap:0.5rem;
+  margin-bottom:0.6rem;
+}
+.q-num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.65rem;color:var(--yellow);
+  font-weight:600;text-transform:uppercase;letter-spacing:0.1em;
+}
+.q-badge{
+  font-size:0.62rem;font-weight:800;
+  padding:0.15rem 0.55rem;border-radius:100px;
+  text-transform:uppercase;letter-spacing:0.06em;
+}
+.badge-calc{background:rgba(77,150,255,0.2);color:var(--blue);}
+.badge-concept{background:rgba(255,107,107,0.2);color:var(--coral);}
+.badge-word{background:rgba(107,203,119,0.2);color:var(--mint);}
+.badge-logic{background:rgba(255,217,61,0.2);color:var(--yellow);}
+.q-text{font-size:0.88rem;font-weight:600;line-height:1.6;margin-bottom:0.8rem;color:rgba(255,255,255,0.92);}
+.q-text .inline-math{
+  font-family:'JetBrains Mono',monospace;
+  background:rgba(255,255,255,0.08);
+  padding:0.1rem 0.4rem;border-radius:5px;
+  font-size:0.84em;color:var(--yellow);
+}
+.q-reveal-btn{
+  padding:0.4rem 1rem;border-radius:100px;
+  font-size:0.76rem;font-weight:800;
+  cursor:pointer;border:1.5px solid rgba(107,203,119,0.35);
+  background:rgba(107,203,119,0.08);
+  color:var(--mint);transition:all 0.2s;
+  font-family:'Nunito',sans-serif;
+}
+.q-reveal-btn:hover{
+  background:rgba(107,203,119,0.18);
+  transform:scale(1.04);
+}
+.q-answer{
+  display:none;margin-top:0.8rem;
+  padding:0.85rem 1.1rem;
+  background:rgba(107,203,119,0.06);
+  border-left:3px solid var(--mint);
+  border-radius:0 12px 12px 0;
+  font-size:0.83rem;font-weight:600;
+  line-height:1.6;color:rgba(255,255,255,0.9);
+}
+.q-answer.open{display:block;animation:fadeSlide 0.3s ease;}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:translateY(0);}}
+
+/* ══════════════════ GLOW DIVIDER ══════════════════ */
+.glow-hr{height:1px;margin:3rem 0;background:linear-gradient(90deg,transparent,var(--yellow),transparent);opacity:0.3;}
+
+/* ══════════════════ PLANET EMOJI DECORATION ══════════════════ */
+.planet-deco{
+  font-size:3rem;
+  position:absolute;
+  pointer-events:none;
+  animation:orbit var(--os,8s) ease-in-out infinite;
+  opacity:0.6;
+}
+@keyframes orbit{
+  0%,100%{transform:translateY(0) rotate(0deg);}
+  50%{transform:translateY(-15px) rotate(5deg);}
+}
+
+/* ══════════════════ SECTION TABS (topic by topic) ══════════════════ */
+.topic-tab-row{
+  display:flex;gap:0.5rem;flex-wrap:wrap;
+  margin-bottom:1.5rem;
+}
+.topic-tab{
+  padding:0.45rem 1.1rem;border-radius:100px;
+  font-size:0.78rem;font-weight:800;
+  cursor:pointer;border:1.5px solid rgba(255,255,255,0.15);
+  background:rgba(255,255,255,0.05);
+  color:rgba(255,255,255,0.6);
+  transition:all 0.2s;font-family:'Nunito',sans-serif;
+}
+.topic-tab.active{
+  background:var(--tab-bg,rgba(255,217,61,0.15));
+  border-color:var(--tab-c,var(--yellow));
+  color:var(--tab-c,var(--yellow));
+  transform:translateY(-2px);
+  box-shadow:0 4px 14px rgba(0,0,0,0.25);
+}
+.topic-pane{display:none;}
+.topic-pane.active{display:block;animation:fadeSlide 0.4s ease;}
+
+/* ══════════════════ BOUNCY ENTRY CARDS ══════════════════ */
+.bounce-card{
+  animation:bouncePop 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+@keyframes bouncePop{
+  from{opacity:0;transform:scale(0.8) translateY(20px);}
+  to{opacity:1;transform:scale(1) translateY(0);}
+}
+.bounce-card:nth-child(1){animation-delay:0.05s;}
+.bounce-card:nth-child(2){animation-delay:0.1s;}
+.bounce-card:nth-child(3){animation-delay:0.15s;}
+.bounce-card:nth-child(4){animation-delay:0.2s;}
+
+/* ══════════════════ SCROLL PROGRESS ══════════════════ */
+#progress-bar{
+  position:fixed;top:0;left:0;height:3px;
+  background:linear-gradient(90deg,var(--yellow),var(--coral),var(--mint));
+  z-index:1000;transition:width 0.1s;
+  box-shadow:0 0 10px var(--yellow);
+}
+
+/* ══════════════════ BACK TO TOP ══════════════════ */
+#btt{
+  position:fixed;bottom:1.5rem;right:1.5rem;
+  width:44px;height:44px;border-radius:50%;
+  background:var(--yellow);color:#1a0533;
+  font-size:1.2rem;font-weight:900;
+  border:none;cursor:pointer;z-index:200;
+  display:none;align-items:center;justify-content:center;
+  box-shadow:var(--glow-y);
+  transition:transform 0.2s;font-family:'Nunito',sans-serif;
+}
+#btt:hover{transform:scale(1.1) rotate(-5deg);}
+#btt.show{display:flex;}
+
+/* ══════════════════ FOOTER ══════════════════ */
+footer{
+  text-align:center;padding:3rem 2rem;
+  color:var(--text-muted);font-size:0.8rem;
+  border-top:1px solid rgba(255,255,255,0.06);
+  position:relative;z-index:2;font-weight:700;
+}
+footer span{color:var(--yellow);}
+
+/* ══════════════════ UTIL ══════════════════ */
+[data-scroll]{scroll-margin-top:70px;}
+.mt1{margin-top:1rem;}.mt2{margin-top:2rem;}
+.bold-label{font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);font-family:'JetBrains Mono',monospace;margin-bottom:0.3rem;}
+</style>
+</head>
+<body>
+
+<!-- Progress bar -->
+<div id="progress-bar" style="width:0%"></div>
+
+<!-- Custom cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- Three.js space background -->
+<canvas id="space-canvas"></canvas>
+
+<!-- Parallax stars layer -->
+<div class="parallax-layer" id="star-layer"></div>
+
+<!-- ═══════════════════ NAV ═══════════════════ -->
+<nav>
+  <div class="nav-logo">🚀 Expo &amp; Log</div>
+  <button class="nav-pill np-yellow active" onclick="scrollTo('#hero')">Home</button>
+  <button class="nav-pill np-yellow" onclick="scrollTo('#compound')">💰 Interest</button>
+  <button class="nav-pill np-coral" onclick="scrollTo('#population')">🦠 Growth</button>
+  <button class="nav-pill np-mint" onclick="scrollTo('#decay')">☢️ Decay</button>
+  <button class="nav-pill np-blue" onclick="scrollTo('#logscales')">📊 Log Scales</button>
+  <button class="nav-pill np-pink" onclick="scrollTo('#practice')">🎯 Practice</button>
+</nav>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section id="hero" data-scroll>
+  <div class="hero-badge">📚 Math 3 · Q4 · Week 1</div>
+  <h1 class="hero-title">
+    The Math of<br>
+    <span class="hl-yellow">Growth</span> &amp;
+    <span class="hl-coral">Decay</span>
+  </h1>
+  <p class="hero-sub">Every doubling bacteria, every coin earning interest, every disintegrating atom — one exponential skeleton rules them all. Let's break it down.</p>
+  <div class="hero-chips">
+    <button class="hchip hchip-y" style="--fd:2.8s" onclick="scrollTo('#compound')">💰 Compound Interest</button>
+    <button class="hchip hchip-c" style="--fd:3.2s" onclick="scrollTo('#population')">🦠 Population Growth</button>
+    <button class="hchip hchip-m" style="--fd:2.5s" onclick="scrollTo('#decay')">☢️ Radioactive Decay</button>
+    <button class="hchip hchip-b" style="--fd:3.5s" onclick="scrollTo('#logscales')">📊 pH · Richter · dB</button>
+    <button class="hchip hchip-p" style="--fd:3s" onclick="scrollTo('#practice')">🎯 150 Practice Qs</button>
+  </div>
+  <div class="scroll-hint">↓ scroll to explore</div>
+</section>
+
+<!-- Formula ticker -->
+<div class="formula-ticker">
+  <div class="ticker-track" id="ticker"></div>
+</div>
+
+<!-- ═══════════════════ COMPOUND INTEREST ═══════════════════ -->
+<div class="main-wrap">
+<section class="topic-section" id="compound" data-scroll>
+  <div class="section-eyebrow" style="color:var(--yellow)">Topic 01 · Finance</div>
+  <h2 class="section-title" style="color:var(--yellow)">💰 The Money Skeleton</h2>
+  <p class="section-blurb">Money grows because earned interest itself earns interest. That feedback loop IS exponential growth.</p>
+
+  <!-- Topic tabs -->
+  <div class="topic-tab-row">
+    <button class="topic-tab active" style="--tab-c:var(--yellow);--tab-bg:rgba(255,217,61,0.12)" onclick="showPane('ci','tab-ci-1',this)">A(t) = P(1+r/n)ⁿᵗ</button>
+    <button class="topic-tab" style="--tab-c:var(--yellow);--tab-bg:rgba(255,217,61,0.12)" onclick="showPane('ci','tab-ci-2',this)">A(t) = Peʳᵗ</button>
+    <button class="topic-tab" style="--tab-c:var(--yellow);--tab-bg:rgba(255,217,61,0.12)" onclick="showPane('ci','tab-ci-3',this)">🎛 Simulator</button>
+    <button class="topic-tab" style="--tab-c:var(--yellow);--tab-bg:rgba(255,217,61,0.12)" onclick="showPane('ci','tab-ci-4',this)">📋 Reference Table</button>
+  </div>
+
+  <!-- Pane 1: Compound -->
+  <div class="topic-pane active" id="tab-ci-1">
+    <div class="formula-card bounce-card" style="--card-accent:#FFD93D">
+      <div style="font-size:0.7rem;font-weight:800;letter-spacing:0.1em;color:var(--yellow);text-transform:uppercase;font-family:'JetBrains Mono',monospace;margin-bottom:0.5rem">Compound Interest Formula</div>
+      <div class="formula-big">
+        <span style="color:var(--mint)">A(t)</span> = <span style="color:var(--coral)">P</span> · <span style="color:var(--white)">(</span><span style="color:var(--white)">1 + </span><span style="color:var(--yellow)">r</span><span style="color:var(--white)">/</span><span style="color:var(--blue)">n</span><span style="color:var(--white)">)</span><sup style="color:var(--blue)">n</sup><sup style="color:var(--purple)">t</sup>
+      </div>
+      <div class="var-row">
+        <button class="var-pill vp-m" tabindex="0">A(t)<div class="tip"><div class="tip-var" style="color:var(--mint)">A(t)</div><div class="tip-def">Final amount in account after t years, including all interest earned.</div><div class="tip-unit">Unit: ₱ or $ (currency)</div></div></button>
+        <button class="var-pill vp-c" tabindex="0">P<div class="tip"><div class="tip-var" style="color:var(--coral)">P — Principal</div><div class="tip-def">The initial amount deposited or invested at t = 0.</div><div class="tip-unit">Unit: currency (₱, $)</div></div></button>
+        <button class="var-pill vp-y" tabindex="0">r<div class="tip"><div class="tip-var" style="color:var(--yellow)">r — Annual Rate</div><div class="tip-def">Annual interest rate as a decimal. (e.g., 12% → 0.12)</div><div class="tip-unit">Unit: dimensionless decimal</div></div></button>
+        <button class="var-pill vp-b" tabindex="0">n<div class="tip"><div class="tip-var" style="color:var(--blue)">n — Compounding Frequency</div><div class="tip-def">How many times per year interest is added to the balance.</div><div class="tip-unit">1=annual, 12=monthly, 365=daily</div></div></button>
+        <button class="var-pill vp-p" tabindex="0">t<div class="tip"><div class="tip-var" style="color:var(--purple)">t — Time</div><div class="tip-def">Number of years the money sits in the account.</div><div class="tip-unit">Unit: years</div></div></button>
+      </div>
+      <div class="callout callout-y">
+        🔑 <strong>System Logic:</strong> Each period, balance multiplies by (1 + r/n). After nt total periods, you've multiplied that many times — hence the exponent nt.
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="mini-card bounce-card">
+        <div class="mini-card-title" style="color:var(--yellow)">📝 Worked Example (PDF p.12)</div>
+        <p style="font-size:0.82rem;color:var(--text-muted);font-weight:600;margin-bottom:0.8rem">₱10,000 at 12%/yr. Find A(5) for each compounding type.</p>
+        <table class="data-table">
+          <thead><tr><th>Type</th><th>n</th><th>A(5)</th></tr></thead>
+          <tbody>
+            <tr><td>Annually</td><td>1</td><td>₱17,623.42</td></tr>
+            <tr><td>Semi-ann.</td><td>2</td><td>₱17,908.48</td></tr>
+            <tr><td>Quarterly</td><td>4</td><td>₱18,061.11</td></tr>
+            <tr><td>Monthly</td><td>12</td><td>₱18,166.97</td></tr>
+            <tr><td>Daily</td><td>365</td><td>₱18,219.39</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mini-card bounce-card">
+        <div class="mini-card-title" style="color:var(--yellow)">🧠 Logic Steps</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;font-size:0.83rem;font-weight:600;">
+          <li>▸ Identify <span style="color:var(--yellow);font-family:'JetBrains Mono',monospace">P, r, n, t</span> from problem</li>
+          <li>▸ Convert rate to decimal (12% → 0.12)</li>
+          <li>▸ Plug into <span style="color:var(--yellow);font-family:'JetBrains Mono',monospace">A = P(1+r/n)^(nt)</span></li>
+          <li>▸ Profit = A − P (earned only)</li>
+          <li>▸ To solve for t: take ln both sides</li>
+          <li>▸ To solve for P: divide by growth factor</li>
+        </ul>
+        <div class="callout callout-y mt1" style="font-size:0.78rem">
+          ⭐ <strong>PDF Practice Task:</strong> PBI (10.2%, semi-annual) vs DBO (9.8%, quarterly), ₱100K for 15 yrs. → PBI: ~₱444,030 | DBO: ~₱432,700. PBI wins!
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pane 2: Continuous -->
+  <div class="topic-pane" id="tab-ci-2">
+    <div class="formula-card bounce-card" style="--card-accent:#4D96FF">
+      <div style="font-size:0.7rem;font-weight:800;letter-spacing:0.1em;color:var(--blue);text-transform:uppercase;font-family:'JetBrains Mono',monospace;margin-bottom:0.5rem">When n → ∞ (Continuous Compounding)</div>
+      <div class="formula-big">
+        <span style="color:var(--mint)">A(t)</span> = <span style="color:var(--coral)">P</span> · <span style="color:var(--yellow)">e</span><sup style="font-size:0.7em"><span style="color:var(--blue)">r</span><span style="color:var(--purple)">t</span></sup>
+      </div>
+      <div class="var-row">
+        <button class="var-pill vp-y" tabindex="0">e<div class="tip"><div class="tip-var" style="color:var(--yellow)">e — Euler's Number</div><div class="tip-def">The limit of (1+1/n)ⁿ as n→∞. Equals ≈ 2.71828… It is the natural base of growth.</div><div class="tip-unit">Constant (no unit)</div></div></button>
+        <button class="var-pill vp-b" tabindex="0">r<div class="tip"><div class="tip-var" style="color:var(--blue)">r — Continuous Rate</div><div class="tip-def">The instantaneous rate at which money grows at any given moment.</div><div class="tip-unit">Unit: per year (yr⁻¹)</div></div></button>
+        <button class="var-pill vp-p" tabindex="0">t<div class="tip"><div class="tip-var" style="color:var(--purple)">t — Time</div><div class="tip-def">Number of years of continuous growth.</div><div class="tip-unit">Unit: years</div></div></button>
+      </div>
+      <div class="callout callout-b" style="margin-top:1rem">
+        🔑 When n → ∞, (1+r/n)ⁿ → eʳ. So A(t) → Peʳᵗ. This is the theoretical MAXIMUM for any compounding at rate r.
+      </div>
+    </div>
+    <div class="mini-card bounce-card">
+      <div class="mini-card-title" style="color:var(--blue)">📝 Worked Example (PDF p.17)</div>
+      <p style="font-size:0.82rem;color:var(--text-muted);font-weight:600;margin-bottom:0.8rem">₱10,000 at 12% continuously compounded. Find A(5).</p>
+      <div style="background:rgba(0,0,0,0.3);border-radius:12px;padding:1rem;font-family:'JetBrains Mono',monospace;font-size:0.85rem;line-height:2">
+        <div>A(t) = <span style="color:var(--coral)">P</span>·e<sup>rt</sup></div>
+        <div>A(t) = <span style="color:var(--coral)">10,000</span>·e<sup><span style="color:var(--blue)">0.12</span>t</sup></div>
+        <div>A(5) = 10,000·e<sup>0.12(5)</sup></div>
+        <div style="color:var(--yellow);font-weight:700">A(5) = <strong>₱18,221.19</strong></div>
+      </div>
+      <div class="callout callout-m mt1" style="font-size:0.8rem">
+        ✅ <strong>PDF Practice (p.18):</strong> Mona: USD 6,068.70 after 7 yrs at 3.5% continuous.<br>
+        P = 6068.70 / e^(0.035×7) = <strong>USD 4,800</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pane 3: Simulator -->
+  <div class="topic-pane" id="tab-ci-3">
+    <div class="sim-wrap bounce-card">
+      <div class="sim-canvas-area"><canvas id="ciCanvas"></canvas></div>
+      <div class="sim-controls">
+        <div class="sim-ctrl">
+          <label>Principal (P) <em id="ci-p-lbl">₱10,000</em></label>
+          <input type="range" id="ci-p" min="1000" max="100000" value="10000" step="1000">
+        </div>
+        <div class="sim-ctrl">
+          <label>Rate (r) <em id="ci-r-lbl">12%</em></label>
+          <input type="range" id="ci-r" min="1" max="30" value="12" step="0.5">
+        </div>
+        <div class="sim-ctrl">
+          <label>Compound (n) <em id="ci-n-lbl">12/yr</em></label>
+          <input type="range" id="ci-n" min="1" max="365" value="12">
+        </div>
+        <div class="sim-ctrl">
+          <label>Years (t) <em id="ci-t-lbl">10</em></label>
+          <input type="range" id="ci-t" min="1" max="40" value="10">
+        </div>
+      </div>
+      <div class="sim-results">
+        <div class="sim-stat"><small>Compound A(t)</small><span id="ci-out1">—</span></div>
+        <div class="sim-stat"><small>Continuous A(t)</small><span id="ci-out2">—</span></div>
+        <div class="sim-stat"><small>Interest Earned</small><span id="ci-out3">—</span></div>
+        <div class="sim-stat"><small>Effective Rate</small><span id="ci-out4">—</span></div>
+        <div class="sim-stat"><small>Doubling Time</small><span id="ci-out5">—</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pane 4: Reference -->
+  <div class="topic-pane" id="tab-ci-4">
+    <div class="two-col">
+      <div class="mini-card bounce-card">
+        <div class="mini-card-title" style="color:var(--yellow)">Compounding Cheat Sheet</div>
+        <table class="data-table">
+          <thead><tr><th>Frequency</th><th>n</th><th>Effect</th></tr></thead>
+          <tbody>
+            <tr><td>Annually</td><td>1</td><td>Once per year</td></tr>
+            <tr><td>Semi-annually</td><td>2</td><td>Every 6 months</td></tr>
+            <tr><td>Quarterly</td><td>4</td><td>Every 3 months</td></tr>
+            <tr><td>Monthly</td><td>12</td><td>Every month</td></tr>
+            <tr><td>Weekly</td><td>52</td><td>Every week</td></tr>
+            <tr><td>Daily</td><td>365</td><td>Every day</td></tr>
+            <tr><td>Continuously</td><td>∞</td><td>Use Peʳᵗ</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mini-card bounce-card">
+        <div class="mini-card-title" style="color:var(--yellow)">Key Formulas Summary</div>
+        <div style="display:flex;flex-direction:column;gap:0.8rem;font-family:'JetBrains Mono',monospace;font-size:0.8rem">
+          <div><div class="bold-label">Compound</div><div style="color:var(--yellow)">A = P(1 + r/n)^(nt)</div></div>
+          <div><div class="bold-label">Continuous</div><div style="color:var(--blue)">A = Pe^(rt)</div></div>
+          <div><div class="bold-label">Effective Annual Rate</div><div style="color:var(--mint)">EAR = (1 + r/n)^n − 1</div></div>
+          <div><div class="bold-label">Solve for t</div><div style="color:var(--coral)">t = ln(A/P) / (n·ln(1+r/n))</div></div>
+          <div><div class="bold-label">Solve for P</div><div style="color:var(--purple)">P = A / (1 + r/n)^(nt)</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ POPULATION GROWTH ═══════════════════ -->
+<div class="glow-hr"></div>
+<section class="topic-section" id="population" data-scroll>
+  <div class="section-eyebrow" style="color:var(--coral)">Topic 02 · Biology</div>
+  <h2 class="section-title" style="color:var(--coral)">🦠 The Growth Engine</h2>
+  <p class="section-blurb">Each individual produces offspring who produce offspring. The rate of growth is always proportional to the current count — that IS exponential by definition.</p>
+
+  <div class="topic-tab-row">
+    <button class="topic-tab active" style="--tab-c:var(--coral);--tab-bg:rgba(255,107,107,0.12)" onclick="showPane('pop','tab-pop-1',this)">n(t) = n₀·2^(t/a)</button>
+    <button class="topic-tab" style="--tab-c:var(--coral);--tab-bg:rgba(255,107,107,0.12)" onclick="showPane('pop','tab-pop-2',this)">n(t) = n₀·eʳᵗ</button>
+    <button class="topic-tab" style="--tab-c:var(--coral);--tab-bg:rgba(255,107,107,0.12)" onclick="showPane('pop','tab-pop-3',this)">🎛 Simulator</button>
+  </div>
+
+  <div class="topic-pane active" id="tab-pop-1">
+    <div class="formula-card bounce-card" style="--card-accent:#FF6B6B">
+      <div style="font-size:0.7rem;font-weight:800;letter-spacing:0.1em;color:var(--coral);text-transform:uppercase;font-family:'JetBrains Mono',monospace;margin-bottom:0.5rem">Doubling Time Model</div>
+      <div class="formula-big">
+        <span style="color:var(--mint)">n(t)</span> = <span style="color:var(--coral)">n₀</span> · <span style="color:var(--yellow)">2</span><sup style="font-size:0.65em"><span style="color:var(--purple)">t</span>/<span style="color:var(--blue)">a</span></sup>
+      </div>
+      <div class="var-row">
+        <button class="var-pill vp-m">n(t)<div class="tip"><div class="tip-var" style="color:var(--mint)">n(t)</div><div class="tip-def">Population size at time t.</div><div class="tip-unit">Unit: number of individuals / cells</div></div></button>
+        <button class="var-pill vp-c">n₀<div class="tip"><div class="tip-var" style="color:var(--coral)">n₀ — Initial Population</div><div class="tip-def">The starting population count at t = 0.</div><div class="tip-unit">Unit: individuals</div></div></button>
+        <button class="var-pill vp-y">2<div class="tip"><div class="tip-var" style="color:var(--yellow)">Base 2</div><div class="tip-def">Each doubling period multiplies the population by exactly 2.</div><div class="tip-unit">Dimensionless</div></div></button>
+        <button class="var-pill vp-b">a<div class="tip"><div class="tip-var" style="color:var(--blue)">a — Doubling Period</div><div class="tip-def">The time it takes for the population to exactly double in size.</div><div class="tip-unit">Same unit as t (hours, days, years)</div></div></button>
+      </div>
+      <div class="callout callout-c" style="margin-top:1rem">
+        🔑 t/a tells you HOW MANY doublings have occurred. After 3 doublings: 2³ = 8×. The exponent IS the number of complete doublings.
+      </div>
+    </div>
+    <div class="mini-card bounce-card">
+      <div class="mini-card-title" style="color:var(--coral)">📝 Worked Example (PDF p.20-21)</div>
+      <p style="font-size:0.82rem;color:var(--text-muted);font-weight:600;margin-bottom:0.8rem">500 bacteria, doubles every 5 hours. Find: (a) model, (b) n(15).</p>
+      <div style="background:rgba(0,0,0,0.3);border-radius:12px;padding:1rem;font-family:'JetBrains Mono',monospace;font-size:0.85rem;line-height:2">
+        <div style="color:var(--text-muted)">(a) Model:</div>
+        <div>n(t) = <span style="color:var(--coral)">500</span> · <span style="color:var(--yellow)">2</span><sup>t/<span style="color:var(--blue)">5</span></sup></div>
+        <div style="color:var(--text-muted);margin-top:0.5rem">(b) After 15 hrs:</div>
+        <div>n(15) = 500 · 2<sup>15/5</sup> = 500 · 2<sup>3</sup> = 500 · 8</div>
+        <div style="color:var(--yellow);font-weight:700">n(15) = <strong>4,000 bacteria</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-pane" id="tab-pop-2">
+    <div class="formula-card bounce-card" style="--card-accent:#FF6B6B">
+      <div style="font-size:0.7rem;font-weight:800;letter-spacing:0.1em;color:var(--coral);text-transform:uppercase;font-family:'JetBrains Mono',monospace;margin-bottom:0.5rem">Continuous Growth / Relative Growth Rate</div>
+      <div class="formula-big">
+        <span style="color:var(--mint)">n(t)</span> = <span style="color:var(--coral)">n₀</span> · <span style="color:var(--yellow)">e</span><sup style="font-size:0.65em"><span style="color:var(--blue)">r</span><span style="color:var(--purple)">t</span></sup>
+      </div>
+      <div class="var-row">
+        <button class="var-pill vp-b">r<div class="tip"><div class="tip-var" style="color:var(--blue)">r — Relative Growth Rate</div><div class="tip-def">Fraction of the total population added per unit time. Found via r = ln(n(t)/n₀)/t</div><div class="tip-unit">Unit: per hour / per year</div></div></button>
+        <button class="var-pill vp-y">e<div class="tip"><div class="tip-var" style="color:var(--yellow)">e — Euler's Number</div><div class="tip-def">Natural base ≈ 2.71828. Used when growth is continuous (every instant).</div><div class="tip-unit">Mathematical constant</div></div></button>
+      </div>
+      <div class="callout callout-c" style="margin-top:1rem">
+        🔗 Connection: r = ln(2)/a. If a = 5 hrs, then r = ln(2)/5 ≈ 0.1386/hr. Both models describe the same bacteria!
+      </div>
+    </div>
+    <div class="mini-card bounce-card">
+      <div class="mini-card-title" style="color:var(--coral)">📝 Worked Example (PDF p.25)</div>
+      <p style="font-size:0.82rem;color:var(--text-muted);font-weight:600;margin-bottom:0.8rem">Culture starts 8,600 bacteria. After 1 hour: 10,000. Find r and the model.</p>
+      <div style="background:rgba(0,0,0,0.3);border-radius:12px;padding:1rem;font-family:'JetBrains Mono',monospace;font-size:0.85rem;line-height:2">
+        <div>n(t) = n₀·e<sup>rt</sup></div>
+        <div>10,000 = 8,600·e<sup>r(1)</sup></div>
+        <div>100/86 = e<sup>r</sup></div>
+        <div>r = ln(100/86) <span style="color:var(--yellow)">≈ 0.1508</span></div>
+        <div style="color:var(--yellow);font-weight:700">n(t) = 8,600·e<sup>0.1508t</sup></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-pane" id="tab-pop-3">
+    <div class="sim-wrap bounce-card">
+      <div class="sim-canvas-area"><canvas id="popCanvas"></canvas></div>
+      <div class="sim-controls">
+        <div class="sim-ctrl">
+          <label>Initial n₀ <em id="pop-n0-lbl">500</em></label>
+          <input type="range" id="pop-n0" min="50" max="5000" value="500" step="50">
+        </div>
+        <div class="sim-ctrl">
+          <label>Doubling Time (a) hrs <em id="pop-a-lbl">5</em></label>
+          <input type="range" id="pop-a" min="1" max="24" value="5" step="0.5">
+        </div>
+        <div class="sim-ctrl">
+          <label>Time (t) hrs <em id="pop-t-lbl">20</em></label>
+          <input type="range" id="pop-t" min="1" max="72" value="20" step="1">
+        </div>
+      </div>
+      <div class="sim-results">
+        <div class="sim-stat"><small>n(t)</small><span id="pop-out1">—</span></div>
+        <div class="sim-stat"><small>Doublings</small><span id="pop-out2">—</span></div>
+        <div class="sim-stat"><small>Growth (r)</small><span id="pop-out3">—</span></div>
+        <div class="sim-stat"><small>×Multiplied</small><span id="pop-out4">—</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ DECAY ═══════════════════ -->
+<div class="glow-hr"></div>
+<section class="topic-section" id="decay" data-scroll>
+  <div class="section-eyebrow" style="color:var(--mint)">Topic 03 · Physics & Biology</div>
+  <h2 class="section-title" style="color:var(--mint)">☢️ The Decay Skeleton</h2>
+  <p class="section-blurb">Decay is growth with a negative exponent. The fraction that disappears each period is constant — atoms, populations, drug concentrations.</p>
+
+  <div class="topic-tab-row">
+    <button class="topic-tab active" style="--tab-c:var(--mint);--tab-bg:rgba(107,203,119,0.12)" onclick="showPane('dec','tab-dec-1',this)">n(t) = n₀(1−r)ᵗ</button>
+    <button class="topic-tab" style="--tab-c:var(--mint);--tab-bg:rgba(107,203,119,0.12)" onclick="showPane('dec','tab-dec-2',this)">m = m₀(½)^(t/h)</button>
+    <button class="topic-tab" style="--tab-c:var(--mint);--tab-bg:rgba(107,203,119,0.12)" onclick="showPane('dec','tab-dec-3',this)">🌡 Newton's Cooling</button>
+    <button class="topic-tab" style="--tab-c:var(--mint);--tab-bg:rgba(107,203,119,0.12)" onclick="showPane('dec','tab-dec-4',this)">🎛 Simulator</button>
+  </div>
+
+  <div class="topic-pane active" id="tab-dec-1">
+    <div class="formula-card bounce-card" style="--card-accent:#6BCB77">
+      <div style="font-size:0.7rem;font-weight:800;letter-spacing:0.1em;color:var(--mint);text-transform:uppercase;font-family:'JetBrains Mono',monospace;margin-bottom:0.5rem">Exponential Decay Formula</div>
+      <div class="formula-big">
+        <span style="color:var(--mint)">n(t)</span> = <span style="color:var(--coral)">n₀</span> · <span style="color:var(--white)">(1 − </span><span style="color:var(--yellow)">r</span><span style="color:var(--white)">)</span><sup style="color:var(--purple)">t</sup>
+      </div>
+      <div class="var-row">
+        <button class="var-pill vp-c">n₀<div class="tip"><div class="tip-var" style="color:var(--coral)">n₀ — Initial Amount</div><div class="tip-def">The quantity at t = 0, before any decay occurs.</div><div class="tip-unit">Units vary (individuals, grams, etc.)</div></div></button>
+        <button class="var-pill vp-y">r<div class="tip"><div class="tip-var" style="color:var(--yellow)">r — Decay Rate</div><div class="tip-def">Fraction lost each period (as decimal). e.g., 39.3% decay → r = 0.393</div><div class="tip-unit">Dimensionless (0 to 1)</div></div></button>
+        <button class="var-pill vp-m">(1−r)<div class="tip"><div class="tip-var" style="color:var(--mint)">Retention Factor</div><div class="tip-def">Fraction that REMAINS after each period. Must be between 0 and 1.</div><div class="tip-unit">Dimensionless</div></div></button>
+      </div>
+      <div class="callout callout-m" style="margin-top:1rem">
+        📝 <strong>PDF Example (p.28-29):</strong> Toyota Avanza ₱813,000, depreciates 15%/yr.<br>
+        n(t) = 813,000·(0.85)ᵗ<br>
+        n(5) = 813,000·(0.85)⁵ = <strong>₱360,732.42</strong>
+      </div>
+    </div>
+    <div class="mini-card bounce-card">
+      <div class="mini-card-title" style="color:var(--mint)">📝 PDF Practice (p.31) — Endangered Species</div>
+      <p style="font-size:0.82rem;color:var(--text-muted);font-weight:600;margin-bottom:0.8rem">Population = 400, decreasing at 39.3%/yr. When does only 1 remain?</p>
+      <div style="background:rgba(0,0,0,0.3);border-radius:12px;padding:1rem;font-family:'JetBrains Mono',monospace;font-size:0.82rem;line-height:2">
+        <div>n(t) = 400(0.607)ᵗ</div>
+        <div>1 = 400·(0.607)ᵗ</div>
+        <div>1/400 = (0.607)ᵗ</div>
+        <div>t = log₀.₆₀₇(1/400)</div>
+        <div style="color:var(--yellow);font-weight:700">t ≈ <strong>12 years</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-pane" id="tab-dec-2">
+    <div class="formula-card bounce-card" style="--card-accent:#6BCB77">
+      <div style="font-size:0.7rem;font-weight:800;letter-spacing:0.1em;color:var(--mint);text-transform:uppercase;font-family:'JetBrains Mono',monospace;margin-bottom:0.5rem">Radioactive Half-Life Model</div>
+      <div class="formula-big">
+        <span style="color:var(--mint)">m</span> = <span style="color:var(--coral)">m₀</span> · <span style="color:var(--white)">(</span><span style="color:var(--yellow)">½</span><span style="color:var(--white)">)</span><sup style="font-size:0.65em"><span style="color:var(--purple)">t</span>/<span style="color:var(--blue)">h</span></sup>
+      </div>
+      <div class="var-row">
+        <button class="var-pill vp-c">m₀<div class="tip"><div class="tip-var" style="color:var(--coral)">m₀ — Initial Mass</div><div class="tip-def">Mass of the radioactive isotope at t = 0.</div><div class="tip-unit">Unit: grams, milligrams</div></div></button>
+        <button class="var-pill vp-b">h<div class="tip"><div class="tip-var" style="color:var(--blue)">h — Half-Life</div><div class="tip-def">Time for exactly HALF the isotope to decay. Each half-life: mass × ½</div><div class="tip-unit">Same unit as t</div></div></button>
+        <button class="var-pill vp-p">t/h<div class="tip"><div class="tip-var" style="color:var(--purple)">t/h — Number of Half-Lives</div><div class="tip-def">How many complete half-life periods have elapsed. Each one halves the mass.</div><div class="tip-unit">Dimensionless ratio</div></div></button>
+      </div>
+      <div class="callout callout-m" style="margin-top:1rem">
+        🔗 Connection to exponential: r = ln(2)/h. So (½)^(t/h) = e^(−rt). Same math, different notation!
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="mini-card bounce-card">
+        <div class="mini-card-title" style="color:var(--mint)">📝 PDF Example (p.36)</div>
+        <p style="font-size:0.82rem;color:var(--text-muted);font-weight:600;margin-bottom:0.6rem">Radium-226, half-life 1600 yrs. 5g → 2g, how long?</p>
+        <div style="background:rgba(0,0,0,0.3);border-radius:10px;padding:0.8rem;font-family:'JetBrains Mono',monospace;font-size:0.8rem;line-height:1.9">
+          <div>2 = 5·(½)^(t/1600)</div>
+          <div>2/5 = (½)^(t/1600)</div>
+          <div>t/1600 = log_(½)(0.4)</div>
+          <div style="color:var(--yellow)">t ≈ <strong>2115 years</strong></div>
+        </div>
+      </div>
+      <div class="mini-card bounce-card">
+        <div class="mini-card-title" style="color:var(--mint)">📝 PDF Practice (p.37)</div>
+        <p style="font-size:0.82rem;color:var(--text-muted);font-weight:600;margin-bottom:0.6rem">As-74, half-life 18 days. 160 mg sample after 216 hours?</p>
+        <div style="background:rgba(0,0,0,0.3);border-radius:10px;padding:0.8rem;font-family:'JetBrains Mono',monospace;font-size:0.8rem;line-height:1.9">
+          <div style="color:var(--text-muted)">216 hrs = 9 days</div>
+          <div>m = 160·(½)^(9/18)</div>
+          <div>m = 160·(½)^0.5</div>
+          <div style="color:var(--yellow)">m ≈ <strong>113 mg</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-pane" id="tab-dec-3">
+    <div class="formula-card bounce-card" style="--card-accent:#4D96FF">
+      <div style="font-size:0.7rem;font-weight:800;letter-spacing:0.1em;color:var(--blue);text-transform:uppercase;font-family:'JetBrains Mono',monospace;margin-bottom:0.5rem">Newton's Law of Cooling</div>
+      <div class="formula-big">
+        <span style="color:var(--mint)">T(t)</span> = <span style="color:var(--blue)">Tₐ</span> + <span style="color:var(--white)">(</span><span style="color:var(--coral)">T₀</span> − <span style="color:var(--blue)">Tₐ</span><span style="color:var(--white)">)</span> · <span style="color:var(--yellow)">e</span><sup style="font-size:0.65em">−<span style="color:var(--purple)">k</span><span style="color:var(--orange)">t</span></sup>
+      </div>
+      <div class="var-row">
+        <button class="var-pill vp-b">Tₐ<div class="tip"><div class="tip-var" style="color:var(--blue)">Tₐ — Ambient Temp</div><div class="tip-def">The constant temperature of the surrounding environment (room, water, etc.)</div><div class="tip-unit">Unit: °C or °F</div></div></button>
+        <button class="var-pill vp-c">T₀<div class="tip"><div class="tip-var" style="color:var(--coral)">T₀ — Initial Temp</div><div class="tip-def">The object's temperature at the moment cooling/heating begins (t=0).</div><div class="tip-unit">Unit: °C or °F</div></div></button>
+        <button class="var-pill vp-p">k<div class="tip"><div class="tip-var" style="color:var(--purple)">k — Cooling Constant</div><div class="tip-def">Positive constant describing how fast heat transfers. Depends on material, surface area.</div><div class="tip-unit">Unit: per minute (min⁻¹)</div></div></button>
+      </div>
+      <div class="callout callout-b" style="margin-top:1rem">
+        🍵 <strong>System Logic:</strong> The GAP (T−Tₐ) decays exponentially. Hot coffee cools toward room temp: the difference shrinks forever but never truly hits zero mathematically.
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-pane" id="tab-dec-4">
+    <div class="sim-wrap bounce-card">
+      <div class="sim-canvas-area"><canvas id="decCanvas"></canvas></div>
+      <div class="sim-controls">
+        <div class="sim-ctrl">
+          <label>Initial Mass m₀ (g) <em id="dec-m0-lbl">100</em></label>
+          <input type="range" id="dec-m0" min="10" max="500" value="100" step="10">
+        </div>
+        <div class="sim-ctrl">
+          <label>Half-Life (h) days <em id="dec-h-lbl">18</em></label>
+          <input type="range" id="dec-h" min="1" max="100" value="18" step="1">
+        </div>
+        <div class="sim-ctrl">
+          <label>Time (t) days <em id="dec-t-lbl">54</em></label>
+          <input type="range" id="dec-t" min="1" max="400" value="54" step="1">
+        </div>
+      </div>
+      <div class="sim-results">
+        <div class="sim-stat"><small>Mass m(t)</small><span id="dec-out1">—</span></div>
+        <div class="sim-stat"><small>Half-Lives Elapsed</small><span id="dec-out2">—</span></div>
+        <div class="sim-stat"><small>% Remaining</small><span id="dec-out3">—</span></div>
+        <div class="sim-stat"><small>Mass Lost</small><span id="dec-out4">—</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ LOG SCALES ═══════════════════ -->
+<div class="glow-hr"></div>
+<section class="topic-section" id="logscales" data-scroll>
+  <div class="section-eyebrow" style="color:var(--blue)">Topic 04 · Logarithmic Scales</div>
+  <h2 class="section-title" style="color:var(--blue)">📊 Compressing the Universe</h2>
+  <p class="section-blurb">When values span billions of orders of magnitude, a linear scale breaks. Logarithms squish them into human-readable integers.</p>
+
+  <div class="topic-tab-row">
+    <button class="topic-tab active" style="--tab-c:var(--mint);--tab-bg:rgba(107,203,119,0.12)" onclick="showPane('log','tab-log-1',this)">🧪 pH Scale</button>
+    <button class="topic-tab" style="--tab-c:var(--coral);--tab-bg:rgba(255,107,107,0.12)" onclick="showPane('log','tab-log-2',this)">🌋 Richter Scale</button>
+    <button class="topic-tab" style="--tab-c:var(--yellow);--tab-bg:rgba(255,217,61,0.12)" onclick="showPane('log','tab-log-3',this)">🔊 Decibels</button>
+    <button class="topic-tab" style="--tab-c:var(--blue);--tab-bg:rgba(77,150,255,0.12)" onclick="showPane('log','tab-log-4',this)">📋 Comparison</button>
+  </div>
+
+  <div class="topic-pane active" id="tab-log-1">
+    <div class="formula-card bounce-card" style="--card-accent:#6BCB77">
+      <div style="font-size:0.7rem;font-weight:800;letter-spacing:0.1em;color:var(--mint);text-transform:uppercase;font-family:'JetBrains Mono',monospace;margin-bottom:0.5rem">Hydrogen Ion Density Scale</div>
+      <div class="formula-big">
+        <span style="color:var(--mint)">pH</span> = −log<span style="color:var(--white)">[</span><span style="color:var(--yellow)">H⁺</span><span style="color:var(--white)">]</span>
+      </div>
+      <div class="var-row">
+        <button class="var-pill vp-y">[H⁺]<div class="tip"><div class="tip-var" style="color:var(--yellow)">[H⁺] — Concentration</div><div class="tip-def">Molar concentration of hydrogen ions. Ranges from 10⁻¹⁴ to 10⁰ mol/L.</div><div class="tip-unit">Unit: mol/L</div></div></button>
+        <button class="var-pill vp-m">pH<div class="tip"><div class="tip-var" style="color:var(--mint)">pH — Acidity</div><div class="tip-def">pH 7 = neutral. Below 7 = acidic. Above 7 = basic/alkaline.</div><div class="tip-unit">Dimensionless (0–14)</div></div></button>
+        <button class="var-pill vp-c">−log<div class="tip"><div class="tip-var" style="color:var(--coral)">Negative Logarithm</div><div class="tip-def">Since [H⁺] is tiny (like 10⁻⁷), log is negative. The minus sign makes pH positive.</div><div class="tip-unit">Base 10 log</div></div></button>
+      </div>
+      <div class="callout callout-m" style="margin-top:1rem">
+        ⚡ Each pH unit = 10× change in [H⁺]. pH 5 is 100× more acidic than pH 7!
+      </div>
+    </div>
+    <div class="mini-card bounce-card">
+      <div class="mini-card-title" style="color:var(--mint)">Quick Calculations</div>
+      <table class="data-table">
+        <thead><tr><th>Solution</th><th>[H⁺]</th><th>pH</th><th>Type</th></tr></thead>
+        <tbody>
+          <tr><td>Battery acid</td><td>10⁻¹</td><td>1</td><td>Very acidic</td></tr>
+          <tr><td>Lemon juice</td><td>6.3×10⁻³</td><td>2.20</td><td>Acidic</td></tr>
+          <tr><td>Black coffee</td><td>10⁻⁵</td><td>5</td><td>Acidic</td></tr>
+          <tr><td>Pure water</td><td>10⁻⁷</td><td>7</td><td>Neutral</td></tr>
+          <tr><td>Blood</td><td>3.98×10⁻⁸</td><td>7.4</td><td>Slightly basic</td></tr>
+          <tr><td>Bleach</td><td>10⁻¹³</td><td>13</td><td>Very basic</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="topic-pane" id="tab-log-2">
+    <div class="formula-card bounce-card" style="--card-accent:#FF6B6B">
+      <div style="font-size:0.7rem;font-weight:800;letter-spacing:0.1em;color:var(--coral);text-transform:uppercase;font-family:'JetBrains Mono',monospace;margin-bottom:0.5rem">Seismic Intensity Scale</div>
+      <div class="formula-big">
+        <span style="color:var(--coral)">R</span> = log<span style="color:var(--white)">(</span><span style="color:var(--yellow)">I</span> / <span style="color:var(--blue)">I₀</span><span style="color:var(--white)">)</span>
+      </div>
+      <div class="var-row">
+        <button class="var-pill vp-y">I<div class="tip"><div class="tip-var" style="color:var(--yellow)">I — Earthquake Intensity</div><div class="tip-def">Measured amplitude of seismic waves for the earthquake being rated.</div><div class="tip-unit">Arbitrary amplitude units</div></div></button>
+        <button class="var-pill vp-b">I₀<div class="tip"><div class="tip-var" style="color:var(--blue)">I₀ — Reference Intensity</div><div class="tip-def">The minimum detectable seismic intensity, set by international convention.</div><div class="tip-unit">I₀ = 10⁻⁴ mm amplitude</div></div></button>
+        <button class="var-pill vp-c">R<div class="tip"><div class="tip-var" style="color:var(--coral)">R — Richter Magnitude</div><div class="tip-def">Logarithmic scale measuring earthquake intensity. Each unit = 10× more amplitude.</div><div class="tip-unit">Dimensionless</div></div></button>
+      </div>
+      <div class="callout callout-c" style="margin-top:1rem">
+        🌋 Magnitude 7 = 100× more intense than magnitude 5 (two units = 10² = 100×)!
+      </div>
+    </div>
+    <div class="mini-card bounce-card">
+      <div class="mini-card-title" style="color:var(--coral)">Philippine Earthquakes Reference</div>
+      <table class="data-table">
+        <thead><tr><th>Event</th><th>Magnitude</th><th>vs Mag 4</th></tr></thead>
+        <tbody>
+          <tr><td>Felt (minor)</td><td>4.0</td><td>1×</td></tr>
+          <tr><td>2013 Bohol</td><td>7.2</td><td>10³·² ≈ 1,585×</td></tr>
+          <tr><td>1990 Luzon</td><td>7.7</td><td>10³·⁷ ≈ 5,012×</td></tr>
+          <tr><td>1960 Valdivia</td><td>9.5</td><td>10⁵·⁵ ≈ 316,228×</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="topic-pane" id="tab-log-3">
+    <div class="formula-card bounce-card" style="--card-accent:#FFD93D">
+      <div style="font-size:0.7rem;font-weight:800;letter-spacing:0.1em;color:var(--yellow);text-transform:uppercase;font-family:'JetBrains Mono',monospace;margin-bottom:0.5rem">Sound Pressure Level</div>
+      <div class="formula-big">
+        <span style="color:var(--yellow)">dB</span> = <span style="color:var(--white)">10 · </span>log<span style="color:var(--white)">(</span><span style="color:var(--coral)">I</span> / <span style="color:var(--blue)">I₀</span><span style="color:var(--white)">)</span>
+      </div>
+      <div class="var-row">
+        <button class="var-pill vp-c">I<div class="tip"><div class="tip-var" style="color:var(--coral)">I — Sound Intensity</div><div class="tip-def">Power of the sound wave per unit area at the measurement point.</div><div class="tip-unit">Unit: W/m²</div></div></button>
+        <button class="var-pill vp-b">I₀<div class="tip"><div class="tip-var" style="color:var(--blue)">I₀ — Threshold</div><div class="tip-def">The quietest sound a human can hear. Used as baseline for all dB measurements.</div><div class="tip-unit">I₀ = 10⁻¹² W/m²</div></div></button>
+      </div>
+      <div class="callout callout-y" style="margin-top:1rem">
+        🔊 +10 dB = 10× power. +20 dB = 100× power. Doubling intensity adds only ~3 dB!
+      </div>
+    </div>
+    <div class="mini-card bounce-card">
+      <div class="mini-card-title" style="color:var(--yellow)">Sound Level Reference</div>
+      <table class="data-table">
+        <thead><tr><th>Sound</th><th>dB</th><th>I (W/m²)</th></tr></thead>
+        <tbody>
+          <tr><td>Whisper</td><td>30</td><td>10⁻⁹</td></tr>
+          <tr><td>Conversation</td><td>60</td><td>10⁻⁶</td></tr>
+          <tr><td>Traffic</td><td>85</td><td>≈3×10⁻⁴</td></tr>
+          <tr><td>Concert</td><td>110</td><td>10⁻¹</td></tr>
+          <tr><td>Jet engine</td><td>140</td><td>10²</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="topic-pane" id="tab-log-4">
+    <div class="mini-card bounce-card">
+      <div class="mini-card-title" style="color:var(--blue)">All Log Scales Compared</div>
+      <table class="data-table">
+        <thead><tr><th>Scale</th><th>Formula</th><th>1 Unit Means</th></tr></thead>
+        <tbody>
+          <tr><td>pH</td><td>−log[H⁺]</td><td>10× change in [H⁺]</td></tr>
+          <tr><td>Richter</td><td>log(I/I₀)</td><td>10× amplitude; ~32× energy</td></tr>
+          <tr><td>Decibels</td><td>10·log(I/I₀)</td><td>10× intensity per 10 dB</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout-b mt1">
+      🧠 <strong>The Pattern:</strong> All three use log base 10. All three turn enormous number ranges (10¹⁴ for pH!) into small readable integers. That's the entire point of logarithms.
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ PRACTICE ═══════════════════ -->
+<div class="glow-hr"></div>
+</div><!-- end main-wrap -->
+
+<div id="practice" data-scroll style="position:relative;z-index:2;padding:3rem 0;">
+<div class="main-wrap">
+  <div class="section-eyebrow" style="color:var(--pink)">Assessment Engine</div>
+  <h2 class="section-title" style="color:var(--pink)">🎯 Practice Arena</h2>
+  <p class="section-blurb">Click any question → reveal full solution. Calculation-focused, PDF-based, ADHD-chunked.</p>
+
+  <div class="ptab-row">
+    <button class="ptab active" style="--tab-color:var(--yellow)" onclick="switchPTab('pq-ci',this)">💰 Compound (20Q)</button>
+    <button class="ptab" style="--tab-color:var(--coral)" onclick="switchPTab('pq-pop',this)">🦠 Population (20Q)</button>
+    <button class="ptab" style="--tab-color:var(--mint)" onclick="switchPTab('pq-dec',this)">☢️ Decay (20Q)</button>
+    <button class="ptab" style="--tab-color:var(--blue)" onclick="switchPTab('pq-log',this)">📊 Log Scales (20Q)</button>
+    <button class="ptab" style="--tab-color:var(--purple)" onclick="switchPTab('pq-newt',this)">🌡 Newton's (20Q)</button>
+    <button class="ptab" style="--tab-color:var(--pink)" onclick="switchPTab('pq-final',this)">🔥 Final Boss (30Q)</button>
+  </div>
+
+  <div class="ptab-panel show" id="pq-ci"><div id="render-pq-ci"></div></div>
+  <div class="ptab-panel" id="pq-pop"><div id="render-pq-pop"></div></div>
+  <div class="ptab-panel" id="pq-dec"><div id="render-pq-dec"></div></div>
+  <div class="ptab-panel" id="pq-log"><div id="render-pq-log"></div></div>
+  <div class="ptab-panel" id="pq-newt"><div id="render-pq-newt"></div></div>
+  <div class="ptab-panel" id="pq-final"><div id="render-pq-final"></div></div>
+</div>
+</div>
+
+<div class="main-wrap" style="position:relative;z-index:2">
+<footer>
+  <span>🚀 Math 3 · Q4 · Week 1</span> · Applications of Exponential &amp; Logarithmic Functions<br>
+  <span style="font-size:0.75rem;color:rgba(255,255,255,0.3)">Built for ADHD brains · Piece by piece · One concept at a time</span>
+</footer>
+</div>
+
+<!-- Back to top -->
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+/* ══════════════════ THREE.JS SPACE BACKGROUND ══════════════════ */
+(function(){
+  const canvas = document.getElementById('space-canvas');
+  const renderer = new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  renderer.setSize(window.innerWidth,window.innerHeight);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(75,window.innerWidth/window.innerHeight,0.1,1000);
+  camera.position.z = 5;
+
+  // Stars
+  const starGeo = new THREE.BufferGeometry();
+  const starCount = 2000;
+  const positions = new Float32Array(starCount*3);
+  for(let i=0;i<starCount*3;i++) positions[i]=(Math.random()-0.5)*100;
+  starGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));
+  const starMat = new THREE.PointsMaterial({color:0xffffff,size:0.12,transparent:true,opacity:0.8});
+  scene.add(new THREE.Points(starGeo,starMat));
+
+  // Floating spheres (planets)
+  const colors=[0xFFD93D,0xFF6B6B,0x6BCB77,0x4D96FF,0xC77DFF,0xFF9F43];
+  const spheres=[];
+  colors.forEach((c,i)=>{
+    const geo=new THREE.SphereGeometry(0.12+Math.random()*0.18,16,16);
+    const mat=new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:0.7});
+    const mesh=new THREE.Mesh(geo,mat);
+    mesh.position.set((Math.random()-0.5)*14,(Math.random()-0.5)*8,(Math.random()-0.5)*5-3);
+    mesh.userData={ox:mesh.position.x,oy:mesh.position.y,speed:0.3+Math.random()*0.4,phase:Math.random()*Math.PI*2};
+    scene.add(mesh);spheres.push(mesh);
+  });
+
+  let mouse={x:0,y:0};
+  window.addEventListener('mousemove',e=>{mouse.x=(e.clientX/window.innerWidth-0.5)*0.5;mouse.y=(e.clientY/window.innerHeight-0.5)*0.5;});
+  window.addEventListener('resize',()=>{
+    camera.aspect=window.innerWidth/window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth,window.innerHeight);
+  });
+
+  let t=0;
+  function animate(){
+    requestAnimationFrame(animate);
+    t+=0.005;
+    camera.position.x+=(mouse.x*1.5-camera.position.x)*0.05;
+    camera.position.y+=(-mouse.y*1.5-camera.position.y)*0.05;
+    camera.lookAt(scene.position);
+    spheres.forEach(s=>{
+      s.position.y=s.userData.oy+Math.sin(t*s.userData.speed+s.userData.phase)*0.3;
+      s.rotation.y+=0.005;
+    });
+    starMat.opacity=0.6+Math.sin(t*0.5)*0.2;
+    renderer.render(scene,camera);
+  }
+  animate();
+})();
+
+/* ══════════════════ CURSOR ══════════════════ */
+const cur=document.getElementById('cursor');
+const ring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+function animCursor(){
+  cur.style.transform=`translate(${mx-9}px,${my-9}px)`;
+  rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;
+  ring.style.transform=`translate(${rx-18}px,${ry-18}px)`;
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+document.addEventListener('mousedown',()=>{cur.style.transform+=` scale(0.7)`;});
+document.addEventListener('mouseup',()=>{});
+
+/* ══════════════════ PARALLAX STARS ══════════════════ */
+const starLayer=document.getElementById('star-layer');
+for(let i=0;i<80;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  const sz=Math.random()*3+1;
+  s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${2+Math.random()*4}s;--op:${0.4+Math.random()*0.6};animation-delay:${Math.random()*4}s`;
+  starLayer.appendChild(s);
+}
+
+/* ══════════════════ SCROLL EFFECTS ══════════════════ */
+const progBar=document.getElementById('progress-bar');
+const btt=document.getElementById('btt');
+window.addEventListener('scroll',()=>{
+  const pct=(window.scrollY/(document.body.scrollHeight-window.innerHeight))*100;
+  progBar.style.width=pct+'%';
+  btt.classList.toggle('show',window.scrollY>400);
+  document.querySelectorAll('.topic-section').forEach(s=>{
+    const r=s.getBoundingClientRect();
+    if(r.top<window.innerHeight*0.85) s.classList.add('visible');
+  });
+});
+
+/* ══════════════════ NAV SMOOTH SCROLL ══════════════════ */
+function scrollTo(id){document.querySelector(id)?.scrollIntoView({behavior:'smooth'});}
+
+/* ══════════════════ TICKER ══════════════════ */
+const tickerItems=[
+  ['f(x)','= P(1+r)^x'],['A(t)','= P(1+r/n)^(nt)'],['A(t)','= Pe^(rt)'],
+  ['n(t)','= n₀·2^(t/a)'],['n(t)','= n₀·e^(rt)'],['n(t)','= n₀(1-r)^t'],
+  ['m','= m₀(½)^(t/h)'],['T(t)','= Tₐ+(T₀-Tₐ)e^(-kt)'],['pH','= -log[H⁺]'],
+  ['R','= log(I/I₀)'],['dB','= 10·log(I/I₀)'],['r','= ln(n(t)/n₀)/t']
+];
+const track=document.getElementById('ticker');
+const fill=[...tickerItems,...tickerItems].map(([k,v])=>`<span class="ticker-item"><span>${k}</span> ${v} &nbsp;&nbsp;·&nbsp;&nbsp;</span>`).join('');
+track.innerHTML=fill;
+
+/* ══════════════════ TOPIC PANE SWITCHER ══════════════════ */
+function showPane(group,paneId,btn){
+  const allPanes=btn.closest('.topic-section').querySelectorAll('.topic-pane');
+  const allTabs=btn.closest('.topic-section').querySelectorAll('.topic-tab');
+  allPanes.forEach(p=>p.classList.remove('active'));
+  allTabs.forEach(t=>t.classList.remove('active'));
+  document.getElementById(paneId).classList.add('active');
+  btn.classList.add('active');
+}
+
+/* ══════════════════ PRACTICE TAB SWITCHER ══════════════════ */
+function switchPTab(panelId,btn){
+  document.querySelectorAll('.ptab-panel').forEach(p=>p.classList.remove('show'));
+  document.querySelectorAll('.ptab').forEach(b=>b.classList.remove('active'));
+  document.getElementById(panelId).classList.add('show');
+  btn.classList.add('active');
+}
+
+/* ══════════════════ CANVAS CHARTS ══════════════════ */
+function makeChart(canvasId,drawFn){
+  const canvas=document.getElementById(canvasId);
+  if(!canvas)return null;
+  const ctx=canvas.getContext('2d');
+  function resize(){
+    canvas.width=canvas.parentElement.offsetWidth;
+    canvas.height=canvas.parentElement.offsetHeight;
+    drawFn(ctx,canvas.width,canvas.height);
+  }
+  resize();
+  window.addEventListener('resize',resize);
+  return {ctx,canvas,redraw:()=>drawFn(ctx,canvas.width,canvas.height)};
+}
+
+function drawGrid(ctx,w,h,pad){
+  ctx.strokeStyle='rgba(255,255,255,0.05)';ctx.lineWidth=1;
+  for(let i=0;i<=5;i++){
+    const y=pad.t+(h-pad.t-pad.b)/5*i;
+    ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();
+  }
+}
+
+// Compound interest chart
+let ciParams={P:10000,r:12,n:12,t:10};
+function drawCI(ctx,w,h){
+  ctx.clearRect(0,0,w,h);
+  const P=ciParams.P,r=ciParams.r/100,n=ciParams.n,t=ciParams.t;
+  const pad={t:24,r:20,b:32,l:64};
+  const cW=w-pad.l-pad.r,cH=h-pad.t-pad.b;
+
+  // Update outputs
+  const compound=P*Math.pow(1+r/n,n*t);
+  const continuous=P*Math.exp(r*t);
+  const fmt=v=>'₱'+v.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  document.getElementById('ci-out1').textContent=fmt(compound);
+  document.getElementById('ci-out2').textContent=fmt(continuous);
+  document.getElementById('ci-out3').textContent=fmt(compound-P);
+  document.getElementById('ci-out4').textContent=((Math.pow(1+r/n,n)-1)*100).toFixed(3)+'%';
+  document.getElementById('ci-out5').textContent=(Math.log(2)/(n*Math.log(1+r/n))).toFixed(2)+' yrs';
+
+  const maxV=continuous*1.08;
+  drawGrid(ctx,w,h,pad);
+
+  // Principal line
+  const pY=pad.t+cH-(P/maxV)*cH;
+  ctx.strokeStyle='rgba(255,107,107,0.25)';ctx.lineWidth=1;ctx.setLineDash([3,6]);
+  ctx.beginPath();ctx.moveTo(pad.l,pY);ctx.lineTo(w-pad.r,pY);ctx.stroke();ctx.setLineDash([]);
+
+  // Continuous curve
+  ctx.beginPath();ctx.strokeStyle='rgba(77,150,255,0.55)';ctx.lineWidth=1.5;ctx.setLineDash([4,4]);
+  for(let xi=0;xi<=cW;xi++){
+    const ti=(xi/cW)*t;
+    const val=P*Math.exp(r*ti);
+    const py=pad.t+cH-(val/maxV)*cH;
+    xi===0?ctx.moveTo(pad.l+xi,py):ctx.lineTo(pad.l+xi,py);
+  }
+  ctx.stroke();ctx.setLineDash([]);
+
+  // Compound curve + fill
+  ctx.beginPath();
+  for(let xi=0;xi<=cW;xi++){
+    const ti=(xi/cW)*t;
+    const val=P*Math.pow(1+r/n,n*ti);
+    const py=pad.t+cH-(val/maxV)*cH;
+    xi===0?ctx.moveTo(pad.l+xi,py):ctx.lineTo(pad.l+xi,py);
+  }
+  ctx.strokeStyle='#FFD93D';ctx.lineWidth=2.5;ctx.stroke();
+  ctx.lineTo(w-pad.r,pad.t+cH);ctx.lineTo(pad.l,pad.t+cH);ctx.closePath();
+  ctx.fillStyle='rgba(255,217,61,0.07)';ctx.fill();
+
+  // Y labels
+  ctx.fillStyle='rgba(255,255,255,0.35)';ctx.font='10px JetBrains Mono';
+  for(let i=0;i<=4;i++){
+    const v=(maxV/4)*i;
+    const y=pad.t+cH-(cH/4)*i;
+    const lbl=v>=1000000?(v/1e6).toFixed(1)+'M':v>=1000?(v/1000).toFixed(0)+'K':v.toFixed(0);
+    ctx.fillText('₱'+lbl,4,y+4);
+  }
+  // X labels
+  for(let i=0;i<=4;i++){
+    const x=pad.l+(cW/4)*i;
+    ctx.fillText(Math.round((t/4)*i)+'y',x-8,h-4);
+  }
+  // Legend
+  ctx.fillStyle='#FFD93D';ctx.fillRect(pad.l+8,pad.t+6,20,3);
+  ctx.fillStyle='rgba(255,255,255,0.6)';ctx.font='9px Nunito';ctx.fillText('Compound',pad.l+32,pad.t+10);
+  ctx.strokeStyle='rgba(77,150,255,0.55)';ctx.lineWidth=1.5;ctx.setLineDash([4,4]);
+  ctx.beginPath();ctx.moveTo(pad.l+110,pad.t+8);ctx.lineTo(pad.l+130,pad.t+8);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='rgba(255,255,255,0.6)';ctx.fillText('Continuous',pad.l+134,pad.t+10);
+}
+
+const ciChart=makeChart('ciCanvas',drawCI);
+['ci-p','ci-r','ci-n','ci-t'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(!el)return;
+  el.addEventListener('input',()=>{
+    ciParams.P=+document.getElementById('ci-p').value;
+    ciParams.r=+document.getElementById('ci-r').value;
+    ciParams.n=+document.getElementById('ci-n').value;
+    ciParams.t=+document.getElementById('ci-t').value;
+    document.getElementById('ci-p-lbl').textContent='₱'+ciParams.P.toLocaleString();
+    document.getElementById('ci-r-lbl').textContent=ciParams.r+'%';
+    document.getElementById('ci-n-lbl').textContent=ciParams.n+'/yr';
+    document.getElementById('ci-t-lbl').textContent=ciParams.t;
+    ciChart&&ciChart.redraw();
+  });
+});
+
+// Population chart
+let popParams={n0:500,a:5,t:20};
+function drawPop(ctx,w,h){
+  ctx.clearRect(0,0,w,h);
+  const n0=popParams.n0,a=popParams.a,t=popParams.t;
+  const pad={t:24,r:20,b:32,l:70};
+  const cW=w-pad.l-pad.r,cH=h-pad.t-pad.b;
+  const nt=n0*Math.pow(2,t/a);
+  document.getElementById('pop-out1').textContent=Math.round(nt).toLocaleString();
+  document.getElementById('pop-out2').textContent=(t/a).toFixed(2);
+  document.getElementById('pop-out3').textContent=(Math.log(2)/a).toFixed(4)+'/hr';
+  document.getElementById('pop-out4').textContent=(nt/n0).toFixed(1)+'×';
+  const maxV=nt*1.08;
+  drawGrid(ctx,w,h,pad);
+  // Fill
+  ctx.beginPath();
+  for(let xi=0;xi<=cW;xi++){
+    const ti=(xi/cW)*t;
+    const val=n0*Math.pow(2,ti/a);
+    const py=pad.t+cH-(val/maxV)*cH;
+    xi===0?ctx.moveTo(pad.l+xi,py):ctx.lineTo(pad.l+xi,py);
+  }
+  ctx.lineTo(pad.l+cW,pad.t+cH);ctx.lineTo(pad.l,pad.t+cH);ctx.closePath();
+  ctx.fillStyle='rgba(255,107,107,0.07)';ctx.fill();
+  // Curve
+  ctx.beginPath();
+  for(let xi=0;xi<=cW;xi++){
+    const ti=(xi/cW)*t;
+    const val=n0*Math.pow(2,ti/a);
+    const py=pad.t+cH-(val/maxV)*cH;
+    xi===0?ctx.moveTo(pad.l+xi,py):ctx.lineTo(pad.l+xi,py);
+  }
+  ctx.strokeStyle='#FF6B6B';ctx.lineWidth=2.5;ctx.stroke();
+  // Doubling marks
+  for(let d=1;d*a<=t;d++){
+    const xi=(d*a/t)*cW;
+    const val=n0*Math.pow(2,d);
+    const py=pad.t+cH-(val/maxV)*cH;
+    ctx.strokeStyle='rgba(255,217,61,0.3)';ctx.lineWidth=1;ctx.setLineDash([2,5]);
+    ctx.beginPath();ctx.moveTo(pad.l+xi,pad.t+cH);ctx.lineTo(pad.l+xi,py);ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.beginPath();ctx.arc(pad.l+xi,py,4,0,Math.PI*2);
+    ctx.fillStyle='rgba(255,217,61,0.8)';ctx.fill();
+    ctx.fillStyle='rgba(255,217,61,0.9)';ctx.font='8px Nunito';
+    ctx.fillText('×'+Math.pow(2,d),pad.l+xi+4,py-4);
+  }
+  // Labels
+  ctx.fillStyle='rgba(255,255,255,0.35)';ctx.font='10px JetBrains Mono';
+  for(let i=0;i<=4;i++){
+    const v=(maxV/4)*i;
+    const y=pad.t+cH-(cH/4)*i;
+    const lbl=v>=1000000?(v/1e6).toFixed(1)+'M':v>=1000?(v/1000).toFixed(0)+'K':Math.round(v).toString();
+    ctx.fillText(lbl,4,y+4);
+    ctx.fillText(Math.round((t/4)*i)+'h',pad.l+(cW/4)*i-8,h-4);
+  }
+}
+const popChart=makeChart('popCanvas',drawPop);
+['pop-n0','pop-a','pop-t'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(!el)return;
+  el.addEventListener('input',()=>{
+    popParams.n0=+document.getElementById('pop-n0').value;
+    popParams.a=+document.getElementById('pop-a').value;
+    popParams.t=+document.getElementById('pop-t').value;
+    document.getElementById('pop-n0-lbl').textContent=popParams.n0;
+    document.getElementById('pop-a-lbl').textContent=popParams.a;
+    document.getElementById('pop-t-lbl').textContent=popParams.t;
+    popChart&&popChart.redraw();
+  });
+});
+
+// Decay chart
+let decParams={m0:100,h:18,t:54};
+function drawDec(ctx,w,h){
+  ctx.clearRect(0,0,w,h);
+  const m0=decParams.m0,hl=decParams.h,t=decParams.t;
+  const pad={t:24,r:20,b:32,l:70};
+  const cW=w-pad.l-pad.r,cH=h-pad.t-pad.b;
+  const mt=m0*Math.pow(0.5,t/hl);
+  document.getElementById('dec-out1').textContent=mt.toFixed(3)+' g';
+  document.getElementById('dec-out2').textContent=(t/hl).toFixed(2);
+  document.getElementById('dec-out3').textContent=((mt/m0)*100).toFixed(2)+'%';
+  document.getElementById('dec-out4').textContent=(m0-mt).toFixed(3)+' g';
+  drawGrid(ctx,w,h,pad);
+  ctx.beginPath();
+  for(let xi=0;xi<=cW;xi++){
+    const ti=(xi/cW)*t;
+    const val=m0*Math.pow(0.5,ti/hl);
+    const py=pad.t+cH-(val/m0)*cH;
+    xi===0?ctx.moveTo(pad.l+xi,py):ctx.lineTo(pad.l+xi,py);
+  }
+  ctx.lineTo(pad.l+cW,pad.t+cH);ctx.lineTo(pad.l,pad.t+cH);ctx.closePath();
+  ctx.fillStyle='rgba(107,203,119,0.07)';ctx.fill();
+  ctx.beginPath();
+  for(let xi=0;xi<=cW;xi++){
+    const ti=(xi/cW)*t;
+    const val=m0*Math.pow(0.5,ti/hl);
+    const py=pad.t+cH-(val/m0)*cH;
+    xi===0?ctx.moveTo(pad.l+xi,py):ctx.lineTo(pad.l+xi,py);
+  }
+  ctx.strokeStyle='#6BCB77';ctx.lineWidth=2.5;ctx.stroke();
+  for(let d=1;d*hl<=t;d++){
+    const xi=(d*hl/t)*cW;
+    const val=m0*Math.pow(0.5,d);
+    const py=pad.t+cH-(val/m0)*cH;
+    ctx.strokeStyle='rgba(255,217,61,0.3)';ctx.lineWidth=1;ctx.setLineDash([2,5]);
+    ctx.beginPath();ctx.moveTo(pad.l+xi,pad.t);ctx.lineTo(pad.l+xi,pad.t+cH);ctx.stroke();ctx.setLineDash([]);
+    ctx.beginPath();ctx.arc(pad.l+xi,py,4,0,Math.PI*2);
+    ctx.fillStyle='rgba(255,217,61,0.85)';ctx.fill();
+  }
+  ctx.fillStyle='rgba(255,255,255,0.35)';ctx.font='10px JetBrains Mono';
+  for(let i=0;i<=4;i++){
+    const v=m0*(1-i/4);
+    ctx.fillText(v.toFixed(0)+'g',4,pad.t+(cH/4)*i+4);
+    ctx.fillText(Math.round((t/4)*i)+'d',pad.l+(cW/4)*i-8,h-4);
+  }
+}
+const decChart=makeChart('decCanvas',drawDec);
+['dec-m0','dec-h','dec-t'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(!el)return;
+  el.addEventListener('input',()=>{
+    decParams.m0=+document.getElementById('dec-m0').value;
+    decParams.h=+document.getElementById('dec-h').value;
+    decParams.t=+document.getElementById('dec-t').value;
+    document.getElementById('dec-m0-lbl').textContent=decParams.m0;
+    document.getElementById('dec-h-lbl').textContent=decParams.h;
+    document.getElementById('dec-t-lbl').textContent=decParams.t;
+    decChart&&decChart.redraw();
+  });
+});
+
+/* ══════════════════ QUESTION DATA ══════════════════ */
+const qData={
+  ci:[
+    {type:'calc',q:'₱50,000 at 8% compounded monthly for 3 years. Find A(3).',a:'A = 50000·(1 + 0.08/12)^(36) = 50000·(1.006667)^36 ≈ ₱63,511.87'},
+    {type:'calc',q:'₱20,000 at 6% compounded daily for 5 years. Find A(5).',a:'A = 20000·(1 + 0.06/365)^(1825) ≈ 20000·1.34983 ≈ ₱26,996.60'},
+    {type:'calc',q:'₱10,000 at 12% continuously compounded. Find A(5).',a:'A = 10000·e^(0.12·5) = 10000·e^0.6 ≈ ₱18,221.19 (matches PDF p.17)'},
+    {type:'calc',q:'₱100,000 at 10.2% semi-annually for 15 years (PBI bank). Find A(15).',a:'A = 100000·(1 + 0.102/2)^(30) = 100000·(1.051)^30 ≈ ₱444,030 (PDF practice p.13)'},
+    {type:'calc',q:'₱100,000 at 9.8% quarterly for 15 years (DBO bank). Find A(15).',a:'A = 100000·(1 + 0.098/4)^(60) = 100000·(1.0245)^60 ≈ ₱432,700. PBI wins by ~₱11,330.'},
+    {type:'calc',q:'Mona: USD 6,068.70 after 7 years at 3.5% continuously. Find initial P.',a:'6068.70 = P·e^(0.035·7). P = 6068.70/e^0.245 ≈ 6068.70/1.2776 ≈ USD 4,800 (PDF p.18)'},
+    {type:'calc',q:'Find the effective annual rate (EAR) for 12% compounded monthly.',a:'EAR = (1 + 0.12/12)^12 − 1 = (1.01)^12 − 1 ≈ 0.12683 = 12.683%'},
+    {type:'calc',q:'How long to double ₱30,000 at 9% compounded annually?',a:'2 = (1.09)^t → t = ln(2)/ln(1.09) ≈ 0.6931/0.08618 ≈ 8.04 years'},
+    {type:'calc',q:'₱5,000 at 6% monthly for 10 years. Find total interest earned.',a:'A = 5000·(1.005)^120 ≈ 9,096.98. Interest = 9096.98 − 5000 = ₱4,096.98'},
+    {type:'calc',q:'At what rate r (compounded monthly) does ₱10,000 grow to ₱18,000 in 6 years?',a:'18000 = 10000·(1+r/12)^72. (1+r/12) = 1.8^(1/72) ≈ 1.00825. r ≈ 0.099 ≈ 9.9%/yr'},
+    {type:'concept',q:'Why does compounding daily give more than compounding monthly?',a:'More frequent compounding = interest added sooner = that interest earns interest sooner. Daily: n=365 vs monthly: n=12. The exponent nt is larger AND the base (1+r/n) is closer to eʳ. The "interest on interest" kicks in faster.'},
+    {type:'concept',q:'What happens to A(t) as n → ∞? What formula does it become?',a:'As n→∞, (1+r/n)^n → eʳ. So A(t) → Pe^(rt) — the continuously compounded formula. This is the theoretical maximum for rate r.'},
+    {type:'word',q:'Lena needs ₱5,000,000 in 20 years at 7% compounded quarterly. How much invest today?',a:'5000000 = P·(1+0.07/4)^80. P = 5000000/(1.0175)^80 = 5000000/3.9904 ≈ ₱1,253,060'},
+    {type:'calc',q:'₱200,000 at 5% continuously compounded. When does it reach ₱300,000?',a:'300000 = 200000·e^(0.05t). 1.5 = e^(0.05t). t = ln(1.5)/0.05 ≈ 0.4055/0.05 ≈ 8.11 years'},
+    {type:'logic',q:'Bank A: 10% annually. Bank B: 9.8% daily. Better after 10 yrs on ₱100,000?',a:'A: 100000·(1.10)^10 ≈ ₱259,374. B: 100000·e^(0.098×10) ≈ ₱267,091. Bank B wins despite lower nominal rate due to continuous-like compounding.'},
+    {type:'calc',q:'₱15,000 at 7.5% compounded semi-annually. Find A(8).',a:'A = 15000·(1 + 0.075/2)^16 = 15000·(1.0375)^16 ≈ 15000·1.7906 ≈ ₱26,859'},
+    {type:'calc',q:'Find the doubling time using Rule of 72 for r = 8%, then verify exactly.',a:'Rule of 72: 72/8 = 9 years. Exact: t = ln(2)/ln(1.08) ≈ 0.6931/0.07696 ≈ 9.006 years. Very accurate!'},
+    {type:'word',q:'A bond triples in value every 9 years. What is its annual rate compounded annually?',a:'3P = P·(1+r)^9. 3 = (1+r)^9. r = 3^(1/9) − 1 ≈ 1.1292 − 1 ≈ 12.92% per year'},
+    {type:'calc',q:'₱50,000 at r = 0.06 continuously compounded for 12 years.',a:'A = 50000·e^(0.06·12) = 50000·e^0.72 ≈ 50000·2.0544 ≈ ₱102,720'},
+    {type:'concept',q:'The EAR for continuously compounded rate r is e^r − 1. Verify for r = 12%.',a:'EAR = e^0.12 − 1 ≈ 1.12750 − 1 = 12.750%. This means: 12% continuous ≡ 12.75% annual compounding. Slightly more than 12.683% from monthly, as expected since continuous > monthly.'},
+  ],
+  pop:[
+    {type:'calc',q:'500 bacteria, doubles every 5 hrs. Find n(15). (PDF p.21)',a:'n(15) = 500·2^(15/5) = 500·2^3 = 500·8 = 4,000 bacteria'},
+    {type:'calc',q:'80,000 E. coli, doubles every 5 days. Find n(14) — two weeks. (PDF p.22)',a:'n(14) = 80000·2^(14/5) = 80000·2^2.8 ≈ 80000·6.9644 ≈ 557,152 bacteria'},
+    {type:'calc',q:'Culture: 8,600 bacteria at t=0, 10,000 at t=1hr. Find relative growth rate r. (PDF p.25)',a:'10000 = 8600·e^(r·1). e^r = 100/86. r = ln(100/86) ≈ 0.1508/hr. Model: n(t) = 8600·e^(0.1508t)'},
+    {type:'calc',q:'Using the model from Q3, find n(3) — population after 3 hours.',a:'n(3) = 8600·e^(0.1508·3) = 8600·e^0.4524 ≈ 8600·1.5724 ≈ 13,523 bacteria'},
+    {type:'calc',q:'Population doubles every 3 hours. What is the equivalent relative growth rate r?',a:'r = ln(2)/a = ln(2)/3 ≈ 0.6931/3 ≈ 0.2310/hr'},
+    {type:'calc',q:'n₀ = 200, r = 0.3/yr. How long to reach 3,000?',a:'3000 = 200·e^(0.3t). 15 = e^(0.3t). t = ln(15)/0.3 ≈ 2.708/0.3 ≈ 9.03 years'},
+    {type:'calc',q:'n(5) = 4,000 and n(10) = 12,000. Assuming continuous growth, find n₀ and r.',a:'Divide: 12000/4000 = e^(5r) → 3 = e^(5r) → r = ln3/5 ≈ 0.2197/yr. n₀ = 4000/e^(1.099) ≈ 4000/3 ≈ 1,333'},
+    {type:'calc',q:'A virus starts with 10 infected. r = 0.4/day. When does it reach 10,000?',a:'10000 = 10·e^(0.4t). 1000 = e^(0.4t). t = ln(1000)/0.4 = 6.908/0.4 ≈ 17.27 days'},
+    {type:'calc',q:'Philippines: 110M in 2020 at 1.8%/yr. Project for 2040 (t=20).',a:'n(20) = 110,000,000·(1.018)^20 ≈ 110,000,000·1.4282 ≈ 157,100,000 people'},
+    {type:'calc',q:'500 bacteria, doubles every 5 hrs. Write the equivalent continuous model n(t) = n₀·e^(rt).',a:'r = ln2/5 ≈ 0.1386/hr. Model: n(t) = 500·e^(0.1386t). Check: n(5) = 500·e^0.6931 = 500·2 = 1000 ✓'},
+    {type:'calc',q:'A colony starts at n₀. After 4 half-doublings (t = 4a), what is n(4a)/n₀?',a:'n(4a)/n₀ = 2^(4a/a) = 2^4 = 16. The population is 16 times larger.'},
+    {type:'calc',q:'Find the doubling time if a population grows continuously at r = 0.231/hr.',a:'a = ln2/r = 0.6931/0.231 ≈ 3.00 hours'},
+    {type:'word',q:'Colony A: n₀=1000, doubles every 3hrs. Colony B: n₀=5000, doubles every 6hrs. When does A overtake B?',a:'1000·2^(t/3) = 5000·2^(t/6). 2^(t/3-t/6) = 5. 2^(t/6) = 5. t/6 = log₂5 ≈ 2.322. t ≈ 13.93 hours'},
+    {type:'calc',q:'n₀ = 1,000,000 water, evaporates at continuous rate 3%/day. After 30 days?',a:'n(30) = 1,000,000·e^(−0.03·30) = 1,000,000·e^(−0.9) ≈ 406,570 liters'},
+    {type:'concept',q:'What does a graph of ln(n) vs. t look like? What is its slope?',a:'A straight line! Because ln(n) = ln(n₀) + rt — linear in t with slope = r (relative growth rate). This "log-linearization" is how biologists check if growth is truly exponential.'},
+    {type:'calc',q:'Population Q triples in 12 years. What is its relative growth rate r?',a:'3n₀ = n₀·e^(12r). ln3 = 12r. r = ln3/12 ≈ 1.0986/12 ≈ 0.0916/yr'},
+    {type:'word',q:'Starting with 500 cells at r=0.2/hr, how large is the culture after 12 hours?',a:'n(12) = 500·e^(0.2·12) = 500·e^2.4 ≈ 500·11.023 ≈ 5,512 cells'},
+    {type:'calc',q:'If r doubles (from r to 2r), how does the doubling time a change?',a:'Original: a = ln2/r. New: a_new = ln2/(2r) = a/2. Doubling time is HALVED — growth is much faster.'},
+    {type:'calc',q:'n(0) = 800, n(6) = 3200. Find the doubling time a.',a:'3200 = 800·2^(6/a). 4 = 2^(6/a). 2 = 6/a. a = 3 hours (since 2^2=4, so 6/a=2)'},
+    {type:'logic',q:'Two populations, same r, but Pop A starts at 100 and Pop B at 1000. Does A ever catch up to B? Explain.',a:'Never. Both grow by the same factor at the same time. After time t, A = 100·e^(rt) and B = 1000·e^(rt). Ratio B/A = 10 always. The gap widens but the ratio stays constant at 10.'},
+  ],
+  dec:[
+    {type:'calc',q:'Toyota Avanza ₱813,000, depreciates 15%/yr. Write model and find value after 5 yrs. (PDF p.28-29)',a:'n(t) = 813000·(0.85)^t. n(5) = 813000·(0.85)^5 = 813000·0.4437 ≈ ₱360,732.42'},
+    {type:'calc',q:'Species: 400 individuals, declining at 39.3%/yr. When does only 1 remain? (PDF p.31)',a:'1 = 400·(0.607)^t. t = log_(0.607)(1/400) = ln(1/400)/ln(0.607) ≈ −5.991/(−0.499) ≈ 12 years'},
+    {type:'calc',q:'Radium-226 (h=1600 yrs). 5g → 2g. How long? (PDF p.36)',a:'2 = 5·(½)^(t/1600). 2/5 = (½)^(t/1600). t/1600 = −log₂(0.4) ≈ 1.3219. t ≈ 2,115 years'},
+    {type:'calc',q:'As-74 (h=18 days). 160 mg after 216 hours. (PDF p.37)',a:'216 hrs = 9 days. m = 160·(½)^(9/18) = 160·(½)^0.5 = 160/√2 ≈ 113.14 mg'},
+    {type:'calc',q:'Iodine-131 (h=8 days). 200 mg sample. How much after 40 days?',a:'m = 200·(½)^(40/8) = 200·(½)^5 = 200/32 = 6.25 mg'},
+    {type:'calc',q:'C-14 (h=5730 yrs). Fossil has 30% original C-14. How old?',a:'0.30 = (½)^(t/5730). t/5730 = log_(½)(0.3) = −log₂(0.3) ≈ 1.737. t ≈ 9,954 years'},
+    {type:'calc',q:'Substance decays at r=0.05/yr (continuous). What fraction remains after 20 years?',a:'m/m₀ = e^(−0.05·20) = e^(−1) ≈ 0.3679. About 36.79% remains.'},
+    {type:'calc',q:'Drug half-life = 4 hours, initial 500 mg. When is concentration below 50 mg?',a:'50 = 500·(½)^(t/4). 0.1 = (½)^(t/4). t/4 = log_(½)(0.1) = log₂10 ≈ 3.322. t ≈ 13.29 hours'},
+    {type:'calc',q:'Polonium-210 (h=138.4 days). Sample is 12.5% of original. How old?',a:'0.125 = (1/2)^3 → t/138.4 = 3 → t = 415.2 days'},
+    {type:'calc',q:'Find h (half-life) if the decay constant is r = 0.0001216/yr (C-14).',a:'h = ln2/r = 0.6931/0.0001216 ≈ 5,700 years (≈ C-14 half-life of 5,730 yrs ✓)'},
+    {type:'calc',q:'Coffee cools in 25°C room. T₀=90°C, after 10 min T=70°C. Find k.',a:'70 = 25 + 65·e^(−10k). 45/65 = e^(−10k). k = −ln(45/65)/10 = ln(65/45)/10 ≈ 0.03677/min'},
+    {type:'calc',q:'Using k from Q11, find T(30) — coffee temp after 30 min.',a:'T(30) = 25 + 65·e^(−0.03677·30) = 25 + 65·e^(−1.103) ≈ 25 + 65·0.3319 ≈ 46.6°C'},
+    {type:'calc',q:'Strontium-90 (h=28.8 yrs). Time to fall to 1% of initial?',a:'0.01 = (½)^(t/28.8). t/28.8 = log_(½)(0.01) = log₂100 ≈ 6.644. t ≈ 191.3 years'},
+    {type:'calc',q:'A body is found at 30°C in a 22°C room. 1 hr later: 28°C. Estimate k.',a:'28 = 22 + (30−22)·e^(−k). 6/8 = e^(−k). k = ln(8/6) = ln(4/3) ≈ 0.2877/hr'},
+    {type:'calc',q:'Metal rod at 500°C in 25°C bath. After 5 min: 300°C. Find T(15).',a:'k: 300=25+475·e^(−5k) → k = ln(475/275)/5 ≈ 0.1079/min. T(15)=25+475·e^(−1.619)≈25+94.8≈119.8°C'},
+    {type:'calc',q:'Plutonium-239 (h=24,100 yrs). % remaining after 100,000 years?',a:'m/m₀ = (½)^(100000/24100) = (½)^4.149 ≈ 0.0565 = 5.65%'},
+    {type:'calc',q:'Oven at 180°C. Frozen item at −10°C. After 20 min: 60°C. Find k.',a:'60 = 180 + (−10−180)e^(−20k) = 180 − 190e^(−20k). 190e^(−20k) = 120. k = ln(190/120)/20 ≈ 0.02337/min'},
+    {type:'word',q:'Toyota Avanza: when does the ₱813,000 car lose exactly HALF its value?',a:'406500 = 813000·(0.85)^t. 0.5 = (0.85)^t. t = ln(0.5)/ln(0.85) ≈ −0.6931/(−0.1625) ≈ 4.27 years'},
+    {type:'calc',q:'T(t) = 22 + 78·e^(−0.025t). When does T = 50°C?',a:'50 = 22 + 78·e^(−0.025t). 28/78 = e^(−0.025t). t = ln(78/28)/0.025 ≈ 1.023/0.025 ≈ 40.9 min'},
+    {type:'concept',q:'Why is (½)^(t/h) = e^(−rt) and what is r in terms of h?',a:'(½)^(t/h) = (e^(ln½))^(t/h) = e^(−ln2·t/h) = e^(−rt) where r = ln2/h. Both forms are identical; the half-life form is intuitive while the e-form is analytically flexible.'},
+  ],
+  log:[
+    {type:'calc',q:'Lemon juice: [H⁺] = 6.3×10⁻³. Find pH.',a:'pH = −log(6.3×10⁻³) = −(log6.3 + log10⁻³) = −(0.7993 − 3) ≈ 2.20'},
+    {type:'calc',q:'Blood has pH = 7.4. Find [H⁺].',a:'7.4 = −log[H⁺]. [H⁺] = 10^(−7.4) ≈ 3.98×10⁻⁸ mol/L'},
+    {type:'calc',q:'Earthquake magnitude R = 6.5. Find intensity ratio I/I₀.',a:'6.5 = log(I/I₀). I/I₀ = 10^6.5 ≈ 3,162,278. About 3.16 million times baseline.'},
+    {type:'calc',q:'Sound intensity I = 10⁻⁵ W/m². Find dB level. (I₀ = 10⁻¹² W/m²)',a:'dB = 10·log(10⁻⁵/10⁻¹²) = 10·log(10⁷) = 10×7 = 70 dB'},
+    {type:'calc',q:'Convert 85 dB to intensity I in W/m².',a:'85 = 10·log(I/10⁻¹²). log(I/10⁻¹²) = 8.5. I = 10^(8.5)·10⁻¹² = 10^(−3.5) ≈ 3.162×10⁻⁴ W/m²'},
+    {type:'calc',q:'Earthquake A = mag 5.0, Earthquake B = mag 7.0. How many times more intense is B?',a:'10^7 / 10^5 = 10^(7−5) = 10² = 100 times more intense in amplitude.'},
+    {type:'calc',q:'Solution pH = 3.5. Find [H⁺].',a:'[H⁺] = 10^(−3.5) ≈ 3.162×10⁻⁴ mol/L'},
+    {type:'calc',q:'Whisper is 30 dB, conversation is 60 dB. How many times more intense?',a:'ΔdB = 30. 30 = 10·log(I₂/I₁). I₂/I₁ = 10³ = 1,000 times more intense.'},
+    {type:'calc',q:'pH drops from 7.0 to 5.0. By what factor did [H⁺] increase?',a:'[H⁺] at pH 7 = 10⁻⁷; at pH 5 = 10⁻⁵. Ratio = 10⁻⁵/10⁻⁷ = 10² = 100× more acidic.'},
+    {type:'calc',q:'Two earthquakes have intensity ratio 500:1. What is the Richter magnitude difference?',a:'ΔR = log(500) ≈ 2.699 Richter units.'},
+    {type:'calc',q:'Amplifier increases intensity by factor 10,000. How many dB gain?',a:'ΔdB = 10·log(10,000) = 10·4 = 40 dB.'},
+    {type:'calc',q:'Solution [H⁺] = 2.5×10⁻⁵. Classify as acidic, basic, or neutral.',a:'pH = −log(2.5×10⁻⁵) ≈ 4.60. Since pH < 7, it is ACIDIC.'},
+    {type:'calc',q:'2004 Indian Ocean quake: mag 9.1. 2013 Bohol quake: mag 7.2. How many times more intense?',a:'10^9.1 / 10^7.2 = 10^1.9 ≈ 79.4 times more intense in amplitude.'},
+    {type:'calc',q:'If a sound doubles in intensity (I → 2I), by how many dB does it increase?',a:'ΔdB = 10·log(2I) − 10·log(I) = 10·log(2) ≈ 3.01 dB. Doubling intensity always adds ~3 dB.'},
+    {type:'calc',q:'Vinegar: [H⁺] = 1.58×10⁻³. Find pH.',a:'pH = −log(1.58×10⁻³) = −(log1.58 − 3) = −(0.199 − 3) = 2.80. Acidic.'},
+    {type:'concept',q:'Why is pH defined as −log[H⁺] instead of just log[H⁺]?',a:'Because [H⁺] is typically tiny (like 10⁻⁷ for pure water), log[H⁺] is negative. The negative sign converts it to a positive, readable number. pH 7 = −log(10⁻⁷) = 7.'},
+    {type:'calc',q:'Find x: log₂(x) + log₂(x+3) = 4.',a:'log₂(x(x+3)) = 4. x²+3x = 16. x²+3x−16 = 0. x = (−3 + √73)/2 ≈ 2.77 (positive root only)'},
+    {type:'logic',q:'On the Richter scale, which is larger: the difference between R=4 and R=6, or R=6 and R=8?',a:'Both differences are 2 Richter units = 10² = 100× more intense. The Richter scale is logarithmic, so equal differences in magnitude always mean equal RATIOS of intensity. 8 vs 6 is the same 100× ratio as 6 vs 4.'},
+    {type:'calc',q:'A solution has [H⁺] = 10⁻⁴. If [H⁺] doubles, what is the new pH?',a:'New [H⁺] = 2×10⁻⁴. pH = −log(2×10⁻⁴) = −(log2 − 4) = −0.301 + 4 = 3.699. pH drops by log(2) ≈ 0.30 units.'},
+    {type:'concept',q:'Why can\'t you average pH values directly? What must you average instead?',a:'pH is logarithmic. Averaging pH 3 and pH 5 directly gives pH 4 — WRONG! You must average [H⁺] concentrations: (10⁻³ + 10⁻⁵)/2 ≈ 5.05×10⁻⁴. Then pH = −log(5.05×10⁻⁴) ≈ 3.30, not 4.'},
+  ],
+  newt:[
+    {type:'calc',q:'Coffee T₀=90°C, room Tₐ=25°C. After 10 min: 70°C. Find k.',a:'70 = 25 + 65·e^(−10k). 45/65 = e^(−10k). k = ln(65/45)/10 ≈ 0.03677/min'},
+    {type:'calc',q:'Using k from Q1, find T(30).',a:'T(30) = 25 + 65·e^(−0.03677·30) ≈ 25 + 65·0.3319 ≈ 46.6°C'},
+    {type:'calc',q:'Metal rod 200°C in 25°C bath. After 5 min: 120°C. When does it reach 50°C?',a:'k: 95/175 = e^(−5k) → k ≈ 0.1225/min. 50=25+175·e^(−0.1225t). t = ln7/0.1225 ≈ 15.9 min'},
+    {type:'calc',q:'T(t) = 22 + 78·e^(−0.025t). Find T(0), T(40), and as t→∞.',a:'T(0) = 22+78 = 100°C. T(40) = 22+78·e^(−1) ≈ 22+28.7 = 50.7°C. t→∞: T→22°C (ambient)'},
+    {type:'calc',q:'Pie out of 220°C oven, room 22°C, k=0.045/min. When safe to eat (< 50°C)?',a:'50 = 22 + 198·e^(−0.045t). 28/198 = e^(−0.045t). t = ln(198/28)/0.045 ≈ 1.957/0.045 ≈ 43.5 min'},
+    {type:'calc',q:'Ice cube 0°C in 25°C water. After 5 min: 8°C. Find k.',a:'8 = 25 + (0−25)·e^(−5k) = 25 − 25·e^(−5k). 17/25 = e^(−5k). k = ln(25/17)/5 ≈ 0.07763/min'},
+    {type:'calc',q:'Using k from Q6, find T(20) — ice cube temp after 20 min.',a:'T(20) = 25 + (0−25)·e^(−0.07763·20) = 25 − 25·e^(−1.553) ≈ 25 − 25·0.2118 ≈ 19.7°C'},
+    {type:'calc',q:'Soda 5°C in 30°C room, k=0.06/min. When within 1°C of room temperature?',a:'29 = 30 + (5−30)·e^(−0.06t) = 30 − 25·e^(−0.06t). 1/25 = e^(−0.06t). t = ln25/0.06 ≈ 53.6 min'},
+    {type:'calc',q:'Thermometer at 20°C moved to 37°C room. After 2 min: 30°C. Find k.',a:'30 = 37 + (20−37)·e^(−2k) = 37 − 17·e^(−2k). 7/17 = e^(−2k). k = ln(17/7)/2 ≈ 0.4418/min'},
+    {type:'calc',q:'Using k from Q9, when does the thermometer read 36°C?',a:'36 = 37 − 17·e^(−0.4418t). 1/17 = e^(−0.4418t). t = ln17/0.4418 ≈ 6.44 min'},
+    {type:'word',q:'Body found at 30°C in 22°C room. 1 hr later: 28°C. Assuming body temp = 37°C, when did person die?',a:'k from cooling: 28=22+8e^(−k) → k = ln(8/6) ≈ 0.2877/hr. Solve for t when T=37°C: 30=22+17·e^(−0.2877·t₀) → t₀ = ln(17/8)/0.2877 ≈ 2.55 hrs before discovery.'},
+    {type:'calc',q:'Object A and B both start at 80°C, room 20°C. k_A=0.1, k_B=0.01. Compare T after 1 hour.',a:'T_A(60) = 20+60·e^(−6) ≈ 20.15°C. T_B(60) = 20+60·e^(−0.6) ≈ 52.9°C. A is ≈32.75°C cooler. Larger k = faster cooling.'},
+    {type:'calc',q:'Find the time constant τ = 1/k for T(t) = 22+78·e^(−0.025t). What temperature at t=τ?',a:'τ = 1/0.025 = 40 min. T(40) = 22+78·e^(−1) ≈ 22+28.7 = 50.7°C. The gap (78°C) has fallen to 78/e ≈ 28.7°C.'},
+    {type:'calc',q:'T₀=95°C, Tₐ=25°C, k=0.034/min. Find T(45).',a:'T(45) = 25 + 70·e^(−0.034·45) = 25 + 70·e^(−1.53) ≈ 25 + 70·0.2165 ≈ 40.2°C'},
+    {type:'calc',q:'Oven: Tₐ=180°C, frozen item T₀=−10°C. After 20 min: 60°C. Find k.',a:'60 = 180 + (−10−180)·e^(−20k). −120 = −190·e^(−20k). k = ln(190/120)/20 ≈ 0.02337/min'},
+    {type:'concept',q:'Why does T(t) approach Tₐ asymptotically but never reach it mathematically?',a:'Because e^(−kt) → 0 as t→∞ but never equals 0 for finite t. The term (T₀−Tₐ)·e^(−kt) shrinks forever, so T(t) = Tₐ + (shrinking term) always stays slightly above/below Tₐ. In engineering, "reached ambient" means within 1% of the gap — at t ≈ 4.6/k.'},
+    {type:'calc',q:'T(t) = 25 + 75·e^(−0.02t). Find T(0), T(30), T(100).',a:'T(0) = 100°C. T(30) = 25+75·e^(−0.6) ≈ 65.7°C. T(100) = 25+75·e^(−2) ≈ 35.1°C'},
+    {type:'word',q:'How does doubling k (k → 2k) affect how fast the object reaches ambient temperature?',a:'Time to reach any given temperature is halved. Because e^(−2kt) = (e^(−kt))², the exponential decays twice as fast. The time constant τ = 1/(2k) = τ_original/2. The object reaches ambient temperature in half the original time.'},
+    {type:'calc',q:'Coffee cools from 90°C to 60°C in a 20°C room in 8 minutes. Find k, then find T(20).',a:'60=20+70·e^(−8k). 40/70=e^(−8k). k=ln(70/40)/8≈ln(1.75)/8≈0.07005/min. T(20)=20+70·e^(−1.401)≈20+70·0.2462≈37.2°C'},
+    {type:'calc',q:'An object cools from 100°C to 40°C in 10 min in a 25°C room. How long from 100 to 30°C?',a:'k: 40=25+75e^(−10k) → k=ln(75/15)/10=ln5/10≈0.1609/min. For 30°C: 30=25+75e^(−0.1609t) → 5/75=e^(−0.1609t) → t=ln15/0.1609≈17.04 min'},
+  ],
+  final:[
+    {type:'calc',q:'[COMPOUND] ₱100,000 at 5% continuously. Years to reach ₱200,000?',a:'2 = e^(0.05t). t = ln2/0.05 ≈ 13.86 years.'},
+    {type:'logic',q:'[DECAY] After 3 half-lives, 12.5 mg remains. What was the initial mass?',a:'m₀·(½)^3 = 12.5. m₀ = 12.5×8 = 100 mg.'},
+    {type:'calc',q:'[POPULATION] n(t) = 1000·e^(0.3t). When is n = 10×initial?',a:'10000 = 1000·e^(0.3t). 10 = e^(0.3t). t = ln10/0.3 ≈ 7.68 units.'},
+    {type:'calc',q:'[COMPOUND] Savings bond doubles every 9 years. What annual rate (compounded annually)?',a:'2 = (1+r)^9. r = 2^(1/9) − 1 ≈ 8.005%/yr'},
+    {type:'logic',q:'[RICHTER] Is magnitude 8 earthquake 2× or 10,000× more powerful than magnitude 4?',a:'10,000×! Richter: 10^(8−4) = 10⁴ = 10,000× more intense in amplitude. In energy: 10^(1.5×4) = 10⁶ = 1,000,000× more energy released.'},
+    {type:'calc',q:'[DECAY] Plutonium-239 (h=24,100 yrs). % remaining after 100,000 years?',a:'(½)^(100000/24100) = (½)^4.149 ≈ 0.0565 = 5.65%'},
+    {type:'word',q:'[POPULATION] Philippines: 76M in 2000, 110M in 2020. Find r and project 2040.',a:'r = ln(110/76)/20 ≈ 0.01844/yr. 2040: n(40) = 76·e^(0.01844·40) ≈ 76·2.085 ≈ 158.5M'},
+    {type:'calc',q:'[NEWTON] Pie out of 220°C oven, room 22°C, k=0.045/min. When T < 50°C?',a:'50 = 22 + 198·e^(−0.045t). t = ln(198/28)/0.045 ≈ 43.5 min'},
+    {type:'calc',q:'[COMPOUND] Lena needs ₱5M in 20 years at 7% quarterly. Find P today.',a:'P = 5000000/(1.0175)^80 ≈ ₱1,253,060'},
+    {type:'calc',q:'[pH] Vinegar: [H⁺] = 1.58×10⁻³. pH? More or less acidic than coffee (pH=5)?',a:'pH = 2.80. Vinegar is MORE acidic than coffee (lower pH = higher [H⁺]).'},
+    {type:'calc',q:'[DECAY + POP] Culture grows at r=0.1/hr but a toxin decays it at 5%/hr. Net n(10) for n₀=1000?',a:'Net r = 0.1 − 0.05129 = 0.04871/hr. n(10) = 1000·e^(0.4871) ≈ 1,628'},
+    {type:'logic',q:'[COMPOUND] PBI (10.2% semi-annual) vs DBO (9.8% quarterly), ₱100K for 15 yrs. Which wins? (PDF p.13)',a:'PBI: 100000·(1.051)^30 ≈ ₱444,030. DBO: 100000·(1.0245)^60 ≈ ₱432,700. PBI wins by ~₱11,330.'},
+    {type:'calc',q:'[HALF-LIFE] Given r = ln2/h, find h for As-74 with r = 0.03851/day.',a:'h = ln2/r = 0.6931/0.03851 ≈ 18 days ✓ (matches PDF)'},
+    {type:'calc',q:'[dB] A concert is 110 dB, a whisper is 30 dB. What is the intensity ratio?',a:'ΔdB = 80. 10·log(I₁/I₂) = 80. I₁/I₂ = 10^8 = 100,000,000× more intense!'},
+    {type:'word',q:'[ALL TOPICS CAPSTONE] 1000 kg Cs-137 (h=30 yrs) released. After 120 yrs: (a) how much remains? (b) I/I₀ ratio at Richter equiv?',a:'(a) m = 1000·(½)^(120/30) = 1000·(½)^4 = 62.5 kg. (b) Separate question — but ratio 62.5/1000 = 0.0625 = 6.25% remaining.'},
+    {type:'calc',q:'[POPULATION] A virus doubles every 3 days. Starting from 50 infected. After 21 days?',a:'n(21) = 50·2^(21/3) = 50·2^7 = 50·128 = 6,400 infected'},
+    {type:'calc',q:'[COMPOUND + CONTINUOUS] ₱10,000 at 12%: monthly compound vs continuous. Difference after 5 yrs?',a:'Monthly: 10000·(1.01)^60 ≈ ₱18,166.97. Continuous: 10000·e^0.6 ≈ ₱18,221.19. Difference: ₱54.22'},
+    {type:'calc',q:'[DECAY] Endangered species: 400 at 39.3%/yr. (PDF p.31) How many remain after 6 years?',a:'n(6) = 400·(0.607)^6 ≈ 400·0.07983 ≈ 31.9 ≈ 32 individuals'},
+    {type:'calc',q:'[pH] If [H⁺] triples, by how many pH units does the solution change?',a:'Δ(pH) = −log(3[H⁺]) + log[H⁺] = −log3 ≈ −0.477. pH drops by 0.477 units.'},
+    {type:'calc',q:'[NEWTON] Object: T(t) = 22 + 78·e^(−0.025t). Find time when object is halfway between T₀ and Tₐ.',a:'Halfway = 22 + 78/2 = 61°C. 61 = 22 + 78·e^(−0.025t). 39/78 = 0.5 = e^(−0.025t). t = ln2/0.025 ≈ 27.7 min. This is the "half-life" of the temperature gap!'},
+    {type:'logic',q:'[ALL] n(t) = n₀·e^(rt). Give the formula for: (a) t when n = 2n₀, (b) t when n = n₀/2.',a:'(a) Doubling: 2n₀ = n₀·e^(rt) → t = ln2/r. (b) Halving: n₀/2 = n₀·e^(rt) → t = −ln2/r (negative t = going backward, or use decay formula with r<0)'},
+    {type:'calc',q:'[HALF-LIFE] C-14 dates a fossil at 30% remaining. h=5730 yrs. Age?',a:'0.30 = (½)^(t/5730). t = −5730·log₂(0.30) ≈ 5730·1.737 ≈ 9,953 years'},
+    {type:'calc',q:'[RICHTER] Bohol 2013 (7.2) vs Luzon 1990 (7.7). How many times more intense was the 1990 quake?',a:'10^7.7 / 10^7.2 = 10^0.5 ≈ 3.16 times more intense.'},
+    {type:'word',q:'[COMPOUND] You want to retire in 25 years with ₱10,000,000. Best rate available: 8% compounded monthly. How much must you deposit today?',a:'P = 10000000/(1 + 0.08/12)^300 = 10000000/(1.006667)^300 ≈ 10000000/7.2095 ≈ ₱1,387,050'},
+    {type:'calc',q:'[POPULATION] A town of 50,000 shrinks at 2.5% per year (continuous). After 10 yrs?',a:'n(10) = 50000·e^(−0.025·10) = 50000·e^(−0.25) ≈ 50000·0.7788 ≈ 38,940 people'},
+    {type:'logic',q:'[DECAY] Two substances: A decays with h=10 days, B with h=20 days. After 40 days, what fraction of each remains?',a:'A: (½)^(40/10) = (½)^4 = 1/16 = 6.25%. B: (½)^(40/20) = (½)^2 = 1/4 = 25%. B retains 4× more.'},
+    {type:'calc',q:'[NEWTON] Find the "95% cooling time" (when gap = 5% of initial) for k = 0.05/min.',a:'0.05·(T₀−Tₐ) = (T₀−Tₐ)·e^(−0.05t). 0.05 = e^(−0.05t). t = ln(20)/0.05 = 2.996/0.05 ≈ 59.9 min ≈ 60 min. This is ≈3/k = 3·20 = 60 min.'},
+    {type:'calc',q:'[ALL] n₀=500 bacteria, doubles every 5 hrs (PDF model). Write: (a) doubling model, (b) continuous model with r.',a:'(a) n(t) = 500·2^(t/5). (b) r = ln2/5 ≈ 0.1386/hr, so n(t) = 500·e^(0.1386t). Both give identical results.'},
+    {type:'calc',q:'[COMPOUND] Using the EAR formula, rank these from highest to lowest effective rate: 12% annual, 11.8% monthly, 11.5% daily, 11.3% continuously.',a:'EAR: 12% ann. = 12.000%. 11.8% monthly: (1+0.118/12)^12−1 ≈ 12.462%. 11.5% daily: e^(0.115/365×365)−1 ... (1+0.115/365)^365−1 ≈ 12.189%. 11.3% cont.: e^0.113−1 ≈ 11.96%. Ranking: 11.8% monthly > 11.5% daily > 11.3% cont. > 12% annual'},
+    {type:'logic',q:'[ALL TOPICS — SUMMARY] Write the formula name, formula, and one real-world example for each of the 7 models from the PDF summary slide (p.38).',a:'(1) Growth Rate: f(x)=P(1+r)^x — salary doubling. (2) Compound Interest: A=P(1+r/n)^(nt) — bank savings. (3) Continuous Compound: A=Pe^(rt) — max bank interest. (4) Doubling Time: n(t)=n₀·2^(t/a) — bacteria growth. (5) Relative Growth: n(t)=n₀·e^(rt) — virus spread. (6) Exponential Decay: n(t)=n₀(1−r)^t — car depreciation. (7) Half-Life: m=m₀(½)^(t/h) — radioactive isotopes.'},
+  ]
+};
+
+/* ══════════════════ RENDER QUESTIONS ══════════════════ */
+const badgeMap={calc:'badge-calc',concept:'badge-concept',word:'badge-word',logic:'badge-logic'};
+const badgeLabel={calc:'Calculation',concept:'Conceptual',word:'Word Problem',logic:'Logic'};
+function renderQs(arr,targetId){
+  const el=document.getElementById(targetId);
+  if(!el)return;
+  el.innerHTML=arr.map((q,i)=>`
+    <div class="q-card">
+      <div class="q-meta">
+        <span class="q-num">Q${String(i+1).padStart(2,'0')}</span>
+        <span class="q-badge ${badgeMap[q.type]}">${badgeLabel[q.type]}</span>
+      </div>
+      <div class="q-text">${q.q}</div>
+      <button class="q-reveal-btn" onclick="revealA(this)">▶ Show Solution</button>
+      <div class="q-answer">${q.a}</div>
+    </div>
+  `).join('');
+}
+function revealA(btn){
+  const ans=btn.nextElementSibling;
+  ans.classList.toggle('open');
+  btn.textContent=ans.classList.contains('open')?'▼ Hide Solution':'▶ Show Solution';
+}
+renderQs(qData.ci,'render-pq-ci');
+renderQs(qData.pop,'render-pq-pop');
+renderQs(qData.dec,'render-pq-dec');
+renderQs(qData.log,'render-pq-log');
+renderQs(qData.newt,'render-pq-newt');
+renderQs(qData.final,'render-pq-final');
+
+/* ══════════════════ SCROLL REVEAL ══════════════════ */
+document.querySelectorAll('.topic-section').forEach(s=>{
+  const r=s.getBoundingClientRect();
+  if(r.top<window.innerHeight*0.85) s.classList.add('visible');
+});
+
+/* ══════════════════ BACK TO TOP ══════════════════ */
+window.addEventListener('scroll',()=>{
+  document.getElementById('btt').classList.toggle('show',window.scrollY>400);
+});
+</script>
+</body>
+</html>
